@@ -98,7 +98,7 @@ if __name__ == "__main__":
     key = os.environ.get("GEMINI_API_KEY") or sys.exit("GEMINI_API_KEY not set")
     os.makedirs(OUT, exist_ok=True)
     audit = []
-    FILES = [f for f in ("ch_front.tpl.html", "ch02.tpl.html", "ch03.tpl.html", "ch_back.tpl.html", "conclusions.tpl.html") if os.path.exists(f"{SRC}/{f}")]
+    FILES = [f for f in ("ch_front.tpl.html", "q_chapters.tpl.html", "ch_back.tpl.html", "conclusions.tpl.html") if os.path.exists(f"{SRC}/{f}")]
     # --new-only OLD1,OLD2: skip chunks whose text already appears verbatim in these earlier (already rewritten) templates
     OLD = "".join(open(f).read() for f in sys.argv[sys.argv.index("--new-only") + 1].split(",")) if "--new-only" in sys.argv else ""
     for name in FILES:

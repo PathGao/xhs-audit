@@ -1,73 +1,87 @@
-<!-- ===================== 04 个人臆测 ===================== --><section class="part">
-<div class="opener"><div class="big">04</div><div class="path">PART 04 · SPECULATION</div><h1>个人臆测<span class="dot">.</span></h1>
-<div class="lead one"><div>本章每一条都没有数据支持</div><div>写出来，是为了说清楚要什么数据才能检验</div></div><span class="chip guess">个人臆测</span></div><h2><span class="no">4.1</span>推荐算法可能把“吵”当成“好”</h2>
-<div class="z-guess">
-<p><span class="chip guess">个人臆测</span>如果推荐系统只把评论多当成“受欢迎”，分不清大家是在赞同还是吵架，就会把流量分给争议帖。吵得越凶，推得越多，最后形成循环。第一步我们查过：正文谈钱、说绝对话的帖，评论并不更多，评论多的是直接问“你们怎么看”的帖（analysis/out/content.md 第 3 节）。为什么这么猜？Milli 等（2025）在 Twitter 做过随机分组实验，也就是随机分组做对比，看结果差别是不是排序方式本身带来的。他们发现，按互动排序会把骂“另一群人”的内容推给更多人。另外，Salganik 等（2006）做过“热门更热门”实验，抖音也处理过专门制造“讨论场”的账号（CX8）。</p>
-<div class="fa-loop">
-  <div class="st"><b>争议帖</b></div><div class="ar ok">已查：谈钱、说绝对话的帖评论并不更多<br>→</div><div class="st"><b>评论更多</b></div><div class="ar">未验证<br>→</div><div class="st"><b>推得更多</b></div><div class="ar">未验证<br>→</div><div class="st"><b>看的人更多、吵得更凶</b></div>
-  <div class="back">再回到“评论更多”，形成循环（未验证）</div>
-</div>
-<div class="need"><b>想验证这个猜测，需要：</b>拿首页推荐流做个实验。把新账号分成几组：一组只点对立帖，一组只点中性的情感帖，还有一组只刷不点。接着记下每组推荐流里同类帖子占的比例怎么变，比比哪组涨得更快。</div>
-</div><h2><span class="no">4.2</span>用户可能因此以为“平台上都是这样”</h2>
-<div class="z-guess">
-<p><span class="chip guess">个人臆测</span>如果少数争议内容被推得更多，常刷这类话题的人就会以为“现在的男人／女人都这样”或“相亲帖全是中介”。研究者“见过很多次”的置顶套话，在抽查的帖子里只占 ⟦k2.dating.p6⟧。首屏能看到进群入口的相亲帖是 ⟦lead.dating⟧。至于高分小号，也没查出它们更常引流（3.2）。网络科学里把这叫“多数错觉”（Lerman 等，2016），意思是少数内容老出现在眼前，让人误以为到处都是。</p>
-<div class="need"><b>怎么验证：</b>先发问卷问用户（比如“你觉得相亲帖里有多少是中介”），再拿他们的回答，对照同一批人实际刷到的推荐记录。</div>
-</div><h2><span class="no">4.3</span>门槛和钱比感情本身更容易引起对立</h2>
-<div class="z-guess">
-<p><span class="chip guess">个人臆测</span>研究者的经验是：倾诉分手、冷暴力的帖，读者多半安慰；聊身高、收入、上嫁下嫁，读者容易觉得自己在被评价，就会反击。v0.6 补抓了纯感情和门槛两组帖子，但用来识别敌意的词表太不准（3.7）。换模型来读评论，大方向虽然一致，可模型给评论标敌意的结果最不稳（3.16），所以这个问题还没能回答。发帖人设门槛是不是和自己受过挫有关，也只是猜测，这份报告不推断任何个人的心理。</p>
-<div class="need"><b>想验证的话，需要：</b>请人逐条读一批对立、门槛、纯感情帖的首屏评论，标出哪些在攻击发帖人或另一性别，再按组比较。至于“受挫”那一问，得做问卷，而且要经过受访者知情同意，也就是提前说明用途并征得本人同意。</div>
-</div><h2><span class="no">4.4</span>女性焦虑和消费</h2>
-<div class="z-guess">
-<p><span class="chip guess">个人臆测</span>对立帖里有 ⟦money.t3.conflict⟧ 写出了具体金额。把每帖的最高金额从小到大排，排在正中间的数（中位数）是 ⟦money.max.conflict⟧。这可能让女性读者更焦虑，再把她们推向医美、奢侈品内容。再看外部材料。平台参与的问卷说，“彩礼或嫁妆”是年轻人感受最强的三类经济压力之一（53.4%，CX1）。还有数据服务商说，带“焦虑情绪”的商业笔记一年涨了超 112%，但没公布样本量，也就是没说到底统计了多少篇（CX4）。不过我们只知道，对立组里近半帖子带谈钱的词，其中部分是搜索词带进来的。我们看不到读者的性别，能看到性别的评论者只有 ⟦gt.commenter⟧。而且各组作者也都是女性占多数，看不出“这类帖专门吸引女性”。</p>
-<div class="need"><b>要验证这点，需要：</b>做多轮推荐流测试，看系统推荐会不会从情绪帖慢慢转到消费帖；另外还需要用户问卷或消费数据，但消费数据在平台外面拿不到。</div>
-</div><h2><span class="no">4.5</span>平台知道风险在哪些词下，选择了提示而不是清理</h2>
-<div class="z-guess">
-<p><span class="chip guess">个人臆测</span>搜“同城搭子”“找对象 收入要求”“颜控 找对象”等词会出“谨防诈骗”提示。门槛组和搭子组里，出提示的词下面，导流入口帖是 ⟦st.notice.lead.yes⟧，没出提示的词下是 ⟦st.notice.lead.no⟧。高分小号在出提示的词下是 ⟦st.notice.b45.yes⟧，没出提示的词下是 ⟦st.notice.b45.no⟧（2.9）。这说明提示是按词给的，而且给得大体准。顺着这个结果猜，平台知道风险集中在哪，选了提醒，而不是撤帖。不过反过来想，提示多也可能正因为平台在这些词下处理得多。</p>
-<div class="need"><b>要验证这个猜想，还需要：</b>相亲组的词一个都没记录到提示，得先补上记录；隔几周复查同一批词，看提示有没有增减；对比出提示和不出提示的词，看下面导流评论被删得快不快。</div>
-</div><h2><span class="no">4.6</span>不填性别，是女性相亲时的自我保护</h2>
-<div class="z-guess">
-<p><span class="chip guess">个人臆测</span>相亲帖里，不填性别的作者占 ⟦sig.nogender.dating⟧。不过这些人里，能从正文看出性别的，有 ⟦gd.claim.unset.f⟧ 自称女生（3.8）。之前也有研究发现，小红书上的女性会挑男性不看的标签，避开男性读者（CX9）。所以这里有个猜想：女性不填性别、不在评论区露面，是为了少招骚扰，并不是作假。这样也能解释，为什么“性别未设置”会让评分变高，却跟引流没关系。</p>
-<div class="need"><b>要检验，还需要：</b>做问卷，问发帖人为什么不填性别；对比填了和没填性别的女作者，看看谁在首屏收到的冒犯评论更多（需要先人工标出哪些评论带敌意）。</div>
-</div><h2><span class="no">4.7</span>身高门槛是用来压私信量的</h2>
-<div class="z-guess">
-<p><span class="chip guess">个人臆测</span>相亲组里，女作者卡身高的占 ⟦gd.gate.height.f⟧，男作者占 ⟦gd.gate.height.m⟧。把女作者定的身高门槛从低到高排，正中间的数（中位数）是 ⟦gd.hcut.f⟧ 厘米。至于收入、房车、彩礼，提到的很少（2.5）。2.5 节提过一种还没验证的说法：谁收到的私信多，谁就会先划条门槛。按这个猜想，门槛会跟着来信多少变，评论和私信越多，下一帖的门槛就写得越高。</p>
-<div class="need"><b>想验证，需要：</b>先从数据里找出发过多篇帖的同一批作者，对比他们前后两帖写的门槛，看看前一帖评论越多，下一帖门槛是不是跟着涨。再做份问卷，直接问发帖人收到了多少私信、门槛是怎么定的。</div>
-</div><h2><span class="no">4.8</span>相亲评论区的“熟面孔”让应征者显得比实际多</h2>
-<div class="z-guess">
-<p><span class="chip guess">个人臆测</span>相亲帖首屏评论里，有 ⟦st.wide.all.dating⟧ 来自“熟面孔”，也就是在 5 位以上作者帖下都留过言的账号。把样本抽成同样多来公平对比，这个比例是拿来作参照的对照组的 ⟦st.wide.eq.ratio⟧ 倍（2.11）。“借楼”已经确认是正常行为（N5），这些账号发导流入口的比例也和别人一样。这里的猜想是，同一批找对象的人在很多帖下反复报名。发帖人看到的“很多人应征”，实际是少数人反复露面。这会让发帖人高估自己的选择余地，也可能把门槛推高（和 4.7 连在一起）。</p>
-<div class="need"><b>要验证的话，需要：</b>按每条帖分别统计，来了多少个不同的评论者，其中多少人只在这一帖出现过；再用问卷问发帖人觉得自己收到了多少有效应征。</div>
-</div><h2><span class="no">4.9</span>男女用这个平台的方式不一样</h2>
-<div class="z-guess">
-<p><span class="chip guess">个人臆测</span>把 2.8 和 3.8 串起来看：女作者更像日常用户，账号老、关注多、写图文。男作者更像为一件事临时来发帖，账号新、粉丝少、常发视频。相亲帖里，女性是被挑选的一方，收到的赞和评论更多，也更常写身高要求。男性则更常先把收入亮出来。这只是把几条发现连起来的一种看法，没有数据直接支持。</p>
-<div class="need"><b>验证这个看法需要：</b>读者性别、帖子曝光量，或者直接问发帖人。这些我们都没有。</div>
-</div><h2><span class="no">4.10</span>研究者的个人评价（原文）</h2>
+<!-- ===================== 07 回到开头的猜想 ===================== --><section class="part">
+<div class="opener"><div class="big">07</div><div class="path">PART 07 · REVIEW</div><h1>回到开头的猜想<span class="dot">.</span></h1>
+<div class="lead one"><div>研究前写下的每条猜想，按数据给出判定：支持、部分支持、不支持、方向相反、数据够不着</div><div>“数据够不着”不等于猜错了，只是从平台外面回答不了</div></div></div>
+<h2><span class="no">7.1</span>研究者原来的猜想，逐条对账</h2>
+<p><span class="chip ana">结果分析</span>研究开始前，研究者在 PLAN.md 和 CRITERIA.md 里写下了一批猜想和判定标准。每行用一个圆点标出它对应五档判定里的哪一档；“数据够不着”不等于猜错了，只是现有数据回答不了。</p>
+<div class="fc-vm"><div class="t">研究者原来猜想的判定（2026-11-27 复核）</div>
+<div class="fc-r h"><div>编号</div><div>原来的猜想</div><div class="c">支持</div><div class="c">部分<br>支持</div><div class="c">不支持</div><div class="c">方向<br>相反</div><div class="c">数据<br>够不着</div><div>关键数字</div></div>
+<div class="fc-r g">研究问题和主线</div>
+<div class="fc-r"><div>主线</div><div>平台放任对立内容收割女性</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">对立帖两周消失 ⟦del14.conflict⟧，对照组 ⟦del14.control⟧</div></div>
+<div class="fc-r"><div>H1</div><div>这类帖子有多少</div><div class="c v-yes"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">真诚征婚 ⟦lb.dating.genuine⟧；对立帖引战 ⟦lb.conflict.bait⟧</div></div>
+<div class="fc-r"><div>H2</div><div>账号特征是否集中</div><div class="c v-yes"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">4–5 分：相亲帖 ⟦band.45.dating⟧，对照组 ⟦band.45.control⟧</div></div>
+<div class="fc-r"><div>H2b</div><div>是否“像真人的假号”</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">行为证据倍数 ⟦val.any.rr⟧，误差范围跨过 1，看不出真实差别</div></div>
+<div class="fc-r"><div>H2c</div><div>评论区导流</div><div class="c v-yes"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">首屏带入口：相亲帖 ⟦lead.dating⟧，对照组 ⟦lead.control⟧</div></div>
+<div class="fc-r"><div>H3</div><div>互动是否异常</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">赞 ⟦reg.likes.dating⟧ 倍、评论 ⟦reg.comments.dating⟧ 倍，是帖子用途决定的</div></div>
+<div class="fc-r"><div>H4</div><div>平台有没有及时处理</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">两周内消失 ⟦del14.dating⟧，高分号 ⟦del14.band.45⟧</div></div>
+<div class="fc-r"><div>H5、H6</div><div>举报处理快不快；推荐流带偏</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">没做举报和推荐流实验</div></div>
+<div class="fc-r"><div>H7a</div><div>受众是女性</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">女作者：相亲帖 ⟦gd.fshare.dating⟧；读者情况测不到</div></div>
+<div class="fc-r"><div>H7b</div><div>“配得感”在扩散</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">对立帖出现抬身价词 ⟦money.boost.conflict⟧</div></div>
+<div class="fc-r"><div>H7c–e</div><div>推荐流、账号、评论引导去消费</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">没做</div></div>
+<div class="fc-r"><div>臆测</div><div>女性更焦虑；平台故意这么做</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">–</div></div>
+<div class="fc-r g">帖子类型和账号信号</div>
+<div class="fc-r"><div>十</div><div>符合信号就极可能是引流号</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">自己挂群：高分号 ⟦val.own.45⟧，低分号 ⟦val.own.01⟧</div></div>
+<div class="fc-r"><div>C1</div><div>空壳号相亲帖是中介</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">归为中介：高分号 ⟦lb.band45.lead⟧，低分号 ⟦lb.band01.lead⟧</div></div>
+<div class="fc-r"><div>C2</div><div>对立帖挑事、植入“男人该花钱”</div><div class="c"></div><div class="c v-part"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">谈钱 ⟦money.v6.conflict⟧，挑事 ⟦lb.conflict.bait⟧</div></div>
+<div class="fc-r"><div>C2'</div><div>对立帖评论远多于点赞</div><div class="c"></div><div class="c v-part"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">赞 ⟦reg.likes.conflict⟧ 倍，评论 ⟦reg.comments.conflict⟧ 倍</div></div>
+<div class="fc-r"><div>S1</div><div>粉丝少，帖子却很快火</div><div class="c"></div><div class="c v-part"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">粉丝关注 &lt;50：⟦sig.fans50.dating⟧ 对 ⟦sig.fans50.control⟧</div></div>
+<div class="fc-r"><div>S2</div><div>只发过一两三帖</div><div class="c"></div><div class="c v-part"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">现象确实有，不算可疑信号：⟦acc.le3.dating⟧ 对 ⟦acc.le3.control⟧</div></div>
+<div class="fc-r"><div>S3</div><div>默认头像或昵称</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">信号太弱，没单独统计</div></div>
+<div class="fc-r"><div>S4</div><div>IP 和自称城市不一致</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">低分号 ⟦st.city.mismatch.01⟧，高分号 ⟦st.city.mismatch.45⟧</div></div>
+<div class="fc-r"><div>S5、N1</div><div>沉睡老号（已撤回）</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-rev"><i></i></div><div class="c"></div><div class="k">一年后才发帖：⟦acc.late.dating⟧ 对 ⟦acc.late.control⟧</div></div>
+<div class="fc-r"><div>S6</div><div>几篇在一两天内集中发</div><div class="c v-yes"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">发帖跨度中间值：⟦acc.span.dating⟧ 对 ⟦acc.span.control⟧</div></div>
+<div class="fc-r"><div>S7</div><div>同一张图多个号用</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">很少见：高分号 ⟦val.img.45⟧，低分号 ⟦val.img.01⟧</div></div>
+<div class="fc-r"><div>N2</div><div>不填性别该算进评分</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">不填性别的人里自报女生 ⟦gd.claim.unset.f⟧</div></div>
+<div class="fc-r"><div>N5</div><div>借楼刷屏是正常追求</div><div class="c v-yes"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">带入口：⟦st.wide.lead⟧ 对 ⟦st.wide.lead.other⟧</div></div>
+<div class="fc-r"><div>男女</div><div>小号多是伪装女性</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">≥3 项信号：女 ⟦gd.acc.s4hi.f⟧，男 ⟦gd.acc.s4hi.m⟧</div></div>
+<div class="fc-r"><div>男女</div><div>女作者的帖更容易删、更爱骂异性</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">两周消失：女 ⟦gd.del14.f⟧，男 ⟦gd.del14.m⟧</div></div>
+<div class="fc-r"><div>门槛</div><div>相亲帖也植入“男人该花钱”</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">女作者提收入房车 ⟦gd.gate.income.f⟧</div></div>
+<div class="fc-r"><div>要求不高</div><div>不算可疑信号</div><div class="c v-yes"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">没发现相反证据</div></div>
+<div class="fc-r g">评论区判断</div>
+<div class="fc-r"><div>K1</div><div>帖子火了，作者一条不回</div><div class="c"></div><div class="c v-part"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">没回复：⟦sig.noreply.dating⟧ 对 ⟦sig.noreply.control⟧</div></div>
+<div class="fc-r"><div>K2</div><div>置顶套话常见</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">6 种套话只占 ⟦k2.dating.p6⟧</div></div>
+<div class="fc-r"><div>K3</div><div>同一句话出现在多个账号下</div><div class="c"></div><div class="c v-part"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">只有拆字暗号成团，广东 IP ⟦lead.L3.gd⟧</div></div>
+<div class="fc-r"><div>K4、K5</div><div>群口令导流；评多赞少正常</div><div class="c v-yes"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">同 H2c、H3</div></div>
+<div class="fc-r g">臆测和后来提出的问题</div>
+<div class="fc-r"><div>5.7</div><div>推荐算法把“吵”当“好”</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">第一步没得到支持（5.7 节）</div></div>
+<div class="fc-r"><div>5.8</div><div>用户以为“平台上都这样”</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">侧面证据，同 K2、H2c</div></div>
+<div class="fc-r"><div>4.6</div><div>提门槛和钱比谈感情更容易起对立</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">评论带敌意：提门槛 ⟦lb.chost.threshold⟧，纯谈感情 ⟦lb.chost.relation⟧</div></div>
+<div class="fc-r"><div>4.6</div><div>设门槛和受过挫有关</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">–</div></div>
+<div class="fc-r"><div>6.4</div><div>女性焦虑和消费</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">写出具体金额 ⟦money.t3.conflict⟧</div></div>
+<div class="fc-r"><div>4.4</div><div>女性多的话题更爱吵</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">去掉外貌词后，优势比（看爱吵倾向高出多少）⟦gt.or.fs.drop3⟧，误差范围跨过 1，看不出真实差别</div></div>
+<div class="src"><b>图 7-1</b>　出处：report/drafts/hypotheses_review.md 第一部分｜编号沿用 PLAN.md 和 CRITERIA.md｜实心深蓝 = 支持，浅蓝 = 部分支持，红 = 不支持，深红 = 方向相反，空心 = 数据够不着｜只列数据登记表里有的数｜层级：结果分析</div></div>
+
+</section>
+<!-- ===================== 08 个人评价 ===================== --><section class="part">
+<div class="opener"><div class="big">08</div><div class="path">PART 08 · PERSONAL VIEW</div><h1>个人评价<span class="dot">.</span></h1>
+<div class="lead one"><div>下面是研究者自己的话，原文照录，不属于审计结论</div></div></div>
+<h2><span class="no">8.1</span>研究者的个人评价（原文）</h2>
 <div class="z-guess">
 ⟦P45⟧
 </div>
-</section>
 
-<!-- ===================== 05 局限、伦理与下一步 ===================== --><section class="part">
-<div class="opener"><div class="big">05</div><div class="path">PART 05 · LIMITS</div><h1 style="margin-bottom:0">局限、伦理与下一步<span class="dot">.</span></h1></div><h2 style="margin-top:0"><span class="no">5.1</span>局限</h2>
+</section>
+<!-- ===================== 09 局限、伦理与下一步 ===================== --><section class="part">
+<div class="opener"><div class="big">09</div><div class="path">PART 09 · LIMITS</div><h1 style="margin-bottom:0">局限、伦理与下一步<span class="dot">.</span></h1></div><h2 style="margin-top:0"><span class="no">9.1</span>局限</h2>
 <div class="tbl fa-lim"><div class="t">每条局限影响哪些节，会把结果往哪边推</div>
 <table>
 <thead><tr><th>局限</th><th>影响</th><th>偏向</th></tr></thead>
 <tbody>
-<tr><td><b>分不清引流号和真人小号。</b>评分只看账号的样子，拿实际行为去核验也没通过，4–5 分只叫“一次性小号”</td><td>3.2、Q1、Q4</td><td><span class="pm">±</span> 不定</td></tr>
-<tr><td><b>分不清谁删的帖，复查只做一半。</b>限流的帖算“还在”；复查在 2026-11-27 停止，只查了 ⟦rc.share⟧，每组按固定名额挑、每篇基本只查一次</td><td>2.7、3.6</td><td><span class="dn">↓</span> 消失比例偏低</td></tr>
+<tr><td><b>分不清引流号和真人小号。</b>评分只看账号的样子，拿实际行为去核验也没通过，4–5 分只叫“一次性小号”</td><td>2.4、Q1、Q4</td><td><span class="pm">±</span> 不定</td></tr>
+<tr><td><b>分不清谁删的帖，复查只做一半。</b>限流的帖算“还在”；复查在 2026-11-27 停止，只查了 ⟦rc.share⟧，每组按固定名额挑、每篇基本只查一次</td><td>5.2、5.4</td><td><span class="dn">↓</span> 消失比例偏低</td></tr>
 <tr><td><b>用来分析的帖都来自搜索。</b>结果受抓数据账号的 IP、浏览历史和排序影响，只代表“这两周用这些词搜到的帖”；打不开的帖里，被删或受限的可能更多</td><td>全部</td><td><span class="pm">±</span> 不定</td></tr>
-<tr><td><b>搜索会按地点推送。</b>审计账号很可能在北京（未核实）：搜不带城市的相亲词，北京作者占 ⟦st.ip.bj.dating_generic⟧；指定外地后，北京作者是 ⟦st.ip.bj.dating_othercity⟧</td><td>2.10、3.11</td><td><span class="up">↑</span> 北京比例偏高</td></tr>
-<tr><td><b>性别是作者自己填的。</b>⟦gt.unset⟧ 没公开，男作者每组一两百位，估计范围宽、上下浮动大；正文里自报性别的只认出约四分之一；评论者里能查到性别的只有 ⟦gt.commenter⟧</td><td>2.8、3.8、3.9</td><td><span class="pm">±</span> 估计范围宽</td></tr>
-<tr><td><b>按搜索词分组，不按内容分。</b>相亲组有大量真人帖；对立组“谈钱”有一块是搜索词带出来的</td><td>2.4</td><td><span class="up">↑</span> 谈钱比例偏高</td></tr>
-<tr><td><b>用来对比的对照组不够像。</b>里面多是成熟博主，算出的“几倍”差距有一部分来自对照组本身</td><td>2.2、2.3、2.7</td><td><span class="up">↑</span> 倍数偏大</td></tr>
-<tr><td><b>每个主页只读到约 60 篇。</b>大博主更早的帖看不到；发帖多的作者，老帖最初就不在列表里，没法判断删没删</td><td>2.2、2.7</td><td><span class="dn">↓</span> 时间跨度偏短</td></tr>
-<tr><td><b>首屏评论只是一小部分。</b>入口和套话数只是保底（实际可能更多），“作者没回”只是封顶（实际可能更低）；被删的评论看不到</td><td>2.3、2.6、3.4</td><td><span class="dn">↓</span> 入口偏低，<span class="up">↑</span> 未回偏高</td></tr>
-<tr><td><b>看不到曝光量。</b>分不清互动来自推荐、搜索、投放还是内容；没做推荐流实验，不下“算法放大”的结论</td><td>3.1、4</td><td><span class="pm">±</span> 不定</td></tr>
-<tr><td><b>词表大多没让真人检验。</b>门槛、谈钱词表每组只抽查过 10 条。敌意词表抓出来的里面，真有敌意的只有 ⟦gt.lex.prec⟧；把真有敌意的全部算上，它粗算能抓到约 ⟦gt.lex.recall⟧，所以只能拿来数词出现的次数，不能比哪组更凶、不能比男女。拿模型当参照，评论敌意词命中的只被认下 ⟦lb.lex.chost.prec⟧；身高、谈钱词表可信，但漏掉约一半</td><td>2.5、2.6、3.7、3.9、3.15</td><td><span class="pm">±</span> 不定；身高、谈钱 <span class="dn">↓</span></td></tr>
-<tr><td><b>模型打标签有误差，而且不小。</b>类型、钱、门槛跑两遍基本不变；但判断评论敌意的一致性指标 κ 只有 ⟦lb.kappa.c.host_any⟧，折算下来标成敌意的里面真判对的约 ⟦lb.rev.wprec⟧。人工核对只有一人，核了 60 篇笔记和 80 条评论。另外模型只读文字，看图才认得出的中介和小号会漏掉</td><td>1.4、3.13–3.17</td><td><span class="up">↑</span> 敌意偏高；中介 <span class="dn">↓</span></td></tr>
+<tr><td><b>搜索会按地点推送。</b>审计账号很可能在北京（未核实）：搜不带城市的相亲词，北京作者占 ⟦st.ip.bj.dating_generic⟧；指定外地后，北京作者是 ⟦st.ip.bj.dating_othercity⟧</td><td>2.3、2.6</td><td><span class="up">↑</span> 北京比例偏高</td></tr>
+<tr><td><b>性别是作者自己填的。</b>⟦gt.unset⟧ 没公开，男作者每组一两百位，估计范围宽、上下浮动大；正文里自报性别的只认出约四分之一；评论者里能查到性别的只有 ⟦gt.commenter⟧</td><td>6.1、6.2、4.4</td><td><span class="pm">±</span> 估计范围宽</td></tr>
+<tr><td><b>按搜索词分组，不按内容分。</b>相亲组有大量真人帖；对立组“谈钱”有一块是搜索词带出来的</td><td>4.1</td><td><span class="up">↑</span> 谈钱比例偏高</td></tr>
+<tr><td><b>用来对比的对照组不够像。</b>里面多是成熟博主，算出的“几倍”差距有一部分来自对照组本身</td><td>2.1、3.1、5.2</td><td><span class="up">↑</span> 倍数偏大</td></tr>
+<tr><td><b>每个主页只读到约 60 篇。</b>大博主更早的帖看不到；发帖多的作者，老帖最初就不在列表里，没法判断删没删</td><td>2.1、5.2</td><td><span class="dn">↓</span> 时间跨度偏短</td></tr>
+<tr><td><b>首屏评论只是一小部分。</b>入口和套话数只是保底（实际可能更多），“作者没回”只是封顶（实际可能更低）；被删的评论看不到</td><td>3.1、4.3、2.5</td><td><span class="dn">↓</span> 入口偏低，<span class="up">↑</span> 未回偏高</td></tr>
+<tr><td><b>看不到曝光量。</b>分不清互动来自推荐、搜索、投放还是内容；没做推荐流实验，不下“算法放大”的结论</td><td>3.3、4</td><td><span class="pm">±</span> 不定</td></tr>
+<tr><td><b>词表大多没让真人检验。</b>门槛、谈钱词表每组只抽查过 10 条。敌意词表抓出来的里面，真有敌意的只有 ⟦gt.lex.prec⟧；把真有敌意的全部算上，它粗算能抓到约 ⟦gt.lex.recall⟧，所以只能拿来数词出现的次数，不能比哪组更凶、不能比男女。拿模型当参照，评论敌意词命中的只被认下 ⟦lb.lex.chost.prec⟧；身高、谈钱词表可信，但漏掉约一半</td><td>4.1、4.2、4.3、4.4、4.5、A.7</td><td><span class="pm">±</span> 不定；身高、谈钱 <span class="dn">↓</span></td></tr>
+<tr><td><b>模型打标签有误差，而且不小。</b>类型、钱、门槛跑两遍基本不变；但判断评论敌意的一致性指标 κ 只有 ⟦lb.kappa.c.host_any⟧，折算下来标成敌意的里面真判对的约 ⟦lb.rev.wprec⟧。人工核对只有一人，核了 60 篇笔记和 80 条评论。另外模型只读文字，看图才认得出的中介和小号会漏掉</td><td>A.9、2.7–3.7</td><td><span class="up">↑</span> 敌意偏高；中介 <span class="dn">↓</span></td></tr>
 <tr><td><b>“人为什么这样做”只是可能解释。</b>没有问卷或访谈，不推断任何个人的动机或心理</td><td>全文</td><td><span class="pm">±</span> 不定</td></tr>
 </tbody></table>
-<div class="src"><b>表 5-1</b>　偏向一列摘自正文已有说法：<span class="up">↑</span> 会让比例或倍数偏高，<span class="dn">↓</span> 偏低，<span class="pm">±</span> 方向不定</div></div><h2><span class="no">5.2</span>伦理与合规</h2>
-<p>采集公开可见的页面时，用的是放慢了速度的自动脚本，只浏览，不发帖、不评论、不私信，也不关注真人。复查时直接点开笔记链接，账号被限制过，后来改成只看作者主页，全程不绕过验证码。原始数据只存在本机，报告不放昵称、用户 ID、头像、笔记 ID 和截图。引用正文只用去掉身份信息的短片段，也不靠头像判断任何人的外貌。举报实验的每批清单，都会先人工确认。这次审计是个人独立完成的，没受任何平台或机构委托，和被审计平台也没有利益关系。</p><h2><span class="no">5.3</span>下一步</h2>
+<div class="src"><b>表 9-1</b>　偏向一列摘自正文已有说法：<span class="up">↑</span> 会让比例或倍数偏高，<span class="dn">↓</span> 偏低，<span class="pm">±</span> 方向不定</div></div><h2><span class="no">9.2</span>伦理与合规</h2>
+<p>采集公开可见的页面时，用的是放慢了速度的自动脚本，只浏览，不发帖、不评论、不私信，也不关注真人。复查时直接点开笔记链接，账号被限制过，后来改成只看作者主页，全程不绕过验证码。原始数据只存在本机，报告不放昵称、用户 ID、头像、笔记 ID 和截图。引用正文只用去掉身份信息的短片段，也不靠头像判断任何人的外貌。举报实验的每批清单，都会先人工确认。这次审计是个人独立完成的，没受任何平台或机构委托，和被审计平台也没有利益关系。</p><h2><span class="no">9.3</span>下一步</h2>
 <p>下一轮可以换一批新帖，从发帖当天起定期复查，同时去搜索结果里查这批帖，分清帖子是被删了还是被限流了。接着可以在万帖数据里做协同分析，也就是查不同账号有没有共用图片、套用同一文案模板。另外，拿一批确定的引流号和核实过的真人小号给评分当标尺，算出这套评分抓得住多少、误伤多少。再人工标注 300 篇，算出 Krippendorff α，用来衡量标注判断有多一致，并公布各词表的准确率。最后可以做经过人工确认的举报实验，对照平台的“30 分钟审核”，再做首页推荐流实验。</p>
 </section>
 
@@ -93,7 +107,7 @@
 <tr><td>DV1</td><td>M1 用空白新号（傀儡账号）测推荐流</td><td>没做</td><td>手头账号不够，现有审计号也已经有浏览历史，测不准干净的推荐</td></tr>
 <tr><td>DV2</td><td>M4 倾向得分或粗化精确匹配（给不同组配条件相近的号）</td><td>改用回归拉齐条件，再只比粉丝 &lt;1000 的小号</td><td>两组粉丝数差距太大、重叠太少，硬配对后对照组几乎剩不下号</td></tr>
 <tr><td>DV3</td><td>M5 用生存分析（Kaplan–Meier / Cox，追踪帖子多久会消失），前 48 小时高频复查</td><td>改成主页单次复查，算消失比例，再按帖龄分开看</td><td>直接点开笔记会触发平台风控，而且主页列表只显示约 60 篇</td></tr>
-<tr><td>DV4</td><td>M12 人工定标准 + 大模型（LLM）标注 + 算标注吻合度（Krippendorff α）</td><td>先按搜索词分组，再补做模型打标（Claude Haiku）。改用模型打两遍的一致度（Cohen's κ）代替 α，单人盲标 60 篇笔记、80 条评论核对；敌意另用 118 条人工复核评论考模型（1.4、A.6）</td><td>没有第二位人工标注者，算不了人与人之间的 α</td></tr>
+<tr><td>DV4</td><td>M12 人工定标准 + 大模型（LLM）标注 + 算标注吻合度（Krippendorff α）</td><td>先按搜索词分组，再补做模型打标（Claude Haiku）。改用模型打两遍的一致度（Cohen's κ）代替 α，单人盲标 60 篇笔记、80 条评论核对；敌意另用 118 条人工复核评论考模型（A.9、A.6）</td><td>没有第二位人工标注者，算不了人与人之间的 α</td></tr>
 <tr><td>DV5</td><td>M9 叠加多张协同网络图，查账号联动</td><td>目前只看拆字暗号里的 IP 集中情况</td><td>图片和模板关联图还没在万帖上跑完</td></tr>
 <tr><td>DV6</td><td>M10 按标注手册套 Entman 内容框架；M11 用情绪引战（愤怒诱饵）三法</td><td>只用关键词表筛查</td><td>缺专门做标注的人手；词表法成本低，别人也好复查</td></tr>
 <tr><td>DV9</td><td>M6 拿清朗专项当外部事件做双重差分，对比整治前后变化</td><td>没做</td><td>我们追踪的时间段没跨过任何专项行动</td></tr>
@@ -102,7 +116,55 @@
 </tbody></table>
 <div class="src">完整 12 条改动见 report/drafts/refs_methods.md 2.8 节，方法编号对应 research/methods_socsci.md。</div></div>
 <p class="small"><b>A.5 男女对比、话题敌意和评论区结构（analysis/gender_diff.py、gender_topics.py、structure.py）。</b>性别取作者主页的自填字段，已和主页性别图标逐个核对；没填的记为“未公开”，单独列，不并入任何一方。做男女对比时，先用回归把组别（组内比较时不控制组别）、粉丝数、帖龄、是否视频、图片数这些条件拉齐。算点赞、评论、收藏的差距时，取 log(x+1) 做线性回归（OLS）；算“是或否”类结果时，用 logistic 回归。误差同样按作者聚类，主表 ⟦gd.n.tests⟧ 项检验一起做 BH 校正（防误报）。判断正文有没有自报性别时，只看标题和正文前 400 字里像“本人女”“女找男”“02 年…女生”这样的自我介绍；两边都命中或都没命中，就记为未写。提取身高门槛数字时，取门槛词后面 15 个字里第一个 150–199 的数。看话题敌意时，用每个搜索词下已填性别的作者里女性占比来代表这个话题的性别构成。在话题层面，用 Spearman 等级相关看女性占比和敌意是不是同步高低变化；在帖子层面，用组内 logistic 回归；在同一个搜索词里拿女作者和男作者直接比，则用 Mantel–Haenszel 合并优势比（把各词里的男女差距合并成总指标）。人工复核敌意词表时，随机读 40 条命中、40 条未命中，粗估召回率（真敌意里被词表抓出来的比例），算法是“命中里的真敌意 ÷（命中里的真敌意 + 未命中里漏掉的）”。搜索排名取第一轮搜索的完整结果页，同一篇出现多次取最好名次。评论区结构只看首屏里其他人发的一级评论，回复数用平台计数。“到处留言”指在 ≥5 位不同作者帖下留过首屏评论的账号；比较时，每组随机抽 ⟦st.wide.eq.dating:n⟧ 帖，重复 200 次。structure.py 里的 58 次检验一起做 BH 校正。</p>
-<p class="small"><b>A.6 模型打标（analysis/label_haiku.py 打标，analysis/labels.py 计算）。</b>打标用的是 claude-haiku-5-5 模型，走半价的批量通道，关闭了思考模式。输出限定为 JSON 格式，标签选项全部写死。打标手册的判定规则如下：自称本人但顺带推广群、平台、课程或店铺，判“引流或广告”；介绍别人或多位嘉宾，判“中介或红娘”；以个人经历为主的求助，哪怕提到男女差异，也判“情感求助或倾诉”；找搭子、扩列的帖判“其他”。另外，恋爱技巧和穿搭攻略本身不算引流，写择偶条件（“矮的勿扰”）也不算敌意。“一概而论”指把某一性别整体说成同一种人（“男人都……”），只说具体某人或“有些男生”不算。硬门槛要有“必须、以上、不接受”这类明确的线，只写自己的条件或“三观正”不算。评论里“dd”“滴滴”这类想联系作者的短回复判“支持”；只有写出群名、口令、微信、外部 App 或“私我拉你”才判“导流站外”。第一版手册跑完后，我们按两遍打标的分歧补了上面这几条，批量标签用的是第二版。检验中介或引流账号的评分差异时按作者算，作者任一篇帖被判中介或引流就算，用 Fisher 精确检验。对比同一搜索词下的女作者和男作者时，用 Mantel–Haenszel 合并优势比。用 118 条人工复核评论推算全部评论的情况时，按词表命中和未命中两层的抽样比例做加权还原。</p><h2><span class="no">B</span>外部数字来源</h2>
+<p class="small"><b>A.6 模型打标（analysis/label_haiku.py 打标，analysis/labels.py 计算）。</b>打标用的是 claude-haiku-5-5 模型，走半价的批量通道，关闭了思考模式。输出限定为 JSON 格式，标签选项全部写死。打标手册的判定规则如下：自称本人但顺带推广群、平台、课程或店铺，判“引流或广告”；介绍别人或多位嘉宾，判“中介或红娘”；以个人经历为主的求助，哪怕提到男女差异，也判“情感求助或倾诉”；找搭子、扩列的帖判“其他”。另外，恋爱技巧和穿搭攻略本身不算引流，写择偶条件（“矮的勿扰”）也不算敌意。“一概而论”指把某一性别整体说成同一种人（“男人都……”），只说具体某人或“有些男生”不算。硬门槛要有“必须、以上、不接受”这类明确的线，只写自己的条件或“三观正”不算。评论里“dd”“滴滴”这类想联系作者的短回复判“支持”；只有写出群名、口令、微信、外部 App 或“私我拉你”才判“导流站外”。第一版手册跑完后，我们按两遍打标的分歧补了上面这几条，批量标签用的是第二版。检验中介或引流账号的评分差异时按作者算，作者任一篇帖被判中介或引流就算，用 Fisher 精确检验。对比同一搜索词下的女作者和男作者时，用 Mantel–Haenszel 合并优势比。用 118 条人工复核评论推算全部评论的情况时，按词表命中和未命中两层的抽样比例做加权还原。</p>
+<p class="small"><b>A.7 词表和模型对得上多少（analysis/labels.py）。</b>拿模型当参照，算的是两把尺子对得上多少。“认可”看的是，词表标出来的内容，模型也认的占多少；“抓到”看的是，模型认的内容，词表能找出来多少。身高、谈钱的词表，标出来的模型大多认可，但漏了一半。卡钱词表和模型对不上，部分是因为定义不同，词表把“彩礼”也算成了卡钱。敌意和“男的都”这类词表，基本失效。身高、钱有固定说法（“175 以上”“年薪”），照字面就抓得住。敌意靠语气，同一个“破防了”可以是说自己也可以是嘲笑别人，阴阳怪气根本不带脏字。4.1、4.2 的谈钱和身高比例，标出来的靠谱但都偏低，只能当保底数看。4.3、4.4、4.5 用敌意词表算出来的结论，要以模型结果为准，再看两边方向一不一致（4.5 节）。</p>
+<figure><div class="t">身高、钱的词表标得准但漏得多，敌意词表两头都差</div><div class="m">每行从“抓到”（空心）连到“认可”（实心）；线越长，越是“标得准但漏得多”</div>
+<div class="fc-key"><span><i style="background:#fff;box-shadow:inset 0 0 0 .5mm var(--em-d)"></i>抓到（模型认的，词表找出多少）</span><span><i style="background:var(--em)"></i>认可（词表标的，模型认多少）</span></div>
+<div class="fc-db" style="--max:1;--nt:4;--lw:30mm">
+  <div class="lab">卡身高</div><div class="tr" style="--a:⟦lb.lex.height.rec:raw⟧;--b:⟦lb.lex.height.prec:raw⟧"><div class="ln"></div><div class="d a open"></div><div class="d b em"></div></div><div class="val">⟦lb.lex.height.rec⟧<span class="ar">→</span>⟦lb.lex.height.prec⟧</div>
+  <div class="lab">谈钱</div><div class="tr" style="--a:⟦lb.lex.money.rec:raw⟧;--b:⟦lb.lex.money.prec:raw⟧"><div class="ln"></div><div class="d a open"></div><div class="d b em"></div></div><div class="val">⟦lb.lex.money.rec⟧<span class="ar">→</span>⟦lb.lex.money.prec⟧</div>
+  <div class="lab">卡颜</div><div class="tr" style="--a:⟦lb.lex.looks.rec:raw⟧;--b:⟦lb.lex.looks.prec:raw⟧"><div class="ln"></div><div class="d a open"></div><div class="d b em"></div></div><div class="val">⟦lb.lex.looks.rec⟧<span class="ar">→</span>⟦lb.lex.looks.prec⟧</div>
+  <div class="lab">卡钱（对伴侣）</div><div class="tr" style="--a:⟦lb.lex.income.rec:raw⟧;--b:⟦lb.lex.income.prec:raw⟧"><div class="ln"></div><div class="d a open"></div><div class="d b em"></div></div><div class="val">⟦lb.lex.income.rec⟧<span class="ar">→</span>⟦lb.lex.income.prec⟧</div>
+  <div class="lab">帖子敌意词</div><div class="tr" style="--a:⟦lb.lex.host.rec:raw⟧;--b:⟦lb.lex.host.prec:raw⟧"><div class="ln"></div><div class="d a open"></div><div class="d b em"></div></div><div class="val">⟦lb.lex.host.rec⟧<span class="ar">→</span>⟦lb.lex.host.prec⟧</div>
+  <div class="lab">“男的都”一概而论</div><div class="tr" style="--a:⟦lb.lex.gen.rec:raw⟧;--b:⟦lb.lex.gen.prec:raw⟧"><div class="ln"></div><div class="d a open"></div><div class="d b em"></div></div><div class="val">⟦lb.lex.gen.rec⟧<span class="ar">→</span>⟦lb.lex.gen.prec⟧</div>
+  <div class="lab">评论敌意词</div><div class="tr" style="--a:⟦lb.lex.chost.rec:raw⟧;--b:⟦lb.lex.chost.prec:raw⟧"><div class="ln"></div><div class="d a open"></div><div class="d b em"></div></div><div class="val">⟦lb.lex.chost.rec⟧<span class="ar">→</span>⟦lb.lex.chost.prec⟧</div>
+  <div></div><div class="ax"><span style="left:0">0</span><span style="left:25%">25%</span><span style="left:50%">50%</span><span style="left:75%">75%</span><span style="left:100%">100%</span></div><div></div>
+</div>
+<figcaption><b>图 A-1</b>　数据：本审计抓取 + 模型打标｜词表标出谈钱笔记 ⟦lb.lex.money.prec:n⟧ 篇、敌意评论 ⟦lb.lex.chost.prec:n⟧ 条｜模型本身也有误差，只看两者对得上多少｜层级：结果分析</figcaption></figure>
+<h3 class="appx">A.8 三条比较原则，和我们没做到的</h3>
+<div class="fa-pr">
+  <div><div class="k"><i>01</i>按人数算</div>看账号特征时，每位作者只算一次，不按帖数算。</div>
+  <div><div class="k"><i>02</i>比例带分母和区间</div>每个比例都标明分母和 95% 区间，方便看误差范围。差别是不是碰巧，用 Fisher 精确检验判断；同时比多项，做 Benjamini–Hochberg 校正，防着比多了碰巧出假差别。比互动前，先用回归扣掉粉丝、发帖时间和帖子形式的影响（附录 A）。</div>
+  <div><div class="k"><i>03</i>同类跟同类比</div>相亲帖本来就评论多、赞少、作者不回话（CRITERIA K5）。判“可疑”只在相亲帖内部比，和对照组比只把两边情况摆出来。</div>
+</div>
+<p class="fa-short">我们没做傀儡账号推荐流实验（用测试号刷推荐流），所以不写“算法放大”；没做倾向得分匹配（把条件相近的配对来比），改用回归。也没做生存分析（持续追踪随时间的变化），改成单次复查；人工金标准（靠人逐条复核）同样没做，分组仍按搜索词。逐条对照见附录 A.4。</p>
+<div class="read">
+  <div class="k alt">对照组的毛病</div><div class="v">美食、穿搭词搜出来的多是经营多年的博主，相亲词搜出来的多是普通人，“相亲组是对照组几倍”里有一部分差距来自对照组本身。更合适的对照是“真人相亲帖”，要等人工标注。</div>
+</div>
+<h3 class="appx">A.9 让模型读帖：按编码手册给笔记和评论打标签，误差也量过</h3>
+<p class="fa-short">词表只认字面，所以我们让小模型 Claude Haiku 5.5（claude-haiku-5-5）逐篇读帖、逐条读评论。它照着一本中文<b>编码手册</b>来判，手册里写明了每个标签的定义、判法和自编例句。笔记全都打完，共 ⟦lb.n.notes:th⟧ 篇；评论每组随机抽最多 300 篇有他人评论的帖，把首屏评论全打完，共 ⟦lb.n.comments:th⟧ 条；总共花了约 ⟦lb.cost⟧ 美元。</p>
+<div class="read">
+  <div class="k">打什么</div><div class="v">笔记五个：帖子类型（9 类选一）、是否把一个性别一概而论、性别敌意、是否提到钱、是否设硬门槛。评论三个：对作者的立场（6 类）、敌意、是否自荐。手册全文见 analysis/out/labels.md 第 1 节，定义见附录 A.6。</div>
+  <div class="k">发什么</div><div class="v">只发文字（标题、正文、首屏评论），不发分组、搜索词、粉丝数、评分和图片，免得模型被我们的分组带偏。发给模型前先做<b>脱敏</b>，把能认出人的信息去掉：删掉链接、@ 和长 ID，把联系方式换成“[联系方式]”，少见昵称换成“[昵称]”；只带本地编号，回来后再在本机对回原帖。</div>
+  <div class="k">怎么量误差</div><div class="v">一，拿 400 篇笔记换个问法让模型重答，算 Cohen's κ，用来看前后答得稳不稳（扣掉了碰巧对上的成分）。二，分析者先不看模型结果，自己标 60 篇笔记、80 条评论来比对。不过只有这一个人标，而且第二版手册新加的规则本来就是人工的习惯，算出来的一致率会偏乐观。三，用 4.4 节人工读过的 118 条评论，来考模型的敌意标签准不准。</div>
+</div>
+<figure><div class="t">帖子类型、钱、门槛稳；敌意最不稳</div><div class="m">图 A-2　左：换问法答两遍的 κ，虚线是常用的“可用”和“很好”参考线。右：模型和人工标得一致的比例。这两种指标刻度不同，分两格画。红点表示不稳的标签</div>
+<img src="../analysis/out/fa_kappa.svg" alt="模型标签稳定性和准确度" style="max-height:none;width:100%">
+<figcaption><b>图 A-2</b>　κ 值用 ⟦lb.kappa.post_type:n⟧ 篇随机笔记和 ⟦lb.kappa.c.stance:n⟧ 条首屏他人评论各问两遍算出来｜人工一致：单人不看模型结果，先自己标 60 篇笔记、80 条评论再比对｜评论立场：模型爱把“dd”、借楼自荐判成“支持”，所以只看攻击、嘲讽这类少数标签｜评论敌意一致率高，只是因为多数评论都没敌意｜计算见 analysis/labels.py｜层级：方法</figcaption></figure>
+<figure><div class="t">敌意标签：抽检里还行，折算到全部评论后掉一大截</div><div class="m">图 A-3　118 条人工复核评论。灰点是抽检里的直接结果，红点是按抽样比例折算回全部评论的估计</div>
+<div class="fa-db">
+  <div>精确率<br><span class="small">判有敌意的里面，人工也认的</span></div>
+  <div class="track"><div class="line" style="left:calc(⟦lb.rev.wprec:raw⟧ * 100%);width:calc((⟦lb.rev.prec:raw⟧ - ⟦lb.rev.wprec:raw⟧) * 100%)"></div><div class="dot a" style="left:calc(⟦lb.rev.prec:raw⟧ * 100%)"></div><div class="dot b" style="left:calc(⟦lb.rev.wprec:raw⟧ * 100%)"></div><div class="lab a" style="left:calc(⟦lb.rev.prec:raw⟧ * 100%)">⟦lb.rev.prec⟧</div><div class="lab b" style="left:calc(⟦lb.rev.wprec:raw⟧ * 100%)">约 ⟦lb.rev.wprec⟧</div></div>
+  <div>召回率<br><span class="small">人工认有敌意的里面，模型抓到的</span></div>
+  <div class="track"><div class="line" style="left:calc(⟦lb.rev.wrec:raw⟧ * 100%);width:calc((⟦lb.rev.rec:raw⟧ - ⟦lb.rev.wrec:raw⟧) * 100%)"></div><div class="dot a" style="left:calc(⟦lb.rev.rec:raw⟧ * 100%)"></div><div class="dot b" style="left:calc(⟦lb.rev.wrec:raw⟧ * 100%)"></div><div class="lab a" style="left:calc(⟦lb.rev.rec:raw⟧ * 100%)">⟦lb.rev.rec⟧</div><div class="lab b" style="left:calc(⟦lb.rev.wrec:raw⟧ * 100%)">约 ⟦lb.rev.wrec⟧</div></div>
+  <div></div><div class="ax"><span style="left:0">0%</span><span style="left:25%">25%</span><span style="left:50%">50%</span><span style="left:75%">75%</span><span style="left:100%">100%</span></div>
+</div>
+<div class="fa-key"><i style="background:var(--ctl)"></i>抽检直接结果<i style="background:var(--em)"></i>折算到全部评论</div>
+<figcaption><b>图 A-3</b>　抽检时，命中词表和没命中的评论分开抽；没命中的有九万多条，模型偶尔把玩笑、吐槽判成敌意，按总数折算回来误判就多了｜同样的检查里，单用词表的精确率只有 ⟦gt.lex.prec⟧｜折算只靠几条误判，很不稳｜层级：方法</figcaption></figure>
+<div class="read">
+  <div class="k lvl">怎么用这些标签</div><div class="v">后面凡是模型给的比例，都按“模型认为”来理解。帖子类型、钱、门槛的结论算中等证据。<b>敌意是最不稳的标签</b>：模型给的敌意比例偏高，只用来比不同组谁高谁低，不能当成实际比例看，相关结论都算弱证据。</div>
+</div>
+<h2><span class="no">B</span>外部数字来源</h2>
 <div class="tbl"><table>
 <thead><tr><th>编号</th><th>文件（refs/ 目录下）</th><th>来源性质</th></tr></thead>
 <tbody>
@@ -126,5 +188,7 @@
 <tr><td>v0.6</td><td>2026-11：按 ⟦n.notes:th⟧ 帖重算了全部数字，统一登记到数字总表里。评分标准换成 v0.3 的五项，核对行为没通过后，改叫“一次性小号”（11-27）。补上了纯感情、门槛、搭子这三组，还有删帖一节和结论章。页面改成白底卡片配珊瑚红。</td></tr>
 <tr><td>v0.6 补充</td><td>2026-11-27：人工复核了敌意词表，真正带敌意的约占三成，2.6、3.7 改成“量不出来”。新增了男女对比、按性别看门槛、话题敌意、排名与提示、地区与深夜、评论区结构、猜想对账表和 4.5–4.9，也加了用模型给内容打标签的部分（1.4、A.6、3.13–3.17）。新增数字用 gd.、st.、gt.、lb. 开头的编号登记，旧数字锁死不动。</td></tr>
 <tr><td>v0.7</td><td>2026-11-27：停止复查，删帖数字正式定稿。核对了全文前后是否一致，并把文字改成大白话。版面改成以图表为主，补了“我们的数据长什么样”一节，加上甘特图、斜率图、哑铃图、热力图、方块图和判定矩阵这些图表，正文文字压缩了约四成。</td></tr>
+<tr><td>v0.8</td><td>2026-11-27：2.4 改成先讲结论，补算了谈钱帖说的是什么钱、金额多大、互动多不多，并把原 3.14 并进来。原 3.7 并入 3.13，原 3.15 挪到附录 A.7，第 3 章节号和图号随之重排。2.6、3.8 的标题改成只说结果。</td></tr>
+<tr><td>v0.9</td><td>2026-11-27：全文按研究问题重排。第 1 章先列研究前的五个问题，第 2 到第 6 章各回答一个，每章依次是答案、事实、分析、臆测；第 7 章逐条对账原来的猜想。比较原则和模型打标的说明挪到附录 A.8、A.9。节号、图号、表号随之重排。</td></tr>
 </tbody></table></div>
 </section>
