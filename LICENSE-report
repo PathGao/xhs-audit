@@ -1,0 +1,17 @@
+Copyright (c) 2026 the author
+
+The report, docs/, numbers/numbers.md and README.md are licensed under the
+Creative Commons Attribution 4.0 International License (CC BY 4.0).
+The report text inside the templates in code/report/src/ is also available
+under CC BY 4.0.
+
+You are free to share and adapt this material for any purpose, including
+commercially, as long as you give appropriate credit, provide a link to the
+license, and indicate if changes were made.
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+Summary: https://creativecommons.org/licenses/by/4.0/
+
+This license does not cover third-party materials cited in the report
+(platform announcements, news articles, regulatory documents). They are not
+included in this repository; only their source list is given.

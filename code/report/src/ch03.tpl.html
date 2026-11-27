@@ -1,0 +1,411 @@
+<!-- ===================== 03 结果分析 ===================== -->
+<style>
+/* package C (chapter 03) figure classes. Shared tokens --em --em-d --em-l --ctl --ctl-l --ink2 come from shell.html. */
+figure img[src*="/fc_"] { max-height: none; width: auto; max-width: 100%; }
+figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { max-height: 46mm; } figure img[src*="lb_stance"] { max-height: 50mm; }
+.fc-tiles { display: grid; grid-template-columns: repeat(var(--c, 2), 1fr); gap: 3mm; }
+.fc-tile { background: #FBF8F7; border-radius: 2.6mm; padding: 2.2mm 3.5mm 2mm; }
+.fc-tile .l { font: 500 7.6pt/1.45 var(--sans); color: var(--dark); }
+.fc-tile .l i { display: inline-block; width: 2.2mm; height: 2.2mm; border-radius: .5mm; margin-right: 1.4mm; vertical-align: -.1mm; background: var(--em-l); }
+.fc-tile.em .l i { background: var(--em); } .fc-tile.ctl .l i { background: var(--ctl); }
+.fc-tile .v { font: 700 19pt/1.1 var(--num); color: var(--ink); margin: 1mm 0 .4mm; }
+.fc-tile.em .v { color: var(--em); }
+.fc-tile .v small { font-size: 11pt; font-weight: 600; margin-left: .3mm; }
+.fc-tile .s { font: 400 7pt/1.5 var(--sans); color: var(--dark); }
+.fc-note { font: 400 7.8pt/1.6 var(--sans); color: var(--ink); margin-top: 2.2mm; }
+/* dumbbell / dot rows: --max on the block, --a --b (or --x, --lo, --hi) on each track, all bare registry values */
+.fc-db { display: grid; grid-template-columns: var(--lw, 40mm) 1fr var(--vw, 27mm); column-gap: 3mm; align-items: center; font: 400 7.8pt/1.35 var(--sans); }
+.fc-db .lab { text-align: right; padding: 1mm 0; }
+.fc-db .tr { position: relative; height: 5.6mm; background-image: linear-gradient(90deg, #EEE8E6 .2mm, transparent .2mm); background-size: calc(100% / var(--nt, 3)) 100%; border-right: .2mm solid #EEE8E6; }
+.fc-db .val { font: 500 7.6pt var(--num); white-space: nowrap; }
+.fc-db .val .ar { color: var(--mid); margin: 0 .8mm; font-family: var(--sans); }
+.fc-db .ln { position: absolute; top: 50%; height: .7mm; margin-top: -.35mm; background: var(--em-l); border-radius: .35mm;
+  left: calc(min(var(--a), var(--b)) / var(--max) * 100%); width: calc((max(var(--a), var(--b)) - min(var(--a), var(--b))) / var(--max) * 100%); }
+.fc-db .d { position: absolute; top: 50%; width: 2.7mm; height: 2.7mm; margin: -1.35mm 0 0 -1.35mm; border-radius: 50%; box-shadow: 0 0 0 .5mm #fff; }
+.fc-db .d.a { left: calc(var(--a) / var(--max) * 100%); }
+.fc-db .d.b { left: calc(var(--b) / var(--max) * 100%); }
+.fc-db .d.x { left: calc(var(--x) / var(--max) * 100%); }
+.fc-db .d.ctl { background: var(--ctl); } .fc-db .d.em { background: var(--em); } .fc-db .d.eml { background: var(--em-l); }
+.fc-db .d.open { background: #fff; box-shadow: inset 0 0 0 .5mm var(--em-d), 0 0 0 .5mm #fff; }
+.fc-db .ci { position: absolute; top: 50%; height: .3mm; margin-top: -.15mm; background: var(--ink); opacity: .5;
+  left: calc(var(--lo) / var(--max) * 100%); width: calc((var(--hi) - var(--lo)) / var(--max) * 100%); }
+.fc-db .ref { position: absolute; top: 0; bottom: 0; width: 0; border-left: .35mm solid var(--ink2); left: calc(var(--r) / var(--max) * 100%); }
+.fc-db .ref.soft { border-left: .3mm solid var(--ctl); }
+.fc-db .ax { position: relative; height: 4mm; font: 400 6.8pt var(--num); color: var(--dark); }
+.fc-db .ax span { position: absolute; top: .6mm; transform: translateX(-50%); }
+.fc-db .ax.top span { top: auto; bottom: .4mm; white-space: nowrap; font-family: var(--sans); }
+.fc-db .row-gap { height: 0; }
+.fc-key { display: flex; gap: 5mm; justify-content: flex-end; font: 400 7.2pt var(--sans); color: var(--dark); margin: -.5mm 0 1.5mm; }
+.fc-key i { display: inline-block; width: 2.4mm; height: 2.4mm; border-radius: 50%; margin-right: 1.2mm; vertical-align: -.2mm; }
+.fc-key i.sq { border-radius: .5mm; }
+/* unit array and waffle */
+.fc-units { display: grid; grid-template-columns: repeat(var(--cols, 20), var(--u, 3.4mm)); gap: var(--g, .7mm); }
+.fc-units b { display: block; width: var(--u, 3.4mm); height: var(--u, 3.4mm); border-radius: .6mm; background: var(--em); }
+.fc-units b.o { background: #fff; box-shadow: inset 0 0 0 .3mm var(--ctl); }
+.fc-units b.g { background: var(--ctl-l); }
+.fc-units b.h { background: repeating-linear-gradient(45deg, var(--em-d) 0 .5mm, #F3B9BD .5mm 1mm); }
+.fc-unitrow { display: grid; grid-template-columns: auto 1fr; gap: 6mm; align-items: center; }
+.fc-legend { font: 400 7.8pt/1.6 var(--sans); }
+.fc-legend div { margin-bottom: 1.6mm; }
+.fc-legend i { display: inline-block; width: 3mm; height: 3mm; border-radius: .6mm; margin-right: 1.6mm; vertical-align: -.4mm; background: var(--em); }
+.fc-legend i.o { background: #fff; box-shadow: inset 0 0 0 .3mm var(--ctl); } .fc-legend i.g { background: var(--ctl-l); }
+.fc-legend i.h { background: repeating-linear-gradient(45deg, var(--em-d) 0 .5mm, #F3B9BD .5mm 1mm); }
+.fc-legend .n { font-weight: 600; }
+/* 100% segmented bar */
+.fc-seg { display: flex; height: 7mm; gap: .6mm; }
+.fc-seg div { border-radius: 1mm; display: flex; align-items: center; padding-left: 2mm; font: 600 7.6pt var(--num); color: #fff; white-space: nowrap; }
+.fc-seg .s1 { background: var(--em); } .fc-seg .s2 { background: var(--em-l); color: var(--ink); } .fc-seg .s3 { background: var(--ctl-l); color: var(--ink); font-family: var(--sans); font-weight: 400; }
+/* before / after strip for 3.18 */
+.fc-flow { display: grid; grid-template-columns: 1fr 7mm 1fr; align-items: stretch; margin: 2mm 0 3mm; font: 400 7.8pt/1.55 var(--sans); }
+.fc-flow > div { border-radius: 2.6mm; padding: 2.6mm 3.5mm; }
+.fc-flow .pre { background: #F4F2F1; color: var(--dark); border: .3mm dashed var(--ctl); }
+.fc-flow .post { background: var(--blush); }
+.fc-flow .arr { display: flex; align-items: center; justify-content: center; color: var(--mid); font-size: 12pt; padding: 0; }
+.fc-flow b { display: block; color: var(--ink); margin-bottom: .6mm; }
+/* verdict matrix: one grid per row (block rows split cleanly between pages) */
+.fc-vm { margin: 3mm 0 5mm; font: 400 7.3pt/1.3 var(--sans); }
+.fc-vm > .t { font: 600 9.8pt/1.45 var(--sans); margin-bottom: 2mm; break-after: avoid; }
+.fc-vm > .t::before { content: ""; display: inline-block; width: 1mm; height: 3.2mm; background: var(--red); border-radius: .5mm; margin-right: 2mm; vertical-align: -.4mm; }
+.fc-vm .fc-r { display: grid; grid-template-columns: 15mm 46mm repeat(5, 9.5mm) 1fr; column-gap: 1.5mm; align-items: center; padding: .55mm 0; border-bottom: .2mm solid var(--line); break-inside: avoid; }
+.fc-vm .fc-r > :first-child { color: var(--dark); white-space: nowrap; padding-left: 1mm; }
+.fc-vm .fc-r .k { color: var(--dark); }
+.fc-vm .fc-r .c { text-align: center; }
+.fc-vm .fc-r.h { font-weight: 600; color: var(--dark); border-bottom: .4mm solid var(--red-l); align-items: end; break-after: avoid; }
+.fc-vm .fc-r.h .c { font-weight: 500; font-size: 6.8pt; line-height: 1.2; }
+.fc-vm .fc-r.g { display: block; font-weight: 600; color: var(--red-d); background: #FAF8F7; padding: 1.2mm 1mm .8mm; break-after: avoid; }
+.fc-vm .c i { display: inline-block; width: 2.6mm; height: 2.6mm; border-radius: 50%; vertical-align: -.3mm; }
+.fc-vm .c.v-yes i { background: var(--fact); } .fc-vm .c.v-part i { background: #7FA6E6; }
+.fc-vm .c.v-no i { background: var(--em); } .fc-vm .c.v-rev i { background: var(--em-d); }
+.fc-vm .c.v-na i { background: #fff; box-shadow: inset 0 0 0 .35mm var(--ctl); }
+</style>
+<section class="part">
+<div class="opener"><div class="big">03</div><div class="path">PART 03 · ANALYSIS</div><h1>结果分析<span class="dot">.</span></h1>
+<div class="lead"><div>相亲、找搭子这类帖“评论多、点赞少”，是用途决定的，不是异常</div><div>小号评分高的账号更像一次性小号，但拿不出它们在引流的证据</div><div>评论区留入口的人，和主页像一次性小号的作者，其实是两拨人</div><div>小号评分最高的账号，发的帖反而最少消失，更像发完就不管的号</div><div>提到门槛和钱是不是更容易起冲突，靠现有的词表（预先列好的词语清单）测不出来</div><div>不填性别的相亲作者多半是女性，“没填性别”不能当假号证据</div><div>女性作者多的话题里，评论区的敌意词并没有更多，但这套敌意词表很不准</div><div>地区分布反映的是同城推送，城市对不上、深夜发帖都不是小号信号</div><div>让模型逐篇读帖：相亲帖大多像真人，对立组里挑事的少，敌意词表的判断和模型对不上</div><div>平台说法和我们看到的，大多只能并列摆着，不能相减。我们也会把研究者原来的猜想逐条对账</div></div><span class="chip ana">结果分析</span></div>
+
+<!-- ============ 3.1 ============ --><h2><span class="no">3.1</span>同等条件下，相亲帖的赞是对照帖的 ⟦reg.likes.dating⟧ 倍，评论是 ⟦reg.comments.dating⟧ 倍</h2>
+<p><span class="chip ana">结果分析</span>为了单看帖子类型的差别，我们先用回归模型排除其他因素的干扰，把粉丝数、发帖时间、图文还是视频、图片数这些条件拉齐，并把同一作者发的多篇帖归到一起算，共分析了 ⟦reg.likes.dating:n⟧ 篇。算下来，相亲帖的赞是对照帖的 ⟦reg.likes.dating⟧ 倍（大致范围 ⟦reg.likes.dating:ci⟧），评论是对照帖的 ⟦reg.comments.dating⟧ 倍（大致范围 ⟦reg.comments.dating:ci⟧），也就是赞少、评论多。门槛帖和搭子帖也是这个趋势，纯感情帖则和对照帖接近。</p>
+<figure><div class="t">找人的帖都是赞少、评论多：线从点赞斜向评论</div><div class="m">这里画的是和对照帖相比的倍数，采用对数刻度（方便同时看清相差很大的倍数）；灰线代表 1 倍（和对照帖一样）；竖线是 95% 置信区间（真实倍数大概率在这段范围里）</div>
+<img src="../analysis/out/fc_01_slope.svg">
+<figcaption><b>图 3-1</b>　数据：本审计抓取｜⟦reg.likes.dating:n⟧ 篇有粉丝数的笔记｜已排除粉丝数、发帖时间、图文或视频、图片数的影响｜模型和区间见附录 A.2｜层级：结果分析</figcaption></figure>
+<div class="read">
+  <div class="k">人为什么这样做</div><div class="v">点赞代表“内容好，想留着”，相亲帖和搭子帖不靠内容取胜。它更像“报名处”，想认识的人都去评论区发自我介绍、留“已私”。</div>
+  <div class="k alt">别的解释</div><div class="v">流量来源不一样：相亲帖靠人搜，对照帖还有粉丝和推荐流。我们拿不到曝光量，不知道帖子总共被多少人看到，所以互动高也可能来自推荐、搜索、投放或内容本身。</div>
+  <div class="k lvl">证据层级</div><div class="v">结果分析：这只是排除外在条件影响后看到的关联，不能说成“算法放大”或“刷量”。</div>
+</div>
+
+<!-- ============ 3.2 ============ --><h2><span class="no">3.2</span>评分 4–5 分的号更像一次性小号，拿不出它们在引流的证据</h2>
+<p><span class="chip ana">结果分析</span>研究者刷了几天小红书，判断这类相亲帖“极大概率是引流号”（CRITERIA 第十节），这个判断来自使用经验。先看分数怎么分布，再拿评分时<b>没用到</b>的行为来核对：高分号是不是更常做引流号会做的事。</p>
+<figure><div class="t">相亲组作者的分数整体偏高，对照组几乎没人到 4 分</div><div class="m">每位作者只算一次，按 0–5 分看占本组作者的比例；上半是相亲组，下半是对照组</div>
+<img src="../analysis/out/fc_17_score_dist.svg">
+<figcaption><b>图 3-2</b>　数据：本审计抓取｜有主页数据的作者｜评分定义见 analysis/shell.py v0.3｜计算见 analysis/score_check.py 第 4 节｜层级：结果分析</figcaption></figure>
+<figure><div class="t">高分号做引流动作的比例，和低分号看不出差别</div><div class="m">相亲组作者，每位看第一篇帖；灰点 0–1 分，红点 4–5 分；横轴是有这种行为的作者占比</div>
+<div class="fc-key"><span><i style="background:var(--ctl)"></i>0–1 分作者</span><span><i style="background:var(--em)"></i>4–5 分作者</span></div>
+<div class="fc-db" style="--max:.15;--nt:3;--lw:46mm">
+  <div class="lab">图片和别的账号几乎一样</div><div class="tr" style="--a:⟦val.img.01:raw⟧;--b:⟦val.img.45:raw⟧"><div class="ln"></div><div class="d a ctl"></div><div class="d b em"></div></div><div class="val">⟦val.img.01⟧<span class="ar">→</span>⟦val.img.45⟧</div>
+  <div class="lab">帖子文字和别的账号共用</div><div class="tr" style="--a:⟦val.tpl.01:raw⟧;--b:⟦val.tpl.45:raw⟧"><div class="ln"></div><div class="d a ctl"></div><div class="d b em"></div></div><div class="val">⟦val.tpl.01⟧<span class="ar">→</span>⟦val.tpl.45⟧</div>
+  <div class="lab">作者自己在评论区发引流入口</div><div class="tr" style="--a:⟦val.own.01:raw⟧;--b:⟦val.own.45:raw⟧"><div class="ln"></div><div class="d a ctl"></div><div class="d b em"></div></div><div class="val">⟦val.own.01⟧<span class="ar">→</span>⟦val.own.45⟧</div>
+  <div class="lab">别的账号在评论区发引流入口</div><div class="tr" style="--a:⟦val.third.01:raw⟧;--b:⟦val.third.45:raw⟧"><div class="ln"></div><div class="d a ctl"></div><div class="d b em"></div></div><div class="val">⟦val.third.01⟧<span class="ar">→</span>⟦val.third.45⟧</div>
+  <div class="lab"><b>前三种任一种</b></div><div class="tr" style="--a:⟦val.any.01:raw⟧;--b:⟦val.any.45:raw⟧"><div class="ln"></div><div class="d a ctl"></div><div class="d b em"></div></div><div class="val">⟦val.any.01⟧<span class="ar">→</span>⟦val.any.45⟧</div>
+  <div class="lab">模型读帖判为中介、红娘或引流</div><div class="tr" style="--a:⟦lb.band01.lead:raw⟧;--b:⟦lb.band45.lead:raw⟧"><div class="ln"></div><div class="d a ctl"></div><div class="d b em"></div></div><div class="val">⟦lb.band01.lead⟧<span class="ar">→</span>⟦lb.band45.lead⟧</div>
+  <div></div><div class="ax"><span style="left:0">0</span><span style="left:33.33%">5%</span><span style="left:66.67%">10%</span><span style="left:100%">15%</span></div><div></div>
+</div>
+<div class="fc-note">“前三种任一种”：4–5 分的比例是 0–1 分的 <b>⟦val.any.rr⟧ 倍</b>，95% 把握下的估计范围是 ⟦val.any.rr:ci⟧，里面包住了代表“没差别”的 1，说明这点差别可能只是碰巧。</div>
+<figcaption><b>图 3-3</b>　数据：本审计抓取｜图片按感知哈希比对（看图片长得像不像），排除默认头像和 App 自带文字卡片｜计算见 analysis/score_check.py｜最后一行：作者任何一篇帖被模型判为中介或引流就算，共 ⟦lb.band01.lead:n⟧ 和 ⟦lb.band45.lead:n⟧ 位作者（1.4 节）｜层级：结果分析</figcaption></figure>
+<p>真在评论区自己挂群的号多是低分号：挂群的大多是经营过的号，粉丝和旧帖都不少。让模型读帖，结果也一样：被判成中介或引流的帖，作者粉丝中位数（排在正中间的水平）是 ⟦lb.fans.lead⟧，其余帖是 ⟦lb.fans.other⟧；4–5 分的号和其余作者相比，被判成这类号的优势比（衡量两边可能性相差多大）是 ⟦lb.band.or⟧，看不出可靠差别。反过来看，高分号里有 ⟦fail.posted1.45⟧ 的主页只有这一篇帖（低分号是 ⟦fail.posted1.01⟧），为隐私新开号的真人正好长这样。</p>
+<figure><div class="t">评分本身是稳的：去掉任何一项，相亲组仍是对照组的好几倍</div><div class="m">用相亲组的 4–5 分占比除以对照组；每行去掉一项后，剩下 4 项满足 ≥3 项就算高分</div>
+<div class="fc-db" style="--max:12;--nt:4;--lw:46mm;--vw:16mm">
+  <div class="lab">不算“粉丝和关注都不到 50”</div><div class="tr" style="--x:⟦loo.fans50.ratio:raw⟧"><div class="ref" style="--r:⟦band.45.ratio:raw⟧"></div><div class="ref soft" style="--r:⟦band.45.ratio.sensmin:raw⟧"></div><div class="d x em"></div></div><div class="val">⟦loo.fans50.ratio⟧</div>
+  <div class="lab">不算“没有旧帖”</div><div class="tr" style="--x:⟦loo.noold.ratio:raw⟧"><div class="ref" style="--r:⟦band.45.ratio:raw⟧"></div><div class="ref soft" style="--r:⟦band.45.ratio.sensmin:raw⟧"></div><div class="d x em"></div></div><div class="val">⟦loo.noold.ratio⟧</div>
+  <div class="lab">不算“作者一条没回”</div><div class="tr" style="--x:⟦loo.noreply.ratio:raw⟧"><div class="ref" style="--r:⟦band.45.ratio:raw⟧"></div><div class="ref soft" style="--r:⟦band.45.ratio.sensmin:raw⟧"></div><div class="d x em"></div></div><div class="val">⟦loo.noreply.ratio⟧</div>
+  <div class="lab">不算“性别未设置”</div><div class="tr" style="--x:⟦loo.nogender.ratio:raw⟧"><div class="ref" style="--r:⟦band.45.ratio:raw⟧"></div><div class="ref soft" style="--r:⟦band.45.ratio.sensmin:raw⟧"></div><div class="d x em"></div></div><div class="val">⟦loo.nogender.ratio⟧</div>
+  <div class="lab">不算“其他笔记多是两性题材”</div><div class="tr" style="--x:⟦loo.ontopic.ratio:raw⟧"><div class="ref" style="--r:⟦band.45.ratio:raw⟧"></div><div class="ref soft" style="--r:⟦band.45.ratio.sensmin:raw⟧"></div><div class="d x em"></div></div><div class="val">⟦loo.ontopic.ratio⟧</div>
+  <div></div><div class="ax"><span style="left:0">0</span><span style="left:25%">3</span><span style="left:50%">6</span><span style="left:75%">9</span><span style="left:100%">12</span></div><div></div>
+</div>
+<div class="fc-note">深灰竖线：全部算上时是 ⟦band.45.ratio⟧ 倍；浅灰竖线：换别的划线标准（阈值）后，最低也有 ⟦band.45.ratio.sensmin⟧ 倍。</div>
+<figcaption><b>图 3-4</b>　数据：本审计抓取｜相亲组和对照组共 ⟦band.45.ratio:n⟧ 位作者｜计算见 analysis/score_check.py 第 1 节｜层级：结果分析</figcaption></figure>
+<figure><div class="t">“粉丝少”和“没旧帖”常一起出现，“不回评论”几乎互不相干</div><div class="m">看 5 项特征两两之间是不是总一起出现（用 phi 系数衡量，0 表示没关系，1 表示总是成对出现），每位作者算一次</div>
+<img src="../analysis/out/fc_18_phi.svg">
+<figcaption><b>图 3-5</b>　数据：本审计抓取｜计算见 analysis/score_check.py 第 2 节｜层级：结果分析</figcaption></figure>
+<div class="read">
+  <div class="k">人为什么这样做</div><div class="v">想找对象又怕熟人看见的人，会新开一个号、发一篇帖、不填性别，有人评论就转私信，这个人会得 4 分。引流号也可能长这样，但没找到高分号更常盗图、套文案或自己挂群的证据。</div>
+  <div class="k">这一节的叫法</div><div class="v">报告把 4–5 分叫“一次性小号”，评分叫“小号评分”。研究者“极大概率是引流号”的判断保留，同时注明数据没能证实。</div>
+  <div class="k">怎样才能坐实</div><div class="v">拿一批确定的引流号（挂群口令的号、被封的号）和一批核实过的真人小号来打分，看能抓准多少（命中率）、会错怪多少（误伤率）；再把盗图、共用文案、挂群直接写进判定标准。</div>
+  <div class="k lvl">证据层级</div><div class="v">结果分析：查引流行为、让模型读帖，两次用评分以外的办法来验，都没能支持“高分号在引流”的说法。“引流号”的判断来自经验，数据没能证实。模型判中介和引流时结果不够稳（一致性一般），用真人口吻写的中介帖它也认不出。</div>
+</div>
+
+<!-- ============ 3.3 ============ --><h2><span class="no">3.3</span>评论区留入口的人，和主页像一次性小号的作者，其实是两拨人</h2>
+<p><span class="chip ana">结果分析</span>如果小号评分高的作者都在引流，入口应该扎堆出现在他们帖下。实际比下来，有入口和没入口的帖里，这类作者的比例差不多，这点差距还在误差范围里。而且入口大多是别的账号留的。</p>
+<figure><div class="t">有入口和没入口的帖，作者是 4–5 分的比例差不多</div><div class="m">相亲组笔记，按首屏能不能直接看到引流入口来分</div>
+<div class="fc-tiles">
+  <div class="fc-tile em"><div class="l"><i></i>有入口的帖：作者 4–5 分</div><div class="v">⟦lead.band45.with|big⟧</div><div class="s">⟦lead.band45.with:kn⟧，95% 误差范围 ⟦lead.band45.with:ci⟧</div></div>
+  <div class="fc-tile"><div class="l"><i></i>没入口的帖：作者 4–5 分</div><div class="v">⟦lead.band45.without|big⟧</div><div class="s">⟦lead.band45.without:kn⟧，95% 误差范围 ⟦lead.band45.without:ci⟧</div></div>
+</div>
+<div class="fc-note">入口是谁留的：其他账号在评论区留的 <b>⟦lead.dating.third⟧ 篇</b>，作者本人留的 ⟦lead.dating.own⟧ 篇。</div>
+<figcaption><b>图 3-6</b>　数据：本审计抓取｜相亲组 ⟦lead.band45.without:n⟧ + ⟦lead.band45.with:n⟧ 篇有评分的笔记｜层级：结果分析</figcaption></figure>
+<div class="read">
+  <div class="k">人为什么这样做</div><div class="v">在评论区发入口的账号只挑有人看的帖下手，不管作者是谁；作者自己置顶群口令的，更像群主或红娘用经营过的号在拉人。</div>
+  <div class="k alt">别的解释</div><div class="v">首屏后面的入口我们看不到，小号评分高的作者也可能把联系方式放在私信里。平台在金融领域也承认过“帖子干净、导流在私信里”（G16）。</div>
+  <div class="k lvl">证据层级</div><div class="v">结果分析：“主页像不像一次性小号”和“评论区有没有入口”要分开算，不能互相当证据。</div>
+</div>
+
+<!-- ============ 3.4 ============ --><h2><span class="no">3.4</span>高分作者更少在评论区回话，但差距不大</h2>
+<p><span class="chip ana">结果分析</span>评分里本来就有“作者一条没回”，所以这里去掉这一项，只按剩下 4 项分组。扣掉总评论数、粉丝数和发帖时间的影响后，回话的优势比是 ⟦k5.or4.dating⟧（估算范围 ⟦k5.or4.dating:ci⟧）。优势比用来看高分组是不是更可能回话，这里的结果是高分组回得少些，但不悬殊。</p>
+<figure><div class="t">首屏能看到作者回话的相亲帖</div><div class="m">去掉“没回评论”后，按剩下 4 项里中了几项分组</div>
+<div class="fc-tiles">
+  <div class="fc-tile em"><div class="l"><i></i>中 3–4 项的作者</div><div class="v">⟦k5.reply4.3.dating|big⟧</div><div class="s">⟦k5.reply4.3.dating:kn⟧ 篇</div></div>
+  <div class="fc-tile"><div class="l"><i></i>中 0–1 项的作者</div><div class="v">⟦k5.reply4.0.dating|big⟧</div><div class="s">⟦k5.reply4.0.dating:kn⟧ 篇</div></div>
+</div>
+<div class="fc-note">高分号的评论总数也没有更多：4–5 分是 0–1 分的 ⟦k5.irr.dating⟧ 倍（估算范围 ⟦k5.irr.dating:ci⟧）。</div>
+<figcaption><b>图 3-7</b>　数据：本审计抓取｜相亲组｜优势比用回归算出，意思是先扣掉评论数、粉丝数、发帖时间的影响再比｜层级：结果分析</figcaption></figure>
+<div class="read">
+  <div class="k">人为什么这样做</div><div class="v">用小号发帖的人本来就打算转私信聊，不想在公开评论区多露面；但就算最像一次性小号的那批，也有 ⟦k5.reply4.3.dating⟧ 会在评论区露面。</div>
+  <div class="k lvl">证据层级</div><div class="v">结果分析：迹象稳定但偏弱，不能单凭它说明账号是假的。</div>
+</div>
+
+<!-- ============ 3.5 ============ --><h2><span class="no">3.5</span>没看到集中刷评论的迹象</h2>
+<p><span class="chip ana">结果分析</span>相亲帖首屏里，发帖 1 小时内冒出来的路人评论，占比不比对照帖高。</p>
+<figure><div class="t">发帖后 1 小时内出现的路人评论，平均占首屏多少</div>
+<div class="fc-tiles" style="--c:3">
+  <div class="fc-tile em"><div class="l"><i></i>相亲</div><div class="v">⟦fast.dating|big⟧</div><div class="s">⟦fast.dating:n⟧ 篇</div></div>
+  <div class="fc-tile"><div class="l"><i></i>两性对立</div><div class="v">⟦fast.conflict|big⟧</div><div class="s">⟦fast.conflict:n⟧ 篇</div></div>
+  <div class="fc-tile ctl"><div class="l"><i></i>对照</div><div class="v">⟦fast.control|big⟧</div><div class="s">⟦fast.control:n⟧ 篇</div></div>
+</div>
+<figcaption><b>图 3-8</b>　数据：本审计抓取｜有首屏路人评论的笔记，按每篇算平均｜层级：结果分析</figcaption></figure>
+<div class="read">
+  <div class="k">人为什么这样做</div><div class="v">大家靠搜索找到相亲帖，评论是几天里陆续来的；刷出来的评论通常扎堆在刚发出的一小时里。</div>
+  <div class="k alt">别的解释</div><div class="v">首屏按热度排，发得早本来就容易排前面；要是水军评论已经被删了，我们也看不到，所以不能证明完全没有。</div>
+</div>
+
+<!-- ============ 3.6 ============ --><h2><span class="no">3.6</span>最像一次性小号的帖子反而最少消失：两种解释都得看</h2>
+<p><span class="chip ana">结果分析</span>发帖不超过 14 天的笔记里，作者小号评分 0–1 分的消失了 ⟦del14.band.01⟧，2–3 分的消失了 ⟦del14.band.23⟧，4–5 分的只有 ⟦del14.band.45⟧（⟦del14.band.45:kn⟧，不同分数的变化见 2.7 节）。如果高分号大多是引流号，平台又真在做“小时级”清理（G9），这些帖子本该消失得更多，可结果正好相反。</p>
+<div class="read">
+  <div class="k">解释一</div><div class="v">真人用常用号发帖，找到对象或不想要了会自己删；一次性小号发完就不登录，帖子一直挂着。这是我们认为更可能的解释。</div>
+  <div class="k">解释二</div><div class="v">平台可能没处理这类账号，或者只限流、不删帖（也就是 G13 说的“无感限流”），光看主页看不出来。</div>
+  <div class="k lvl">证据层级</div><div class="v">结果分析。要分清是哪种情况，得查同一批帖子在搜索里还能不能搜到，看有没有被限流；查作者主页有没有整个消失，看是不是被封号；再做举报实验。</div>
+</div>
+
+<!-- ============ 3.7 ============ --><h2><span class="no">3.7</span>门槛和钱是不是更容易起冲突：现有的尺子量不出来</h2>
+<p><span class="chip ana">结果分析</span>v0.6 这个版本里，我们补充抓了纯感情组（⟦n.notes.relation:th⟧ 篇）和门槛组（⟦n.notes.threshold:th⟧ 篇），用三把尺子各量了一遍。三把尺子量出来都是对立组最高，但门槛组和纯感情组谁更高，结果并不一致。</p>
+<p>词表这把尺子撑不起结论：靠词表筛出来的内容里，真正带敌意的只有 ⟦gt.lex.prec⟧（2.6 节），而且门槛组搜索词里的“丑男”“矮男”本来就在词表里。再看深楼，它只说明评论里接话的人多，门槛组和对照帖差不多。至于模型打出的“评论敌意”标签，虽然结果方向跟经验对得上，但这个标签最不稳定，只能算弱线索。</p>
+<figure><div class="t">三把尺子都指向对立组；门槛和纯感情谁高，换把尺子就变</div><div class="m">每个格子里是原始比例，以及跟对照组比起来的倍数，颜色越深倍数越大；对照组那一行用来当参照</div>
+<img src="../analysis/out/fc_07_heat.svg">
+<figcaption><b>图 3-9</b>　数据：本审计抓取 + 模型打标｜首屏刺耳词按笔记算（2.6 节），评论敌意按模型抽样评论算（3.16 节），深楼按首屏评论算（analysis/out/structure.md 第 5 节）｜层级：结果分析</figcaption></figure>
+<div class="read">
+  <div class="k">人为什么这样做</div><div class="v">倾诉分手、冷暴力，读者会站在发帖人这边安慰；聊身高、收入、上嫁下嫁，读者容易觉得自己在被评价，就会反击。</div>
+  <div class="k alt">别的解释</div><div class="v">经验可能是对的，只是尺子太粗。就算词表收得再严，筛出来的内容里也只有 ⟦gt.lex.strict⟧ 是真敌意；想回答这个问题，得请人逐条读评论，标出哪些在攻击人。</div>
+  <div class="k lvl">证据层级</div><div class="v">结果分析：词表验证不了这个判断，模型也只给出方向一致的弱线索。研究者凭经验做的判断，放回第 4 章（4.3 节）当臆测来写。不对任何个人的心理或经历做推断。</div>
+</div>
+
+<!-- ============ 3.8 ============ --><h2><span class="no">3.8</span>男女差异怎么读：不填性别的相亲作者多半是女性</h2>
+<p><span class="chip ana">结果分析</span>很多相亲帖开头会写“02 年女生找男朋友”“本人男”，我们就是靠这类自称来判断作者性别的。拿主页填了性别的人核对，认出来的和主页一致的有 ⟦gd.claim.prec⟧（⟦gd.claim.prec:kn⟧）。用这个办法，女作者能认出 ⟦gd.claim.cov.f⟧，男作者能认出 ⟦gd.claim.cov.m⟧，两边差不多，不会明显偏向一方。</p>
+<figure><div class="t">主页没公开性别、但正文看得出男女的 ⟦gd.claim.unset.f:n⟧ 位相亲作者里，有 ⟦gd.claim.unset.f:kn⟧ 自称女生</div><div class="m">每格一位作者；只算正文写明了性别的（占没公开性别作者的 ⟦gd.claim.unset.cov⟧）</div>
+<div class="fc-unitrow">
+<div class="fc-units" style="--cols:26;--u:3.3mm"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b class="o"></b><b class="o"></b><b class="o"></b><b class="o"></b><b class="o"></b><b class="o"></b><b class="o"></b><b class="o"></b><b class="o"></b><b class="o"></b><b class="o"></b><b class="o"></b><b class="o"></b><b class="o"></b><b class="o"></b><b class="o"></b><b class="o"></b><b class="o"></b><b class="o"></b></div>
+<div class="fc-legend">
+  <div><i></i>正文写明是女生 <span class="n">⟦gd.claim.unset.f⟧</span></div>
+  <div><i class="o"></i>正文写明是男生</div>
+  <div class="fc-tile ctl" style="margin-top:3mm"><div class="l"><i></i>对比：主页填了性别的相亲帖</div><div class="v">⟦gd.claim.set.f|big⟧</div><div class="s">女作者的帖，⟦gd.claim.set.f:kn⟧</div></div>
+</div></div>
+<figcaption><b>图 3-10</b>　数据：本审计抓取｜按帖算；2.8 节的 ⟦gd.fshare.dating⟧ 是按作者人数算｜层级：结果分析</figcaption></figure>
+<p>所以小号评分里的“性别未设置”，在相亲帖里很大一部分是真人在保护隐私，不能单独拿来当引流号的证据。2.5 节也看到，没公开性别的作者，卡身高的比例和门槛数字都和女作者几乎一样。2.8 节那张对比男女差别的森林图里，这里挑几条来说：</p>
+<ul class="plain">
+<li><b>女作者的帖赞多、评论多</b>，点赞是男作者的 ⟦gd.likes.dating⟧ 倍，评论是 ⟦gd.comments.dating⟧ 倍。这可能是因为看帖的人里女性多、更爱给同类经历点赞，也可能是女作者写得更长、图更多。不过收藏数男女一样多。</li>
+<li><b>男作者的号更“新”</b>，差最多的是关注数（女作者是男作者的 ⟦gd.acc.follows.x⟧ 倍）。女作者多是平时就在刷、顺手发一帖；男作者更像临时来发帖。这不说明男作者里引流号更多。</li>
+<li><b>男作者谈钱，多是在亮自己的收入</b>（抽看了十几条）。对另一半提收入、房车、彩礼要求的女作者只有 ⟦gd.gate.income.f⟧。</li>
+<li><b>身高是女作者最常写的硬门槛</b>，多数卡在 175；外貌要求多是“五官端正”这类说法。</li>
+<li><b>发帖形式不一样</b>：男作者发视频的比例是 ⟦gd.video.m⟧，女作者是 ⟦gd.video.f⟧，前面说的点赞差别，可能有一部分是发帖形式不同带来的。</li>
+</ul>
+<div class="read">
+  <div class="k">人为什么这样做</div><div class="v">女性在公开平台找对象，更怕被熟人看到、被骚扰，开小号、不填性别是自我保护；可找对象又得说清自己是谁，所以正文还是写“我是女生”。这个解释放在 4.6 节当臆测，并写了怎么验证。</div>
+  <div class="k alt">别的解释</div><div class="v">因为拿不到曝光量（也就是帖子被多少人刷到过），分不清是看帖的人更爱给女作者点赞，还是推荐给了女作者更多展示机会。另外，评论记录里也看不到留言人的性别。</div>
+  <div class="k lvl">证据层级</div><div class="v">结果分析：靠正文认性别，只认得出约四分之一的帖。这里只说数据里统计到的差别，不是说“男人怎样、女人怎样”，每一条都有大量例外。</div>
+</div>
+
+<!-- ============ 3.9 ============ --><h2><span class="no">3.9</span>女性作者多的话题，评论区敌意词没有更多，但尺子很不准</h2>
+<p><span class="chip ana">结果分析</span>女性关心的话题，评论区是不是更爱吵？<b>没有看到</b>。能说的是“没找到支持这个说法的证据”，不能说“已经证明不是这样”，因为量戾气的尺子不准：</p>
+<div class="cards">
+  <div class="card"><span class="chip ana">抓得准不准</span><div class="head">标出的评论里，真带敌意的比例</div><div class="big">⟦gt.lex.prec|big⟧</div><div class="frac">人工读了 ⟦gt.lex.prec:kn⟧ 条标出的评论</div><div class="cap">真冲着发帖人去的只有 ⟦gt.lex.attack:kn⟧。误判多是“我破防了”这类自述、自嘲，和相亲自我介绍里的“拜金勿扰”。</div></div>
+  <div class="card"><span class="chip ana">漏得多不多</span><div class="head">全部真带敌意的，词表抓到了多少</div><div class="big">⟦gt.lex.recall|big⟧</div><div class="frac">粗估，范围在 ⟦gt.lex.recall:ci⟧</div><div class="cap">没标出的 40 条里有 ⟦gt.lex.miss⟧ 其实有敌意，多是阴阳怪气、不带脏字的指责。漏掉的远多于抓到的。</div></div>
+  <div class="card"><span class="chip ana">收紧也没用</span><div class="head">只留脏话、更严的词表</div><div class="big">⟦gt.lex.strict|big⟧</div><div class="frac">标出的里 ⟦gt.lex.strict:kn⟧ 条是真敌意</div><div class="cap">误判换成了“匹配吗”“水滚开”。中文短评论只看字面撞词来判断语气，做不准。</div></div>
+</div>
+<p>所以这把尺子量的是“首屏里出现了某些刺耳的字”，不是“评论区有多凶”。我们还另外做了份<b>清洗词表</b>，把常撞字的词和“丑男、矮男、普信”都去掉，能抓准 ⟦gt.lex.clean⟧。不过这是看完评论再改的，结果会偏乐观，所以只拿来核对结论稳不稳。这里我们是用发帖人的性别来代指“女性关心的话题”：有 ⟦gt.unset⟧ 的帖子作者没公开性别，评论的人里能看到性别信息的也只有 ⟦gt.commenter⟧。</p>
+<p><b>按话题来看。</b>在 ⟦gt.n.kw⟧ 个搜索词里，我们用“等级相关”看女性作者比例和敌意词比例有没有跟着一起变（只看两边名次，0 代表没关系），算出来是 ⟦gt.rho.all⟧，估算范围在 ⟦gt.rho.all:ci⟧。不过这个关系靠图里左上角三个谈男性外貌的词撑着。去掉它们后再算“优势比”（用来比出现敌意词的机会差多少），结果变成 ⟦gt.or.fs.drop3⟧，估算范围是 ⟦gt.or.fs.drop3:ci⟧，跨过了代表“没差别”的 1，也就看不出差别了。</p>
+<figure><div class="t">女性作者越多的搜索词，敌意词略少，靠的是几个谈男性外貌的词</div><div class="m">每个点是一个搜索词，点越大帖越多</div><img src="../analysis/out/fig_gt_kw.svg">
+<figcaption><b>图 3-11</b>　数据：本审计抓取｜⟦gt.n.kw⟧ 个搜索词｜敌意按原词表计｜计算见 analysis/gender_topics.py｜层级：结果分析</figcaption></figure>
+<p><b>同一个话题里。</b>我们在每个搜索词里面，先把女作者和男作者的帖子拿来比，再把结果合到一起。算出来的优势比是 ⟦gt.or.female⟧，估算范围 ⟦gt.or.female:ci⟧ 包含 1，看不出差别。而且男作者的帖子少，就算有小差别也测不出来。<b>换成模型来判</b>（3.16 节），女作者收到敌意评论的优势比是 ⟦lb.recv.mh⟧，估算范围在 ⟦lb.recv.mh:ci⟧。结果是女作者略少挨骂，但只是擦边过了“不太像纯属巧合”的统计门槛，而且只算了这一次。“吵架”本身测不了：同一楼两人以上都发敌意词的帖只有 ⟦gt.attack.n⟧ 篇，多半还是误判。</p>
+<figure><div class="t">各组女作者和男作者的帖，首屏出现敌意词的比例差不多</div><div class="m">横线表示 95% 的估算范围（真实比例大概率落在这段里）</div><img src="../analysis/out/fig_gt_author.svg">
+<figcaption><b>图 3-12</b>　数据：本审计抓取｜性别取主页自填｜层级：结果分析</figcaption></figure>
+<div class="read">
+  <div class="k">人为什么这样做</div><div class="v">谈男性外貌的帖，有人自嘲，也有人跟着用“丑男”“矮子”评价别人，所以词表命中多。女作者多的话题里，评论常是同性之间出主意、帮着骂前任，用词多数不在词表里。</div>
+  <div class="k alt">别的解释</div><div class="v">词表漏掉了大部分敌意，很多阴阳怪气的评论可能都没抓到；作者性别也不等于读者性别；而且话题是研究者选的。</div>
+  <div class="k lvl">证据层级</div><div class="v">结果分析，弱。不说明哪一方更爱骂人，也不说明谁更容易受伤。要回答，得请人逐条读一批评论。</div>
+</div>
+
+<!-- ============ 3.10 ============ --><h2><span class="no">3.10</span>搜索：排序奖励互动，不惩罚小号；提示挂在要见面、要谈钱的词上</h2>
+<p><span class="chip ana">结果分析</span><b>排序。</b>排在前 20 名的帖子点赞更多、发得更近（2.9 节）。一次性小号的帖子在前 20 名里占 ⟦st.rank.b45.top⟧，排在后面的占 ⟦st.rank.b45.rest⟧。带导流入口的帖子在前排占 ⟦st.rank.lead.top⟧，在后排占 ⟦st.rank.lead.rest⟧。默认排序最省事的做法，就是按点赞数和发布时间来排。平台没有因为账号“像小号”就把帖子往后排，可能是因为很多真人发相亲帖也会用小号。</p>
+<p><b>安全提示。</b>出提示的 ⟦st.notice.kw:kn⟧ 个词几乎都和见陌生人、谈钱有关，是按关键词挂的，不是按帖子挂的。在门槛组和搭子组里，出了提示的词下面，导流入口和小号评分高的账号都更多，提示挂的位置和风险对得上。</p>
+<div class="read">
+  <div class="k alt">别的解释</div><div class="v">被“无感限流”（G13）的帖子可能搜不到。排序还受审计号所在地、浏览历史和搜索时间的影响。按关键词算，出提示的只有 ⟦st.notice.kwmed.yes:n⟧ 个，没出的有 ⟦st.notice.kwmed.no:n⟧ 个，差别只是勉强跨过门槛。</div>
+  <div class="k lvl">证据层级</div><div class="v">结果分析：只能说“在这个账号、这两天的搜索里，小号和导流帖没被排到后面”，不能推出平台不做任何处理。</div>
+</div>
+
+<!-- ============ 3.11 ============ --><h2><span class="no">3.11</span>地区和时间：北京作者多是因为同城推送，城市对不上和深夜发帖都不是小号信号</h2>
+<p><span class="chip ana">结果分析</span><b>地区反映的是平台怎么给审计号推内容。</b>搜相亲词不带城市名时，北京作者占 ⟦st.ip.bj.dating_generic⟧；加上外地城市后，就只剩 ⟦st.ip.bj.dating_othercity⟧。在拿来作对比的对照组里，搜探店词北京作者占 ⟦st.ip.bj.ctrl_place⟧，搜做菜、穿搭只有 ⟦st.ip.bj.ctrl_home⟧。需要同城才用得上的内容，搜索会优先推同城，所以审计号很可能在北京，只是没有单独核实。<b>本报告里任何按地区算出来的比例，都不能当成全国发帖人的分布。</b></p>
+<p><b>“自称城市和 IP 对不上”不是小号信号</b>：低分作者里有 ⟦st.city.mismatch.01⟧ 对不上，高分作者里有 ⟦st.city.mismatch.45⟧ 对不上。帖子里写的城市往往是“想找哪里的人”，而且 IP 属地只显示到省，所以标准 S4 这条指标建议不再用。<b>深夜发帖是话题习惯</b>：在 0–5 点发帖的比例上，相亲帖是 ⟦st.late.dating⟧，对照话题是 ⟦st.late.control⟧。单看相亲帖里，高分号是 ⟦st.late.dating.45⟧，低分号是 ⟦st.late.dating.01⟧，没看到高分号扎堆在某个时段，不过更细的按整点排班发帖还没检验。</p>
+<div class="read">
+  <div class="k lvl">证据层级</div><div class="v">结果分析：同城推送是推断，审计号所在地没核实。IP 属地只是省级标签，不用来认定任何人。“城市对不上”和“深夜发帖”本身事实可靠，但拿来当可疑信号不成立。</div>
+</div>
+
+<!-- ============ 3.12 ============ --><h2><span class="no">3.12</span>评论区：相亲帖是“对作者说话”，到处留言的人不是在有组织引流</h2>
+<p><span class="chip ana">结果分析</span><b>评论区长什么样</b>（2.11 节）：相亲帖里，最热评论只拿走 ⟦st.top1.dating⟧ 的赞，对照帖有 ⟦st.top1.control⟧。大家连着接话的深楼，相亲帖有 ⟦st.deep.dating⟧，对立帖有 ⟦st.deep.conflict⟧。作者本人在楼里回话的，相亲帖有 ⟦st.authin.dating⟧，对照帖有 ⟦st.authin.control⟧。相亲帖下是一条条说给作者听的自我介绍，没人给别人的自我介绍点赞，也没人接话，作者大多转去私信。对照帖则像围观，赞集中给某一条，博主在楼里回粉丝。</p>
+<p><b>到处留言的账号。</b>绝大多数评论账号只在一位作者帖下留过言，在 ≥5 位作者帖下都留过言的只占极少数，就是统计里常说的“长尾”。各抽同样多的 ⟦st.wide.eq.dating:n⟧ 篇帖子来比，这类账号写的评论在相亲帖里占 ⟦st.wide.eq.dating⟧，在对照帖里占 ⟦st.wide.eq.control⟧。但他们评论里带导流入口的比例是 ⟦st.wide.lead⟧，和其他账号的 ⟦st.wide.lead.other⟧ 一样。找对象的人会在一篇篇相亲帖下贴同一段自我介绍（也就是借楼），按规则 CRITERIA N5，这属于正常行为。</p>
+<figure><div class="t">一个评论账号能留言到几位作者：大多数只有 1 位，≥5 位的是长尾</div><div class="m">统计范围是全部分组首屏里的他人评论，按账号数算；纵轴用了对数刻度（方便同时看清很大和很小的数值）；红色是“在 ≥5 位不同作者帖下留言”的账号</div>
+<img src="../analysis/out/fc_19_wide.svg">
+<figcaption><b>图 3-13</b>　数据：本审计抓取｜⟦st.wide.n⟧ 个账号达到 ≥5 位作者｜从 data/ 原始数据重新数过（不改原文件），和记录表一致｜层级：结果分析</figcaption></figure>
+<p><b>相亲帖不是为流量做的内容。</b>相亲帖里视频占 ⟦st.form.video.dating⟧，对照帖占 ⟦st.form.video.control⟧；图文帖配图的中位数（也就是排在正中间的水平）是 ⟦st.form.img.dating⟧ 张，对照帖是 ⟦st.form.img.control⟧ 张；标题字数中位数是 ⟦st.form.title.dating⟧ 字，对照帖是 ⟦st.form.title.control⟧ 字。大家找相亲帖靠搜索，搜索排名又看互动，所以搜索页可能才是治理最该看的地方。这一句是推论，没有曝光数据支持。</p>
+<div class="read">
+  <div class="k alt">别的解释</div><div class="v">楼深不等于吵架，用来识别的词表精确率（标出来的里面真正算对的比例）只有 ⟦gt.lex.prec⟧，所以这里<b>不判断</b>对立帖的楼里是不是在吵。另外，首屏按热度排会让所有组的深楼都偏高；用来识别导流的固定文本规则（正则）会漏掉新的变体写法，而且首屏以外的评论也看不到。</div>
+  <div class="k lvl">证据层级</div><div class="v">结果分析：把评论量拉平来比，这些差别的方向不变。“对立帖楼更深”只说明接话的人多；“跨帖留言多”是相亲话题自带的特点，不能单独当作水军信号。</div>
+</div>
+
+<!-- ============ 3.13 ============ --><h2><span class="no">3.13</span>模型读帖：相亲帖 ⟦lb.dating.genuine⟧ 像真人征婚，中介和引流只有 ⟦lb.dating.agencylead⟧</h2>
+<p><span class="chip ana">结果分析</span>前面的分组靠搜索词。这一节开始，用 1.4 节讲过的模型给帖子分类，看看组里到底发了些什么。在相亲组的 ⟦lb.dating.genuine:n⟧ 篇帖子里，真诚个人征婚占 ⟦lb.dating.genuine⟧（估算范围在 ⟦lb.dating.genuine:ci⟧），中介或红娘占 ⟦lb.dating.agency⟧，引流或广告占 ⟦lb.dating.lead⟧。自称红娘的帖子里，有 ⟦lb.agency.indating⟧ 集中在相亲组。对照组里的“引流或广告”（占 ⟦lb.agencylead.control⟧）大多是种草带货、推 App，和相亲中介不是一回事。</p>
+<div class="two">
+<figure style="margin-top:0"><div class="t">相亲组大多是真人征婚</div><div class="m">每格约等于 14 篇相亲帖</div>
+<div class="fc-unitrow" style="gap:4mm">
+<div class="fc-units" style="--cols:10;--u:3.6mm;--g:.6mm"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b class="h"></b><b class="h"></b><b class="h"></b><b class="h"></b><b class="h"></b><b class="g"></b><b class="g"></b><b class="g"></b><b class="g"></b><b class="g"></b><b class="g"></b><b class="g"></b><b class="g"></b><b class="g"></b><b class="g"></b><b class="g"></b><b class="g"></b><b class="g"></b><b class="g"></b><b class="g"></b><b class="g"></b><b class="g"></b><b class="g"></b></div>
+<div class="fc-legend">
+  <div><i></i>真诚个人征婚<br><span class="n">⟦lb.dating.genuine⟧</span></div>
+  <div><i class="h"></i>中介、红娘、引流<br><span class="n">⟦lb.dating.agencylead⟧</span></div>
+  <div><i class="g"></i>其他和日常分享</div>
+</div></div>
+<figcaption><b>图 3-14</b>　数据：本审计抓取 + 模型分类｜⟦lb.dating.genuine:n⟧ 篇｜格数按比例四舍五入，准确比例看标注｜层级：结果分析</figcaption></figure>
+<figure style="margin-top:0"><div class="t">评分越高，越少被判成中介或引流</div><div class="m">相亲组作者，按小号评分分档；横线是 95% 估算范围（真实比例大概率落在这段里）</div>
+<img src="../analysis/out/fc_10_band.svg">
+<figcaption><b>图 3-15</b>　数据：同左，按作者｜4–5 分和其他档位比，优势比（对比各自被判成中介或引流的相对机会高低）是 ⟦lb.band.or⟧｜层级：结果分析</figcaption></figure>
+</div>
+<figure><div class="t">各组的帖子类型：相亲组集中在真诚征婚，对立组多是倾诉和日常</div><div class="m">模型分出的各类帖子，占该组笔记的百分比（每行加起来是 100）；“·”表示 0，“&lt;1”表示不到 0.5%；灰色是对照组</div>
+<img src="../analysis/out/fc_11_types.svg">
+<figcaption><b>图 3-16</b>　数据：本审计抓取 + 模型分类｜全部 ⟦lb.n.notes:th⟧ 篇｜按 data/ 原始文件重新计数核对，相亲组真诚征婚条数和统计登记表一致｜其他组的“引流或广告”多是带货、推 App｜层级：结果分析</figcaption></figure>
+<div class="read">
+  <div class="k">人为什么这样做</div><div class="v">真人发相亲帖图的是被看见，所以写得具体：年龄、身高、城市、工作。中介最省事的做法也是用“本人”口吻写，所以文字上认得出的中介只是不加掩饰的那部分。</div>
+  <div class="k alt">别的解释</div><div class="v">模型只看文字，不看图片，也不点进主页。要是某个账号主页里发的全是不同人的征婚帖，光看单篇根本认不出来。所以 ⟦lb.dating.agencylead⟧ 只是<b>下限</b>，不代表中介号的真实比例。</div>
+  <div class="k lvl">证据层级</div><div class="v">结果分析，中等。让模型把帖子类型重判两遍，去掉碰巧撞上的部分后，衡量前后稳不稳定的 κ 值是 ⟦lb.kappa.post_type⟧；和人工判断对得上的比例是 ⟦lb.acc.post_type⟧（1.4 节）。</div>
+</div>
+
+<!-- ============ 3.14 ============ --><h2><span class="no">3.14</span>两性对立组：以挑事为主的帖只有 ⟦lb.conflict.bait⟧，更多是在讲自己的事</h2>
+<p><span class="chip ana">结果分析</span>对立组的帖子，是按“男朋友 零花钱”“彩礼”这类词抓出来的。模型读下来，挑起男女争吵的“对立引战”帖是少数，讲自己感情、婚姻和家事的多得多。</p>
+<figure><div class="t">两性对立组 ⟦lb.conflict.bait:n⟧ 篇：挑事的少，倾诉的多</div>
+<div class="fc-seg" style="margin-top:2mm"><div class="s1" style="width:calc(⟦lb.conflict.bait:raw⟧ * 100%);padding:0"></div><div class="s2" style="width:calc(⟦lb.conflict.help:raw⟧ * 100%)">⟦lb.conflict.help⟧</div><div class="s3" style="flex:1">其他（多是日常分享）</div></div>
+<div class="fc-key" style="justify-content:flex-start;margin-top:2mm"><span><i class="sq" style="background:var(--em)"></i>对立引战 ⟦lb.conflict.bait⟧（⟦lb.conflict.bait:kn⟧）</span><span><i class="sq" style="background:var(--em-l)"></i>情感求助或倾诉</span><span><i class="sq" style="background:var(--ctl-l)"></i>其他</span></div>
+<div class="fc-note">对照组里，模型判成对立引战的只有 ⟦lb.control.bait:kn⟧ 篇。</div>
+<figcaption><b>图 3-17</b>　数据：本审计抓取 + 模型分类｜各类型完整分布见图 3-16｜层级：结果分析</figcaption></figure>
+<div class="read">
+  <div class="k">人为什么这样做</div><div class="v">让人吵起来的常是话题本身：“男朋友过生日只送了一束花”是在讲自己的委屈，评论区却可能读成“男的都抠”。</div>
+  <div class="k alt">别的解释</div><div class="v">模型可能把引战帖算少了。借个人经历挑话题的帖，得看作者以前的发帖记录才认得出。露骨的引战帖，也可能在抓到之前就被删了（G1）。</div>
+  <div class="k lvl">证据层级</div><div class="v">结果分析，中等偏弱。“对立引战”这一类本来就少，单看这一类，重新判两遍的结果不太一致，不够稳（analysis/out/labels.md 第 2 节）。</div>
+</div>
+
+<!-- ============ 3.15 ============ --><h2><span class="no">3.15</span>词表和模型：身高、钱大体对得上，敌意和“一概而论”几乎对不上</h2>
+<p><span class="chip ana">结果分析</span>拿模型当参照，算的是两把尺子对得上多少。“认可”看的是，词表标出来的内容，模型也认的占多少；“抓到”看的是，模型认的内容，词表能找出来多少。身高、谈钱的词表，标出来的模型大多认可，但漏了一半。卡钱词表和模型对不上，部分是因为定义不同，词表把“彩礼”也算成了卡钱。敌意和“男的都”这类词表，基本失效。</p>
+<figure><div class="t">身高、钱的词表标得准但漏得多，敌意词表两头都差</div><div class="m">每行从“抓到”（空心）连到“认可”（实心）；线越长，越是“标得准但漏得多”</div>
+<div class="fc-key"><span><i style="background:#fff;box-shadow:inset 0 0 0 .5mm var(--em-d)"></i>抓到（模型认的，词表找出多少）</span><span><i style="background:var(--em)"></i>认可（词表标的，模型认多少）</span></div>
+<div class="fc-db" style="--max:1;--nt:4;--lw:30mm">
+  <div class="lab">卡身高</div><div class="tr" style="--a:⟦lb.lex.height.rec:raw⟧;--b:⟦lb.lex.height.prec:raw⟧"><div class="ln"></div><div class="d a open"></div><div class="d b em"></div></div><div class="val">⟦lb.lex.height.rec⟧<span class="ar">→</span>⟦lb.lex.height.prec⟧</div>
+  <div class="lab">谈钱</div><div class="tr" style="--a:⟦lb.lex.money.rec:raw⟧;--b:⟦lb.lex.money.prec:raw⟧"><div class="ln"></div><div class="d a open"></div><div class="d b em"></div></div><div class="val">⟦lb.lex.money.rec⟧<span class="ar">→</span>⟦lb.lex.money.prec⟧</div>
+  <div class="lab">卡颜</div><div class="tr" style="--a:⟦lb.lex.looks.rec:raw⟧;--b:⟦lb.lex.looks.prec:raw⟧"><div class="ln"></div><div class="d a open"></div><div class="d b em"></div></div><div class="val">⟦lb.lex.looks.rec⟧<span class="ar">→</span>⟦lb.lex.looks.prec⟧</div>
+  <div class="lab">卡钱（对伴侣）</div><div class="tr" style="--a:⟦lb.lex.income.rec:raw⟧;--b:⟦lb.lex.income.prec:raw⟧"><div class="ln"></div><div class="d a open"></div><div class="d b em"></div></div><div class="val">⟦lb.lex.income.rec⟧<span class="ar">→</span>⟦lb.lex.income.prec⟧</div>
+  <div class="lab">帖子敌意词</div><div class="tr" style="--a:⟦lb.lex.host.rec:raw⟧;--b:⟦lb.lex.host.prec:raw⟧"><div class="ln"></div><div class="d a open"></div><div class="d b em"></div></div><div class="val">⟦lb.lex.host.rec⟧<span class="ar">→</span>⟦lb.lex.host.prec⟧</div>
+  <div class="lab">“男的都”一概而论</div><div class="tr" style="--a:⟦lb.lex.gen.rec:raw⟧;--b:⟦lb.lex.gen.prec:raw⟧"><div class="ln"></div><div class="d a open"></div><div class="d b em"></div></div><div class="val">⟦lb.lex.gen.rec⟧<span class="ar">→</span>⟦lb.lex.gen.prec⟧</div>
+  <div class="lab">评论敌意词</div><div class="tr" style="--a:⟦lb.lex.chost.rec:raw⟧;--b:⟦lb.lex.chost.prec:raw⟧"><div class="ln"></div><div class="d a open"></div><div class="d b em"></div></div><div class="val">⟦lb.lex.chost.rec⟧<span class="ar">→</span>⟦lb.lex.chost.prec⟧</div>
+  <div></div><div class="ax"><span style="left:0">0</span><span style="left:25%">25%</span><span style="left:50%">50%</span><span style="left:75%">75%</span><span style="left:100%">100%</span></div><div></div>
+</div>
+<figcaption><b>图 3-18</b>　数据：本审计抓取 + 模型打标｜词表标出谈钱笔记 ⟦lb.lex.money.prec:n⟧ 篇、敌意评论 ⟦lb.lex.chost.prec:n⟧ 条｜模型本身也有误差，只看两者对得上多少｜层级：结果分析</figcaption></figure>
+<div class="read">
+  <div class="k">为什么会这样</div><div class="v">身高、钱有固定说法（“175 以上”“年薪”），照字面就抓得住。敌意靠语气，同一个“破防了”可以是说自己也可以是嘲笑别人，阴阳怪气根本不带脏字。</div>
+  <div class="k lvl">对前文的影响</div><div class="v">2.4、2.5 的谈钱和身高比例，标出来的靠谱但都偏低，只能当保底数看。2.6、3.7、3.9 用敌意词表算出来的结论，要以模型结果为准，再看两边方向一不一致（3.16 节）。</div>
+</div>
+
+<!-- ============ 3.16 ============ --><h2><span class="no">3.16</span>模型判的敌意：对立组的帖、炫富组的评论最多，只能比高低</h2>
+<p><span class="chip ana">结果分析</span>模型给的敌意比例整体偏高，这项判断也最不稳定，这里只比组和组谁高谁低。帖子本身带性别敌意的很少，几乎都是轻度（贬称、阴阳怪气），对立组最多；评论里的敌意则是炫富组最多，别人晒钱，说酸话的人多。</p>
+<figure><div class="t">帖子的敌意对立组最多，评论的敌意炫富组最多</div><div class="m">空心：模型判笔记本身带性别敌意的比例；实心：模型判首屏别人评论带敌意的比例</div>
+<img src="../analysis/out/fc_14_host.svg">
+<figcaption><b>图 3-19</b>　数据：本审计抓取 + 模型打标｜笔记全部 ⟦lb.n.notes:th⟧ 篇，评论按类别分别抽了 ⟦lb.n.comments:th⟧ 条｜敌意比例偏高，只比各组高低｜层级：结果分析</figcaption></figure>
+<p><b>女作者是不是更常挨骂？</b>只在同一个搜索词里比：看首屏有没有收到至少一条敌意评论，女作者对男作者的优势比（用来比两边碰上这事的机会谁更大）是 ⟦lb.recv.mh⟧（估计范围 ⟦lb.recv.mh:ci⟧），女作者的帖略少收到；看发帖本身带不带敌意，两边的优势比是 ⟦lb.host.mh⟧，两边差不多。</p>
+<div class="read">
+  <div class="k alt">别的解释</div><div class="v">平台可能已经删掉不少骂人的评论（G1），我们看到的是删完剩下的。女作者“略少挨骂”这个差别，勉强跨过统计上“不算纯巧合”的门槛，而且只测过一次。</div>
+  <div class="k lvl">证据层级</div><div class="v">结果分析，<b>弱</b>。各组谁高谁低可以参考，具体比例和男女差别只当线索。</div>
+</div>
+
+<!-- ============ 3.17 ============ --><h2><span class="no">3.17</span>评论区在干什么：相亲帖下每三条评论就有一条在自荐</h2>
+<p><span class="chip ana">结果分析</span>首屏评论大多是支持、提问或闲聊。攻击或嘲讽发帖人的评论，相亲组有 ⟦lb.stance.attack.dating⟧，对立组有 ⟦lb.stance.attack.conflict⟧，对照组有 ⟦lb.stance.attack.control⟧。留下群名、微信这类站外去处的，相亲组有 ⟦lb.stance.lure.dating⟧，对照组有 ⟦lb.stance.lure.control⟧。</p>
+<div class="fc-tiles" style="--c:1;margin:2mm 0 3mm"><div class="fc-tile em" style="display:grid;grid-template-columns:auto 1fr;column-gap:5mm;align-items:center"><div><div class="l"><i></i>相亲帖下，别人在报自己条件、想认识作者的评论</div><div class="v">⟦lb.pitch.dating|big⟧</div></div><div class="s">⟦lb.pitch.dating:kn⟧ 条。每三条评论就有一条在自荐，评论区本身也在当相亲角用。</div></div></div>
+<figure><div class="t">相亲、搭子帖下多是支持和自荐，炫富帖下嘲讽最多</div><div class="m">按分组看首屏里其他人的评论态度（由模型判断）</div><img src="../analysis/out/fig_lb_stance.svg">
+<figcaption><b>图 3-20</b>　数据：本审计抓取，再由模型自动分类｜每组最多取 300 篇帖子，看首屏里其他人的全部评论，共 ⟦lb.n.comments:th⟧ 条｜模型常把“dd”和借楼自荐也算成“支持”，导致“支持”偏高，只看攻击、嘲讽这些少数类别就好｜层级：结果分析</figcaption></figure>
+<div class="read">
+  <div class="k alt">别的解释</div><div class="v">我们只看到首屏。热评放在前面，争吵可能在后面的楼里，首屏看起来会比实际温和。</div>
+  <div class="k lvl">证据层级</div><div class="v">结果分析，中等偏弱。模型把评论态度重判两遍，看它前后说法稳不稳（指标叫 κ），结果是 ⟦lb.kappa.c.stance⟧。和人工判断相比，能对得上的只有 ⟦lb.acc.c.stance⟧（1.4 节）。</div>
+</div>
+
+<!-- ============ 3.18 ============ --><h2><span class="no">3.18</span>平台说的和我们看到的：大多只能并列，不能相减</h2>
+<p><span class="chip ana">结果分析</span>平台的数字讲的是平台这头的处置情况；我们看到的，只是处置之后搜索里还剩下的内容。下面每一行都只是并列摆着。</p>
+<div class="fc-flow"><div class="pre"><b>处置之前（我们看不到）</b>发了多少、删了多少、限流了多少、封了多少号、有多少曝光</div><div class="arr">→</div><div class="post"><b>处置之后（我们抓到的）</b>搜索里还能看到的帖、首屏评论、两周后复查还在不在</div></div>
+<div class="claims">
+  <div class="h">平台怎么说</div><div class="h">我们在“处置之后”看到了什么</div>
+  <div><b>G5</b> 细则禁止在评论、置顶里传播社群联系方式，包括“变形”写法</div><div>还有 ⟦lead.dating⟧ 的相亲帖在首屏能看到联系入口，拆字暗号里有 ⟦lead.L3.gd⟧ 来自广东 IP。<b>唯一能部分对上的一条</b>：平台点名的位置和变形写法都还看得到。但我们没测它们挂了多久，不能说处理慢。</div>
+  <div><b>G9</b> 处理速度从“周级别”提速到“小时级/实时拦截”</div><div>14 天内，相亲帖消失了 ⟦del14.dating⟧，4–5 分那档只消失了 ⟦del14.band.45⟧。我们每篇只复查一次，分不清是谁删的，验证不了“小时级”。</div>
+  <div><b>G8</b> 婚恋行业违规账号浓度下降 90%</div><div>相亲帖作者里有 ⟦band.45.dating⟧ 得了 4–5 分，拿来作对比的那组是 ⟦band.45.control⟧。我们既不知道“浓度”怎么算，也没有治理前的数据，而且得高分不等于违规，两个数不能相减。</div>
+  <div><b>G1</b> 2025 年起处置制造对立的笔记 459.8 万篇</div><div>还能搜到的对立帖里，把异性一概而论的有 ⟦money.v5.conflict⟧，首屏带敌意词的有 ⟦host.conflict⟧（词表精确率只有 ⟦gt.lex.prec⟧，也就是靠词表抓出来的里面，真正算对的只有这么多）。平台统计的范围比我们宽，删掉的我们也看不到。</div>
+  <div><b>G2</b> 举报笔记后平均 30 分钟审核</div><div>没做举报实验，没法比；它说的是笔记，不是评论。</div>
+  <div><b>G7</b> 半年清理虚假评论超 3.6 亿条</div><div>首屏没看到集中刷评（3.5 节），既符合“清得干净”，也符合“本来就少”。</div>
+</div>
+
+<!-- ============ 3.19 ============ --><h2><span class="no">3.19</span>研究者原来的猜想，逐条对账</h2>
+<p><span class="chip ana">结果分析</span>研究开始前，研究者在 PLAN.md 和 CRITERIA.md 里写下了一批猜想和判定标准。每行用一个圆点标出它对应五档判定里的哪一档；“数据够不着”不等于猜错了，只是现有数据回答不了。</p>
+<div class="fc-vm"><div class="t">研究者原来猜想的判定（2026-11-27 复核）</div>
+<div class="fc-r h"><div>编号</div><div>原来的猜想</div><div class="c">支持</div><div class="c">部分<br>支持</div><div class="c">不支持</div><div class="c">方向<br>相反</div><div class="c">数据<br>够不着</div><div>关键数字</div></div>
+<div class="fc-r g">研究问题和主线</div>
+<div class="fc-r"><div>主线</div><div>平台放任对立内容收割女性</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">对立帖两周消失 ⟦del14.conflict⟧，对照组 ⟦del14.control⟧</div></div>
+<div class="fc-r"><div>H1</div><div>这类帖子有多少</div><div class="c v-yes"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">真诚征婚 ⟦lb.dating.genuine⟧；对立帖引战 ⟦lb.conflict.bait⟧</div></div>
+<div class="fc-r"><div>H2</div><div>账号特征是否集中</div><div class="c v-yes"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">4–5 分：相亲帖 ⟦band.45.dating⟧，对照组 ⟦band.45.control⟧</div></div>
+<div class="fc-r"><div>H2b</div><div>是否“像真人的假号”</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">行为证据倍数 ⟦val.any.rr⟧，误差范围跨过 1，看不出真实差别</div></div>
+<div class="fc-r"><div>H2c</div><div>评论区导流</div><div class="c v-yes"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">首屏带入口：相亲帖 ⟦lead.dating⟧，对照组 ⟦lead.control⟧</div></div>
+<div class="fc-r"><div>H3</div><div>互动是否异常</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">赞 ⟦reg.likes.dating⟧ 倍、评论 ⟦reg.comments.dating⟧ 倍，是帖子用途决定的</div></div>
+<div class="fc-r"><div>H4</div><div>平台有没有及时处理</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">两周内消失 ⟦del14.dating⟧，高分号 ⟦del14.band.45⟧</div></div>
+<div class="fc-r"><div>H5、H6</div><div>举报处理快不快；推荐流带偏</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">没做举报和推荐流实验</div></div>
+<div class="fc-r"><div>H7a</div><div>受众是女性</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">女作者：相亲帖 ⟦gd.fshare.dating⟧；读者情况测不到</div></div>
+<div class="fc-r"><div>H7b</div><div>“配得感”在扩散</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">对立帖出现抬身价词 ⟦money.boost.conflict⟧</div></div>
+<div class="fc-r"><div>H7c–e</div><div>推荐流、账号、评论引导去消费</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">没做</div></div>
+<div class="fc-r"><div>臆测</div><div>女性更焦虑；平台故意这么做</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">–</div></div>
+<div class="fc-r g">帖子类型和账号信号</div>
+<div class="fc-r"><div>十</div><div>符合信号就极可能是引流号</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">自己挂群：高分号 ⟦val.own.45⟧，低分号 ⟦val.own.01⟧</div></div>
+<div class="fc-r"><div>C1</div><div>空壳号相亲帖是中介</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">归为中介：高分号 ⟦lb.band45.lead⟧，低分号 ⟦lb.band01.lead⟧</div></div>
+<div class="fc-r"><div>C2</div><div>对立帖挑事、植入“男人该花钱”</div><div class="c"></div><div class="c v-part"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">谈钱 ⟦money.v6.conflict⟧，挑事 ⟦lb.conflict.bait⟧</div></div>
+<div class="fc-r"><div>C2'</div><div>对立帖评论远多于点赞</div><div class="c"></div><div class="c v-part"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">赞 ⟦reg.likes.conflict⟧ 倍，评论 ⟦reg.comments.conflict⟧ 倍</div></div>
+<div class="fc-r"><div>S1</div><div>粉丝少，帖子却很快火</div><div class="c"></div><div class="c v-part"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">粉丝关注 &lt;50：⟦sig.fans50.dating⟧ 对 ⟦sig.fans50.control⟧</div></div>
+<div class="fc-r"><div>S2</div><div>只发过一两三帖</div><div class="c"></div><div class="c v-part"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">现象确实有，不算可疑信号：⟦acc.le3.dating⟧ 对 ⟦acc.le3.control⟧</div></div>
+<div class="fc-r"><div>S3</div><div>默认头像或昵称</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">信号太弱，没单独统计</div></div>
+<div class="fc-r"><div>S4</div><div>IP 和自称城市不一致</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">低分号 ⟦st.city.mismatch.01⟧，高分号 ⟦st.city.mismatch.45⟧</div></div>
+<div class="fc-r"><div>S5、N1</div><div>沉睡老号（已撤回）</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-rev"><i></i></div><div class="c"></div><div class="k">一年后才发帖：⟦acc.late.dating⟧ 对 ⟦acc.late.control⟧</div></div>
+<div class="fc-r"><div>S6</div><div>几篇在一两天内集中发</div><div class="c v-yes"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">发帖跨度中间值：⟦acc.span.dating⟧ 对 ⟦acc.span.control⟧</div></div>
+<div class="fc-r"><div>S7</div><div>同一张图多个号用</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">很少见：高分号 ⟦val.img.45⟧，低分号 ⟦val.img.01⟧</div></div>
+<div class="fc-r"><div>N2</div><div>不填性别该算进评分</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">不填性别的人里自报女生 ⟦gd.claim.unset.f⟧</div></div>
+<div class="fc-r"><div>N5</div><div>借楼刷屏是正常追求</div><div class="c v-yes"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">带入口：⟦st.wide.lead⟧ 对 ⟦st.wide.lead.other⟧</div></div>
+<div class="fc-r"><div>男女</div><div>小号多是伪装女性</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">≥3 项信号：女 ⟦gd.acc.s4hi.f⟧，男 ⟦gd.acc.s4hi.m⟧</div></div>
+<div class="fc-r"><div>男女</div><div>女作者的帖更容易删、更爱骂异性</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">两周消失：女 ⟦gd.del14.f⟧，男 ⟦gd.del14.m⟧</div></div>
+<div class="fc-r"><div>门槛</div><div>相亲帖也植入“男人该花钱”</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">女作者提收入房车 ⟦gd.gate.income.f⟧</div></div>
+<div class="fc-r"><div>要求不高</div><div>不算可疑信号</div><div class="c v-yes"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">没发现相反证据</div></div>
+<div class="fc-r g">评论区判断</div>
+<div class="fc-r"><div>K1</div><div>帖子火了，作者一条不回</div><div class="c"></div><div class="c v-part"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">没回复：⟦sig.noreply.dating⟧ 对 ⟦sig.noreply.control⟧</div></div>
+<div class="fc-r"><div>K2</div><div>置顶套话常见</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">6 种套话只占 ⟦k2.dating.p6⟧</div></div>
+<div class="fc-r"><div>K3</div><div>同一句话出现在多个账号下</div><div class="c"></div><div class="c v-part"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">只有拆字暗号成团，广东 IP ⟦lead.L3.gd⟧</div></div>
+<div class="fc-r"><div>K4、K5</div><div>群口令导流；评多赞少正常</div><div class="c v-yes"><i></i></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="k">同 H2c、H3</div></div>
+<div class="fc-r g">第 4 章的臆测和后来提出的问题</div>
+<div class="fc-r"><div>4.1</div><div>推荐算法把“吵”当“好”</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">第一步没得到支持（4.1 节）</div></div>
+<div class="fc-r"><div>4.2</div><div>用户以为“平台上都这样”</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">侧面证据，同 K2、H2c</div></div>
+<div class="fc-r"><div>4.3</div><div>提门槛和钱比谈感情更容易起对立</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">评论带敌意：提门槛 ⟦lb.chost.threshold⟧，纯谈感情 ⟦lb.chost.relation⟧</div></div>
+<div class="fc-r"><div>4.3</div><div>设门槛和受过挫有关</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">–</div></div>
+<div class="fc-r"><div>4.4</div><div>女性焦虑和消费</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c v-na"><i></i></div><div class="k">写出具体金额 ⟦money.t3.conflict⟧</div></div>
+<div class="fc-r"><div>3.9</div><div>女性多的话题更爱吵</div><div class="c"></div><div class="c"></div><div class="c v-no"><i></i></div><div class="c"></div><div class="c"></div><div class="k">去掉外貌词后，优势比（看爱吵倾向高出多少）⟦gt.or.fs.drop3⟧，误差范围跨过 1，看不出真实差别</div></div>
+<div class="src"><b>图 3-21</b>　出处：report/drafts/hypotheses_review.md 第一部分｜编号沿用 PLAN.md 和 CRITERIA.md｜实心深蓝 = 支持，浅蓝 = 部分支持，红 = 不支持，深红 = 方向相反，空心 = 数据够不着｜只列数据登记表里有的数｜层级：结果分析</div></div>
+</section>
