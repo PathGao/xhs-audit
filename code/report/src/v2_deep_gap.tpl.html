@@ -1,10 +1,10 @@
 <!-- ===================== 11 要求与自身 ===================== --><section class="part">
 <div class="opener"><div class="big">11</div><div class="path">PART 11 · ASKED VS OFFERED</div><h1>对对方的要求，和作者写的自己<span class="dot">.</span></h1>
-<div class="lead one"><div><b>主线：男女的身高要求都很高，女作者更高。学历、收入、房、车、户口上，要求高于自身的是少数。</b></div><div>女作者写的男方身高下限，⟦v9.pool.f.h.lt50⟧ 高于全国男性平均身高。最常见的门槛是 175 厘米，全国同龄男性里只有约 ⟦v9.pool.f.c.h175.p⟧ 够得上。男作者写的女方身高下限，⟦v9.pool.m.h.lt50⟧ 高于全国女性平均身高。</div><div>五项硬条件能两边对上的帖里，要求整体高于自身的女作者占 ⟦v6.gap.f.hi.major⟧，男作者 ⟦v6.gap.m.hi.major⟧。</div></div></div>
+<div class="lead one"><div><b>主线：男女的身高要求都很高，女作者更高。学历、收入、房、车、户口上，要求高于自身的是少数。</b></div><div>女作者写的男方最低身高要求，⟦v9.pool.f.h.lt50⟧ 高于全国男性平均身高。最常见的门槛是 175 厘米，全国同龄男性里只有约 ⟦v9.pool.f.c.h175.p⟧ 够得上。男作者写的女方最低身高要求，⟦v9.pool.m.h.lt50⟧ 高于全国女性平均身高。</div><div>五项硬条件能两边对上的帖里，要求整体高于自身的女作者占 ⟦v6.gap.f.hi.major⟧，男作者 ⟦v6.gap.m.hi.major⟧。</div></div></div>
 
 <h2><span class="no">11.1</span>只让模型抽事实，比较交给规则</h2>
 <p>第 4、5 章用模型给的“落差分”（d4_gap）描述要求高低，两个模型对它的判断差得很远。同一批随机帖，Haiku 判落差 ≥2 的占 ⟦v4.cmp.d4_hi.haiku⟧，Sonnet 只判 ⟦v4.cmp.d4_hi.sonnet⟧。所以这一章换一种做法，模型只抽事实，比较交给规则。</p>
-<p>范围是相亲、门槛两类的切题帖，加纯感情类里的“征婚外溢”小组，共 ⟦v6.gap.n.scope⟧ 篇。Haiku 先判帖里的择偶条件属于谁。属于作者本人或被代发介绍的人的占 ⟦v6.gap.own⟧，其中代他人征婚只占 ⟦v6.gap.own.proxy⟧。其余是泛谈、转述或没写条件，不进入比较。</p>
+<p>范围是相亲、门槛两类里真在聊这个话题的帖子，加纯感情类里的“征婚外溢”小组，共 ⟦v6.gap.n.scope⟧ 篇。Haiku 先判帖里的择偶条件属于谁。属于作者本人或被代发介绍的人的占 ⟦v6.gap.own⟧，其中代他人征婚只占 ⟦v6.gap.own.proxy⟧。其余是泛谈、转述或没写条件，不进入比较。</p>
 <p><span class="chip fact">事实数据</span>模型从每篇帖里抽身高、年龄、学历、收入、房、车、户口或本地、城市、体重九项，自身一份，要求一份，每个值附一段原文摘录。规则检查摘录是否一字不差地出现在原文里，找不到的值丢弃，占全部抽出值的 ⟦v6.gap.drop.quote⟧。摘录检查查不出归错边的值，例如把“相亲对象 173”错抽成“要求 173 以上”。</p>
 
 <h2><span class="no">11.2</span>硬条件上，要求高于自身的是少数</h2>
@@ -18,7 +18,7 @@
 <tr><td>车</td><td>⟦v6.gap.f.car.n⟧</td><td>⟦v6.gap.f.car.hi⟧</td><td>⟦v6.gap.f.car.eq⟧</td><td>⟦v6.gap.f.car.lo⟧</td><td>⟦v6.gap.m.car.n⟧</td><td>⟦v6.gap.m.car.hi⟧</td><td>⟦v6.gap.m.car.eq⟧</td><td>⟦v6.gap.m.car.lo⟧</td></tr>
 <tr><td>户口或本地</td><td>⟦v6.gap.f.hukou.n⟧</td><td>⟦v6.gap.f.hukou.hi⟧</td><td>⟦v6.gap.f.hukou.eq⟧</td><td>⟦v6.gap.f.hukou.lo⟧</td><td>⟦v6.gap.m.hukou.n⟧</td><td>⟦v6.gap.m.hukou.hi⟧</td><td>⟦v6.gap.m.hukou.eq⟧</td><td>⟦v6.gap.m.hukou.lo⟧</td></tr>
 <tr><td><b>任一项能对上的帖</b></td><td>⟦v6.gap.f.comp.n⟧</td><td colspan="3">整体高于 ⟦v6.gap.f.hi.major⟧ · 至少一项低于 ⟦v6.gap.f.lo.any⟧</td><td>⟦v6.gap.m.comp.n⟧</td><td colspan="3">整体高于 ⟦v6.gap.m.hi.major⟧ · 至少一项低于 ⟦v6.gap.m.lo.any⟧</td></tr>
-</tbody></table><div class="src"><b>表 11-1</b>　数据：本审计抓取｜范围：相亲、门槛切题帖和纯感情「征婚外溢」，条件属于作者本人或被介绍的人｜分母：这一项自身和要求都写了的帖｜学历按 高中及以下 &lt; 大专 &lt; 本科 &lt; 985/211 或海外名校本科 &lt; 硕士 &lt; 博士 排；收入换成年收入万元，相差 10% 以内算持平｜男作者除学历外每项不足 30 篇，篇数少｜户口一项模型容易把“不卡 IP”“现居某地”误归｜抽取 analysis/gap_extract.py（Haiku），比较 analysis/gap_compare.py（规则），数据 data/gap_v1.jsonl｜层级：抽取为结果分析（模型，未经人工核对），比较为规则</div></div>
+</tbody></table><div class="src"><b>表 11-1</b>　数据：本审计抓取｜范围：相亲、门槛两类真在聊这个话题的帖子和纯感情「征婚外溢」，条件属于作者本人或被介绍的人｜分母：这一项自身和要求都写了的帖｜学历按 高中及以下 &lt; 大专 &lt; 本科 &lt; 985/211 或海外名校本科 &lt; 硕士 &lt; 博士 排；收入换成年收入万元，相差 10% 以内算持平｜男作者除学历外每项不足 30 篇，篇数少｜户口一项模型容易把“不卡 IP”“现居某地”误归｜抽取 analysis/gap_extract.py（Haiku），比较 analysis/gap_compare.py（规则），数据 data/gap_v1.jsonl｜层级：抽取为结果分析（模型，未经人工核对），比较为规则</div></div>
 <p>分小组看，设门槛帖要求整体高于自身的比例（⟦v6.gap.sub.threshold.set.hi.major⟧）比相亲「女找男征婚」（⟦v6.gap.sub.dating.f2m.hi.major⟧）高，专门列门槛的帖要得多一些。两组都是少数。</p>
 <div class="tbl"><div class="t">按小组：能对上的帖、整体高于自身、只写要求不写自己</div><table><thead><tr><th>小组</th><th>条件属于本人或被介绍的人</th><th>五项能对上</th><th>整体高于自身</th><th>写了要求但一项自身都没写</th><th>身高差中位数（厘米）</th></tr></thead><tbody>
 <tr><td>相亲「女找男征婚」</td><td>⟦v6.gap.sub.dating.f2m.n⟧</td><td>⟦v6.gap.sub.dating.f2m.comp.n⟧</td><td>⟦v6.gap.sub.dating.f2m.hi.major⟧</td><td>⟦v6.gap.sub.dating.f2m.wantonly⟧</td><td>⟦v6.gap.sub.dating.f2m.dh.med⟧</td></tr>
@@ -26,17 +26,17 @@
 <tr><td>相亲「方向不明的征婚」（能对上不足 30 篇）</td><td>⟦v6.gap.sub.dating.seek.n⟧</td><td>⟦v6.gap.sub.dating.seek.comp.n⟧</td><td>⟦v6.gap.sub.dating.seek.hi.major⟧</td><td>⟦v6.gap.sub.dating.seek.wantonly⟧</td><td>—</td></tr>
 <tr><td>门槛「设门槛」</td><td>⟦v6.gap.sub.threshold.set.n⟧</td><td>⟦v6.gap.sub.threshold.set.comp.n⟧</td><td>⟦v6.gap.sub.threshold.set.hi.major⟧</td><td>⟦v6.gap.sub.threshold.set.wantonly⟧</td><td>⟦v6.gap.sub.threshold.set.dh.med⟧</td></tr>
 <tr><td>纯感情「征婚外溢」（能对上不足 30 篇）</td><td>⟦v6.gap.sub.relation.seek.n⟧</td><td>⟦v6.gap.sub.relation.seek.comp.n⟧</td><td>⟦v6.gap.sub.relation.seek.hi.major⟧</td><td>⟦v6.gap.sub.relation.seek.wantonly⟧</td><td>—</td></tr>
-</tbody></table><div class="src"><b>表 11-2</b>　数据：本审计抓取｜小组见 analysis/subtypes.py｜“整体高于自身”= 五项里高于的项多于低于的项，分母为能对上的帖；“写了要求但一项自身都没写”的分母为写了要求的帖｜身高差 = 要求的对方身高下限 − 自身身高，男女混在一起，只在女作者为主的小组列出｜层级：抽取为结果分析，比较为规则</div></div>
+</tbody></table><div class="src"><b>表 11-2</b>　数据：本审计抓取｜小组见 analysis/subtypes.py｜“整体高于自身”= 五项里高于的项多于低于的项，分母为能对上的帖；“写了要求但一项自身都没写”的分母为写了要求的帖｜身高差 = 对方的最低身高要求 − 自身身高，男女混在一起，只在女作者为主的小组列出｜层级：抽取为结果分析，比较为规则</div></div>
 <p>写得出硕士、有房的人，往往要求对方“本科以上”“有房”，学历上让一档，资产上要求对等。这更像在划一条门当户对的线。愿意把自己学历收入写清楚的人，本身条件往往更好。颜值、身材、性格、家境不在这五项里，“要求高”的感觉有一部分来自这些项，11.9 节补了这一层。</p>
 
 <h2><span class="no">11.3</span>男女的身高要求都很高</h2>
 <p><span class="chip fact">事实数据</span>全国 18–44 岁的平均身高，男性 ⟦v6.gap.base.h_m⟧ 厘米，女性 ⟦v6.gap.base.h_f⟧ 厘米（《中国居民营养与慢性病状况报告（2020年）》）。</p>
-<p>女作者写的男方身高下限，中位数 ⟦v6.gap.f.pf.want.height⟧ 厘米，⟦v9.pool.f.h.lt50⟧ 的帖高于全国男性平均。最常见的门槛是 175 厘米。男作者写的女方身高下限，中位数 ⟦v6.gap.m.pf.want.height⟧ 厘米，⟦v9.pool.m.h.lt50⟧ 的帖高于全国女性平均。男女的身高要求都高于对方性别的平均，女作者高出更多。</p>
-<p>再和作者自己的身高比。女作者要求的男方身高下限，比自己高的中位数是 ⟦v6.gap.f.dh.med⟧ 厘米。全国男女平均身高差是 ⟦v6.gap.base.h_d⟧ 厘米，女作者要的身高差超过它的占 ⟦v6.gap.f.dh.over⟧。男作者要的女方身高下限减去自身身高，中位数 ⟦v6.gap.m.dh.med⟧ 厘米。</p>
-<div class="read"><div class="k">为什么</div><div class="v">身高差接近平均差，要求却高，是因为写帖的作者自己就高。女作者自报身高中位数 ⟦v6.gap.f.pf.self.height⟧ 厘米，男作者 ⟦v6.gap.m.pf.self.height⟧ 厘米，都高于同性别全国平均。门槛又集中在 175、180 几条整数线上，几乎不随自己的身高变（11.11 节）。175 这条线本身就高于全国男性平均。作者和男方的身高多是自报，都可能往高写。全国平均还包含较早出生的人，对这批年轻作者来说，比较线偏低。</div></div>
+<p>女作者写的男方最低身高要求，一半在 ⟦v6.gap.f.pf.want.height⟧ 厘米以上，⟦v9.pool.f.h.lt50⟧ 的帖高于全国男性平均。最常见的门槛是 175 厘米。男作者写的女方最低身高要求，一半在 ⟦v6.gap.m.pf.want.height⟧ 厘米以上，⟦v9.pool.m.h.lt50⟧ 的帖高于全国女性平均。男女的身高要求都高于对方性别的平均，女作者高出更多。</p>
+<p>再和作者自己的身高比。女作者要求的男方最低身高比自己高多少，一半在 ⟦v6.gap.f.dh.med⟧ 厘米以上。全国男女平均身高差是 ⟦v6.gap.base.h_d⟧ 厘米，女作者要的身高差超过它的占 ⟦v6.gap.f.dh.over⟧。男作者要的女方最低身高减去自身身高，一半在 ⟦v6.gap.m.dh.med⟧ 厘米以上。</p>
+<div class="read"><div class="k">为什么</div><div class="v">身高差接近平均差，要求却高，是因为写帖的作者自己就高。女作者自报身高一半在 ⟦v6.gap.f.pf.self.height⟧ 厘米以上，男作者一半在 ⟦v6.gap.m.pf.self.height⟧ 厘米以上，都高于同性别全国平均。门槛又集中在 175、180 几条整数线上，几乎不随自己的身高变（11.11 节）。175 这条线本身就高于全国男性平均。作者和男方的身高多是自报，都可能往高写。全国平均还包含较早出生的人，对这批年轻作者来说，比较线偏低。</div></div>
 
 <h2><span class="no">11.4</span>女作者要年长，男作者不全要年轻</h2>
-<p>年龄看差，用要求的对方年龄区间中点减去作者自己的年龄。女作者两边都写了年龄的 ⟦v6.gap.f.da.n⟧ 篇里，中位数 ⟦v6.gap.f.da.med⟧ 岁，要对方比自己大的占 ⟦v6.gap.f.da.older⟧。男作者 ⟦v6.gap.m.da.n⟧ 篇，中位数 ⟦v6.gap.m.da.med⟧ 岁。男作者要对方比自己小的占 ⟦v6.gap.m.da.younger⟧，要对方比自己大的 ⟦v6.gap.m.da.older⟧。</p>
+<p>年龄看差，用要求的对方年龄区间中点减去作者自己的年龄。女作者两边都写了年龄的 ⟦v6.gap.f.da.n⟧ 篇里，一半要对方比自己大 ⟦v6.gap.f.da.med⟧ 岁以上，要对方比自己大的占 ⟦v6.gap.f.da.older⟧。男作者 ⟦v6.gap.m.da.n⟧ 篇，对方减自己的年龄一半在 ⟦v6.gap.m.da.med⟧ 岁以上。男作者要对方比自己小的占 ⟦v6.gap.m.da.younger⟧，要对方比自己大的 ⟦v6.gap.m.da.older⟧。</p>
 <p>“女找年长、男找年轻”是常见的社会常规，这里不算要求高于自身。双方如果对称，女作者要大几岁，男作者就该要小几岁。实际上男作者有一部分要对方同龄或略大。女作者常写“比我大 0–5 岁”，中点落在大一两岁。男作者常写“上下三岁”，中点落在同龄附近。区间中点是一个简化，“大 0–5 岁”和“大 2–3 岁”中点相同，含义不同。</p>
 
 <h2><span class="no">11.5</span>两份画像：女作者最看重身高</h2>
@@ -55,9 +55,9 @@
 <div></div><div class="ax"><span style="--v:0">0%</span><span style="--v:.2">20%</span><span style="--v:.4">40%</span><span style="--v:.6">60%</span></div><div></div>
 </div>
 <figcaption><b>图 11-1</b>　数据：本审计抓取｜分母：女作者 ⟦v6.gap.f.n⟧ 篇、男作者 ⟦v6.gap.m.n⟧ 篇（条件属于本人或被介绍的人）｜只算有具体值的要求，“个子高”“经济条件好”这类说法不算｜层级：结果分析，抽取由模型做，未经人工核对</figcaption></figure>
-<p>表 11-3 把两份画像并列。女作者要的男方，身高下限中位数 ⟦v6.gap.f.pf.want.height⟧ 厘米，写了学历要求的帖里要本科及以上的占 ⟦v6.gap.f.pf.want.edu.ba⟧。男作者要的女方，身高下限中位数 ⟦v6.gap.m.pf.want.height⟧ 厘米，本科及以上 ⟦v6.gap.m.pf.want.edu.ba⟧。作者写自己的学历男女接近，本科及以上女 ⟦v6.gap.f.pf.self.edu.ba⟧、男 ⟦v6.gap.m.pf.self.edu.ba⟧。</p>
+<p>表 11-3 把两份画像并列。女作者要的男方，最低身高要求一半在 ⟦v6.gap.f.pf.want.height⟧ 厘米以上，写了学历要求的帖里要本科及以上的占 ⟦v6.gap.f.pf.want.edu.ba⟧。男作者要的女方，最低身高要求一半在 ⟦v6.gap.m.pf.want.height⟧ 厘米以上，本科及以上 ⟦v6.gap.m.pf.want.edu.ba⟧。作者写自己的学历男女接近，本科及以上女 ⟦v6.gap.f.pf.self.edu.ba⟧、男 ⟦v6.gap.m.pf.self.edu.ba⟧。</p>
 <div class="tbl"><div class="t">两份画像：作者写的自己，作者要的对方</div><table><thead><tr><th>项</th><th>女作者·自己</th><th>女作者·要的男方</th><th>男作者·自己</th><th>男作者·要的女方</th></tr></thead><tbody>
-<tr><td>身高中位数（厘米；要求为下限）</td><td>⟦v6.gap.f.pf.self.height⟧</td><td>⟦v6.gap.f.pf.want.height⟧</td><td>⟦v6.gap.m.pf.self.height⟧</td><td>⟦v6.gap.m.pf.want.height⟧</td></tr>
+<tr><td>身高中位数（厘米；要求一列为最低身高要求）</td><td>⟦v6.gap.f.pf.self.height⟧</td><td>⟦v6.gap.f.pf.want.height⟧</td><td>⟦v6.gap.m.pf.self.height⟧</td><td>⟦v6.gap.m.pf.want.height⟧</td></tr>
 <tr><td>年龄中位数（岁）；要求为对方 − 自己</td><td>⟦v6.gap.f.pf.self.age⟧</td><td>大 ⟦v6.gap.f.da.med⟧</td><td>⟦v6.gap.m.pf.self.age⟧</td><td>⟦v6.gap.m.da.med⟧</td></tr>
 <tr><td>学历：本科及以上（分母：写了学历）</td><td>⟦v6.gap.f.pf.self.edu.ba⟧</td><td>⟦v6.gap.f.pf.want.edu.ba⟧</td><td>⟦v6.gap.m.pf.self.edu.ba⟧</td><td>⟦v6.gap.m.pf.want.edu.ba⟧</td></tr>
 <tr><td>学历：硕士及以上</td><td>⟦v6.gap.f.pf.self.edu.ma⟧</td><td>⟦v6.gap.f.pf.want.edu.ma⟧</td><td>⟦v6.gap.m.pf.self.edu.ma⟧</td><td>⟦v6.gap.m.pf.want.edu.ma⟧</td></tr>
@@ -74,7 +74,7 @@
 <p>收入比的是个人工资。主比较线用作者所在城市的城镇私营单位平均工资，它更接近一般年轻上班族。所在地取正文写的城市，没有就用 IP 属地。</p>
 <p>写了收入、城市能对上的女作者 ⟦v6.gap.f.bm.inc.n⟧ 篇，自报年收入高于本城私营单位平均工资的占 ⟦v6.gap.f.bm.inc.priv.above⟧，中位是平均工资的 ⟦v6.gap.f.bm.inc.priv.ratio⟧ 倍。男作者帖少，同样多数高于私营平均（⟦v6.gap.m.bm.inc.priv.above⟧）。和全国私营单位平均工资比，高于的女作者占 ⟦v6.gap.f.bm.inc.cn.priv.above⟧，男作者 ⟦v6.gap.m.bm.inc.cn.priv.above⟧。</p>
 <p>学历和全国 25–34 岁同性别人口比。本科及以上的比例，同龄女性 ⟦v6.gap.ext.edu.ba.f⟧、男性 ⟦v6.gap.ext.edu.ba.m⟧。写了学历的作者里，自报本科及以上的女作者 ⟦v6.gap.f.bm.edu.ba⟧、男作者 ⟦v6.gap.m.bm.edu.ba⟧。男女都远高于同龄人，男女差别小。</p>
-<p>身高也一样。写了自身身高的女作者，⟦v6.gap.f.bm.h.above⟧ 高于全国 18–44 岁女性平均，男作者 ⟦v6.gap.m.bm.h.above⟧ 高于男性平均。作者年龄中位数女 ⟦v6.gap.f.pf.self.age⟧ 岁、男 ⟦v6.gap.m.pf.self.age⟧ 岁，大多还在平均初婚年龄以下。</p>
+<p>身高也一样。写了自身身高的女作者，⟦v6.gap.f.bm.h.above⟧ 高于全国 18–44 岁女性平均，男作者 ⟦v6.gap.m.bm.h.above⟧ 高于男性平均。女作者一半在 ⟦v6.gap.f.pf.self.age⟧ 岁以下，男作者一半在 ⟦v6.gap.m.pf.self.age⟧ 岁以下，大多还在平均初婚年龄以下。</p>
 <div class="tbl"><div class="t">自报条件和平均水平：男女并列</div><table><thead><tr><th>比较</th><th>女作者</th><th>男作者</th><th>比较线</th></tr></thead><tbody>
 <tr><td>年收入高于本城私营单位平均工资</td><td>⟦v6.gap.f.bm.inc.priv.above⟧（⟦v6.gap.f.bm.inc.priv.above:kn⟧）</td><td>⟦v6.gap.m.bm.inc.priv.above⟧（⟦v6.gap.m.bm.inc.priv.above:kn⟧，不足 30 篇）</td><td>各城市 2025 年统计公报</td></tr>
 <tr><td>年收入高于本城非私营单位平均工资</td><td>⟦v6.gap.f.bm.inc.nonpriv.above⟧</td><td>⟦v6.gap.m.bm.inc.nonpriv.above⟧</td><td>同上，上限参照</td></tr>
@@ -92,7 +92,7 @@
 <h2><span class="no">11.8</span>“缺乏自我认知”只对上一半</h2>
 <p><span class="chip ana">研究者的经验</span>我的经验（V7）是，多数人缺乏对自身的认知，自夸，对男方要求极高，像在幻想。这里检验其中两层，作者写不写自己的条件，写了的话要求是否高过自己。</p>
 <p>写了具体要求的帖里，一项自身条件都没写的，女作者 ⟦v6.gap.f.wantonly⟧，男作者 ⟦v6.gap.m.wantonly⟧。对男方身高提了要求的女作者，⟦v6.gap.f.selfalso.height⟧ 也写了自己的身高。钱是例外。对收入提了要求的女作者，只有 ⟦v6.gap.f.selfalso.income⟧ 写了自己的收入。对房提了要求的，只有 ⟦v6.gap.f.selfalso.house⟧ 写了自己有没有房。</p>
-<p>数据和这条经验一半对得上。对不上的是五项硬条件，多数作者写了自己的条件，要求整体高于自身的是少数。对得上的是身高和钱。女作者写的男方身高下限多数高于全国男性平均，对男方提收入、房的女作者多数不写自己的。写自己的身高学历是征婚帖的格式，大家照着写。资产则被默认成男方的事。</p>
+<p>数据和这条经验一半对得上。对不上的是五项硬条件，多数作者写了自己的条件，要求整体高于自身的是少数。对得上的是身高和钱。女作者写的男方最低身高要求多数高于全国男性平均，对男方提收入、房的女作者多数不写自己的。写自己的身高学历是征婚帖的格式，大家照着写。资产则被默认成男方的事。</p>
 <p><span class="chip guess">个人臆测</span>我的印象可能来自两类帖。一类只写身高、颜值和性格，没法和自身对比。一类列一长串软条件，情绪稳定、有担当、懂浪漫，这些没有自身可比，读起来像理想型。</p>
 
 <h2><span class="no">11.9</span>软条件占了要求的大头</h2>
@@ -124,8 +124,8 @@
 <p><span class="chip guess">个人臆测</span>人品、真诚、会照顾人，自己写出来反而不可信，“我人品很好”不如不写，要求对方时写出来却很自然。所以“要了人品却不写自己人品”更可能是写法，和了不了解自己关系不大。“关于我”多写性格和爱好，好写，也能找共同话题。“希望你”多写人品和相处，这是筛人时最怕踩的坑。</p>
 
 <h2><span class="no">11.11</span>身高门槛扎堆在 175 和 180</h2>
-<p>女作者写了男方身高下限的 ⟦v8.hcut.f.n⟧ 篇里，中位数 ⟦v8.hcut.f.med⟧ 厘米，最常见的取值 ⟦v8.hcut.f.mode⟧ 厘米。落在 5 的整数倍上的占 ⟦v8.hcut.f.mult5⟧，最常见的四个取值 175、180、178、170 合计 ⟦v8.hcut.f.top4⟧。数值集中在少数整数上，统计上叫“堆积”（heaping），它回答大家是各写各的，还是写同一批数。</p>
-<div class="tbl"><table><thead><tr><th>女作者要求的男方身高下限</th><th>占比</th></tr></thead><tbody>
+<p>女作者写了男方最低身高要求的 ⟦v8.hcut.f.n⟧ 篇里，一半在 ⟦v8.hcut.f.med⟧ 厘米以上，最常见的取值 ⟦v8.hcut.f.mode⟧ 厘米。落在 5 的整数倍上的占 ⟦v8.hcut.f.mult5⟧，最常见的四个取值 175、180、178、170 合计 ⟦v8.hcut.f.top4⟧。数值集中在少数整数上，统计上叫“堆积”（heaping），它回答大家是各写各的，还是写同一批数。</p>
+<div class="tbl"><table><thead><tr><th>女作者写的男方最低身高要求</th><th>占比</th></tr></thead><tbody>
 <tr><td>恰好 175</td><td>⟦v8.hcut.f.at175⟧</td></tr>
 <tr><td>恰好 180</td><td>⟦v8.hcut.f.at180⟧</td></tr>
 <tr><td>恰好 178</td><td>⟦v8.hcut.f.at178⟧</td></tr>
@@ -136,17 +136,17 @@
 <tr><td>恰好 165</td><td>⟦v8.hcut.f.at165⟧</td></tr>
 <tr><td>180 及以上</td><td>⟦v8.hcut.f.ge180⟧</td></tr>
 <tr><td>175 及以上</td><td>⟦v8.hcut.f.ge175⟧</td></tr>
-</tbody></table><div class="src"><b>表 11-6</b>　数据：本审计抓取 + 模型抽取｜分母：写了男方身高下限的女作者帖 ⟦v8.hcut.f.n⟧ 篇｜取值统计是规则｜层级：抽取为结果分析（模型判断，未经人工核对），统计为规则</div></div>
-<p>如果每个人按“自己身高加男女平均身高差”定门槛，门槛会跟着自己的身高走，取值也会散开。自身身高和门槛都写了的 ⟦v8.hcut.f.pair.n⟧ 篇里，这样算出的预测值中位数 ⟦v8.hcut.f.pair.pred.med⟧ 厘米，实际 ⟦v8.hcut.f.pair.act.med⟧ 厘米，中心差不多。分布差得多。预测值取整后恰好 175 的只有 ⟦v8.hcut.f.pair.pred.at175⟧，实际是 ⟦v8.hcut.f.pair.act.at175⟧。实际落在 5 的整数倍上的 ⟦v8.hcut.f.pair.act.mult5⟧，作者自报身高只有 ⟦v8.hcut.f.pair.self.mult5⟧，门槛比身高本身更爱用整数。</p>
+</tbody></table><div class="src"><b>表 11-6</b>　数据：本审计抓取 + 模型抽取｜分母：写了男方最低身高要求的女作者帖 ⟦v8.hcut.f.n⟧ 篇｜取值统计是规则｜层级：抽取为结果分析（模型判断，未经人工核对），统计为规则</div></div>
+<p>如果每个人按“自己身高加男女平均身高差”定门槛，门槛会跟着自己的身高走，取值也会散开。自身身高和门槛都写了的 ⟦v8.hcut.f.pair.n⟧ 篇里，这样算出的预测值一半在 ⟦v8.hcut.f.pair.pred.med⟧ 厘米以上，实际要求一半在 ⟦v8.hcut.f.pair.act.med⟧ 厘米以上，中心差不多。分布差得多。预测值取整后恰好 175 的只有 ⟦v8.hcut.f.pair.pred.at175⟧，实际是 ⟦v8.hcut.f.pair.act.at175⟧。实际落在 5 的整数倍上的 ⟦v8.hcut.f.pair.act.mult5⟧，作者自报身高只有 ⟦v8.hcut.f.pair.self.mult5⟧，门槛比身高本身更爱用整数。</p>
 <p>用一条直线拟合门槛和自身身高，自己每高 1 厘米，门槛只高 ⟦v8.hcut.f.pair.slope⟧ 厘米。斜率是 1 表示完全按自己身高推，是 0 表示不管多高都写同一个数，这里离 0 更近。假设人人都写 ⟦v8.hcut.f.mode⟧，猜中 ⟦v8.hcut.f.pair.modehit⟧，不比“按自己身高推再取整到 5”差（⟦v8.hcut.f.pair.r5⟧）。</p>
 <div class="tbl"><table><thead><tr><th>女作者自身身高（厘米）</th><th>篇数</th><th>门槛中位数</th><th>最常见取值</th><th>恰好 175</th><th>恰好 180</th></tr></thead><tbody>
 <tr><td>160 以下</td><td>⟦v8.hcut.f.band.lt160.n⟧</td><td>⟦v8.hcut.f.band.lt160.med⟧</td><td>⟦v8.hcut.f.band.lt160.mode⟧</td><td>⟦v8.hcut.f.band.lt160.at175⟧</td><td>⟦v8.hcut.f.band.lt160.at180⟧</td></tr>
 <tr><td>160–164</td><td>⟦v8.hcut.f.band.160.n⟧</td><td>⟦v8.hcut.f.band.160.med⟧</td><td>⟦v8.hcut.f.band.160.mode⟧</td><td>⟦v8.hcut.f.band.160.at175⟧</td><td>⟦v8.hcut.f.band.160.at180⟧</td></tr>
 <tr><td>165–169</td><td>⟦v8.hcut.f.band.165.n⟧</td><td>⟦v8.hcut.f.band.165.med⟧</td><td>⟦v8.hcut.f.band.165.mode⟧</td><td>⟦v8.hcut.f.band.165.at175⟧</td><td>⟦v8.hcut.f.band.165.at180⟧</td></tr>
 <tr><td>170 及以上</td><td>⟦v8.hcut.f.band.ge170.n⟧</td><td>⟦v8.hcut.f.band.ge170.med⟧</td><td>⟦v8.hcut.f.band.ge170.mode⟧</td><td>⟦v8.hcut.f.band.ge170.at175⟧</td><td>⟦v8.hcut.f.band.ge170.at180⟧</td></tr>
-</tbody></table><div class="src"><b>表 11-7</b>　数据：本审计抓取 + 模型抽取｜分母：自身身高和男方身高下限都写了的女作者帖，按自身身高分段｜层级：抽取为结果分析，统计为规则｜斜率为普通最小二乘直线拟合，区间按帖 bootstrap 2000 次｜计算 analysis/misc_v8.py</div></div>
+</tbody></table><div class="src"><b>表 11-7</b>　数据：本审计抓取 + 模型抽取｜分母：自身身高和男方最低身高要求都写了的女作者帖，按自身身高分段｜层级：抽取为结果分析，统计为规则｜斜率为普通最小二乘直线拟合，区间按帖 bootstrap 2000 次｜计算 analysis/misc_v8.py</div></div>
 <p>分段看，自身 160 到 169 厘米的女作者，最常见的门槛都是 ⟦v8.hcut.f.band.165.mode⟧。自身 170 及以上的，最常见的换成 ⟦v8.hcut.f.band.ge170.mode⟧。</p>
-<p>男作者写女方身高下限的 ⟦v8.hcut.m.n⟧ 篇里，中位数 ⟦v8.hcut.m.med⟧ 厘米，最常见的是 ⟦v8.hcut.m.mode⟧。也有堆积，但没有女作者那样集中，最常见的四个取值合计 ⟦v8.hcut.m.top4⟧。男作者的斜率区间跨过 0，看不出门槛随自身身高变。</p>
+<p>男作者写女方最低身高要求的 ⟦v8.hcut.m.n⟧ 篇里，一半在 ⟦v8.hcut.m.med⟧ 厘米以上，最常见的是 ⟦v8.hcut.m.mode⟧。也有堆积，但没有女作者那样集中，最常见的四个取值合计 ⟦v8.hcut.m.top4⟧。男作者的斜率区间跨过 0，看不出门槛随自身身高变。</p>
 <p><span class="chip ana">研究者的经验</span>我的经验（V10）是，卡身高随大流，感觉集中在 180。“随大流”有数据支持，门槛集中在几个整数上，几乎不随作者自己的身高变。“集中在 180”要改成集中在 175，180 是第二个集中点，只在自身 170 及以上的女作者里最多。175 本身已高于全国男性平均身高，全国同龄男性里够得上的约 ⟦v9.pool.f.c.h175.p⟧。</p>
 <div class="read"><div class="k">为什么</div><div class="v">175 和 180 是大家都在用的标准线，写出来不用解释，读的人也一眼明白。多数女作者从这几条线里挑一条，自己矮一些的挑 175，自己高的挑 180。整数偏好本身也会造成堆积，但作者自报身高用整数的比例低得多，门槛上的堆积不只是写数字的习惯。男方身高多是自报，往高写的风气也会让门槛落在整数线上。</div></div>
 
@@ -155,14 +155,14 @@
 <p><span class="chip fact">事实数据</span>人群一侧用两组国家数据。身高用全国 18–44 岁同性别平均身高。学历用 2020 年人口普查 25–34 岁人口，本科及以上男性 ⟦v6.gap.ext.edu.ba.m⟧、女性 ⟦v6.gap.ext.edu.ba.f⟧。</p>
 <p><span class="chip guess">个人臆测</span>身高还需要一个标准差（衡量身高在平均值两边散得多开），基准文件里没有。我假设男性 ⟦v9.pool.sd.m⟧ 厘米、女性 ⟦v9.pool.sd.f⟧ 厘米，并加减 1 厘米重算，看结论会不会变。</p>
 <div class="tbl"><table><thead><tr><th>换算规则</th><th>怎么算</th><th>结果偏向</th></tr></thead><tbody>
-<tr><td>身高下限</td><td>对方性别的平均身高 + 假设标准差，正态分布里高于下限的比例</td><td>看标准差假设；加减 1 厘米的结果见表 11-9</td></tr>
+<tr><td>最低身高要求</td><td>对方性别的平均身高 + 假设标准差，正态分布里高于下限的比例</td><td>看标准差假设；加减 1 厘米的结果见表 11-9</td></tr>
 <tr><td>学历下限</td><td>对方性别 25–34 岁达到这一学历及以上的比例；985/211 用本科及以上代替，博士用硕士及以上代替</td><td>代替的两档偏高（是上限）</td></tr>
 <tr><td>年龄范围</td><td>只当作“在哪群人里算”，不乘进比例</td><td>不影响</td></tr>
 <tr><td>收入、房、车、本地户口、体重</td><td>没有可用的分布，不乘进比例</td><td>写了这些的帖，算出的比例偏高（是上限）</td></tr>
 <tr><td>同城或指定城市</td><td>只改变比例适用的地方，不改变比例</td><td>不影响</td></tr>
 <tr><td>几项同时要求</td><td>按互相独立直接相乘</td><td>身高和学历在人群里往往一起高，相乘通常偏低</td></tr>
 </tbody></table><div class="src"><b>表 11-8</b>　口径：本节的换算规则（analysis/pool_v9.py）｜身高均值：《中国居民营养与慢性病状况报告（2020年）》；学历：2020 年人口普查年鉴原表，由人数计算｜标准差是本报告的假设｜层级：规则；标准差为个人臆测｜身高按正态分布算四舍五入后达到下限的比例｜年龄只限定人群，不乘</div></div>
-<p>每篇帖算出一个“合格异性比例”。女作者帖的中位数是 ⟦v9.pool.f.all.med⟧，四分之一的帖低于 ⟦v9.pool.f.all.p25⟧。男作者帖的中位数是 ⟦v9.pool.m.all.med⟧。比例不到 10% 的帖，女作者 ⟦v9.pool.f.all.lt10⟧，男作者 ⟦v9.pool.m.all.lt10⟧。标准差加减 1 厘米，女作者的中位数在 ⟦v9.pool.f.all.med.sdlo⟧ 到 ⟦v9.pool.f.all.med.sdhi⟧ 之间，男女的先后不变。</p>
+<p>每篇帖算出一个“合格异性比例”。女作者帖一半在 ⟦v9.pool.f.all.med⟧ 以下，四分之一在 ⟦v9.pool.f.all.p25⟧ 以下。男作者帖一半在 ⟦v9.pool.m.all.med⟧ 以下。比例不到 10% 的帖，女作者 ⟦v9.pool.f.all.lt10⟧，男作者 ⟦v9.pool.m.all.lt10⟧。标准差加减 1 厘米再算，女作者这条一半线落在 ⟦v9.pool.f.all.med.sdlo⟧ 到 ⟦v9.pool.f.all.med.sdhi⟧ 之间，男女的先后不变。</p>
 <div class="tbl"><table><thead><tr><th>每篇帖的合格异性比例</th><th>女作者（对男方）</th><th>男作者（对女方）</th></tr></thead><tbody>
 <tr><td>能算的帖数</td><td>⟦v9.pool.f.n⟧</td><td>⟦v9.pool.m.n⟧</td></tr>
 <tr><td>身高 × 学历：下四分位</td><td>⟦v9.pool.f.all.p25⟧</td><td>⟦v9.pool.m.all.p25⟧</td></tr>
@@ -176,7 +176,7 @@
 <tr><td>只算身高：帖数</td><td>⟦v9.pool.f.h.n⟧</td><td>⟦v9.pool.m.h.n⟧</td></tr>
 <tr><td>只算身高：中位数（四分位）</td><td>⟦v9.pool.f.h.med⟧（⟦v9.pool.f.h.p25⟧–⟦v9.pool.f.h.p75⟧）</td><td>⟦v9.pool.m.h.med⟧（⟦v9.pool.m.h.p25⟧–⟦v9.pool.m.h.p75⟧）</td></tr>
 <tr><td>只算身高：中位数，标准差减 / 加 1 厘米</td><td>⟦v9.pool.f.h.med.sdlo⟧ / ⟦v9.pool.f.h.med.sdhi⟧</td><td>⟦v9.pool.m.h.med.sdlo⟧ / ⟦v9.pool.m.h.med.sdhi⟧</td></tr>
-<tr><td>身高下限高于对方性别平均身高的帖</td><td>⟦v9.pool.f.h.lt50⟧</td><td>⟦v9.pool.m.h.lt50⟧</td></tr>
+<tr><td>最低身高要求高于对方性别平均身高的帖</td><td>⟦v9.pool.f.h.lt50⟧</td><td>⟦v9.pool.m.h.lt50⟧</td></tr>
 <tr><td>只算学历：帖数 / 中位数</td><td>⟦v9.pool.f.e.n⟧ / ⟦v9.pool.f.e.med⟧</td><td>⟦v9.pool.m.e.n⟧ / ⟦v9.pool.m.e.med⟧</td></tr>
 <tr><td>身高、学历都写了：帖数 / 中位数</td><td>⟦v9.pool.f.he.n⟧ / ⟦v9.pool.f.he.med⟧</td><td>⟦v9.pool.m.he.n⟧ / ⟦v9.pool.m.he.med⟧（篇数少）</td></tr>
 <tr><td>还要求了收入、房、车、本地户口或体重（比例是上限）</td><td>⟦v9.pool.f.unq⟧</td><td>⟦v9.pool.m.unq⟧</td></tr>
@@ -185,7 +185,7 @@
 <figure><div class="t">按帖子写的条件算，女作者帖要的男方，在全国男性里比男作者帖要的女方更少</div><div class="m">每篇帖：全国同龄异性里，同时满足帖中身高、学历要求的人占多少</div>
 <div class="fb-key"><span><i></i>女作者帖</span><span><i class="ctl"></i>男作者帖</span><span style="margin-left:auto">右列：女 · 男</span></div>
 <div class="fb-db" style="--max:0.5">
-<div class="lab em">每篇帖的合格异性比例，中位数</div><div></div><div></div>
+<div class="lab em">每篇帖的合格异性比例，一半的帖在这个值以下</div><div></div><div></div>
 <div class="lab">只算身高<small>女 ⟦v9.pool.f.h.n⟧ · 男 ⟦v9.pool.m.h.n⟧ 篇</small></div><div class="trk"><i class="ln" style="--a:⟦v9.pool.m.h.med:raw⟧;--b:⟦v9.pool.f.h.med:raw⟧"></i><i class="pt ctl" style="--v:⟦v9.pool.m.h.med:raw⟧"></i><i class="pt" style="--v:⟦v9.pool.f.h.med:raw⟧"></i></div><div class="val"><b>⟦v9.pool.f.h.med⟧</b>　<small>⟦v9.pool.m.h.med⟧</small></div>
 <div class="lab">只算学历<small>女 ⟦v9.pool.f.e.n⟧ · 男 ⟦v9.pool.m.e.n⟧ 篇</small></div><div class="trk"><i class="ln" style="--a:⟦v9.pool.m.e.med:raw⟧;--b:⟦v9.pool.f.e.med:raw⟧"></i><i class="pt ctl" style="--v:⟦v9.pool.m.e.med:raw⟧"></i><i class="pt" style="--v:⟦v9.pool.f.e.med:raw⟧"></i></div><div class="val"><b>⟦v9.pool.f.e.med⟧</b>　<small>⟦v9.pool.m.e.med⟧</small></div>
 <div class="lab">身高 × 学历，全部能算的帖<small>女 ⟦v9.pool.f.n⟧ · 男 ⟦v9.pool.m.n⟧ 篇</small></div><div class="trk"><i class="ln" style="--a:⟦v9.pool.m.all.med:raw⟧;--b:⟦v9.pool.f.all.med:raw⟧"></i><i class="pt ctl" style="--v:⟦v9.pool.m.all.med:raw⟧"></i><i class="pt" style="--v:⟦v9.pool.f.all.med:raw⟧"></i></div><div class="val"><b>⟦v9.pool.f.all.med⟧</b>　<small>⟦v9.pool.m.all.med⟧</small></div>
@@ -196,7 +196,7 @@
 <div></div><div class="ax"><span style="--v:0">0%</span><span style="--v:0.1">10%</span><span style="--v:0.2">20%</span><span style="--v:0.3">30%</span><span style="--v:0.4">40%</span><span style="--v:0.5">50%</span></div><div></div>
 </div>
 <figcaption><b>图 11-2</b>　数据：本审计抓取 + 模型抽取（要求）＋ 国家统计数据（人群分布）｜范围：本人择偶或代他人征婚、写了身高或学历下限的帖｜女作者一侧是全国男性里满足的比例，男作者一侧是全国女性里满足的比例｜身高按全国 18–44 岁同性别均值和假设标准差（男 ⟦v9.pool.sd.m⟧、女 ⟦v9.pool.sd.f⟧ 厘米）的正态分布算，学历按 2020 年普查 25–34 岁分性别比例，两项独立相乘｜男作者“两项都写了”篇数少｜层级：要求的抽取为结果分析（模型判断，未经人工核对），换算是规则</figcaption></figure>
-<p>男女差主要来自身高。女作者写的男方身高下限，⟦v9.pool.f.h.lt50⟧ 高于全国男性平均，只算身高的合格比例中位数 ⟦v9.pool.f.h.med⟧。男作者写的女方身高下限，⟦v9.pool.m.h.lt50⟧ 高于全国女性平均，中位数 ⟦v9.pool.m.h.med⟧。只算学历，男女接近，都落在本科及以上这一档（女 ⟦v9.pool.f.e.med⟧，男 ⟦v9.pool.m.e.med⟧）。</p>
+<p>男女差主要来自身高。女作者写的男方最低身高要求，⟦v9.pool.f.h.lt50⟧ 高于全国男性平均，只算身高，一半的帖合格比例在 ⟦v9.pool.f.h.med⟧ 以下。男作者写的女方最低身高要求，⟦v9.pool.m.h.lt50⟧ 高于全国女性平均，一半的帖在 ⟦v9.pool.m.h.med⟧ 以下。只算学历，男女接近，都落在本科及以上这一档（女 ⟦v9.pool.f.e.med⟧，男 ⟦v9.pool.m.e.med⟧）。</p>
 <p>最常见的几种写法，合格比例只取决于条件本身。女作者帖最多的是只写“175 以上”，全国男性里满足的约 ⟦v9.pool.f.c.h175.p⟧。“180 以上”约 ⟦v9.pool.f.c.h180.p⟧，“175 以上 + 本科及以上”约 ⟦v9.pool.f.c.h175_ba.p⟧。175 这条线落在全国男性身高的前四分之一，180 落在前一成以内。男作者帖最多的是只写“本科及以上”，全国女性里满足的约 ⟦v9.pool.m.c.e_ba.p⟧。只写“160 以上”约 ⟦v9.pool.m.c.h160.p⟧。</p>
 <div class="tbl"><table><thead><tr><th>要求组合（身高、学历恰好是这两项，其他不可量化的要求不限）</th><th>篇数</th><th>占能算的帖</th><th>全国同龄异性里满足的比例</th><th>标准差减 / 加 1 厘米</th></tr></thead><tbody>
 <tr><td colspan="5"><b>女作者对男方</b>（能算的帖 ⟦v9.pool.f.n⟧ 篇）</td></tr>
@@ -216,7 +216,7 @@
 <tr><td>只写身高 158 及以上</td><td>⟦v9.pool.m.c.h158.n⟧</td><td>⟦v9.pool.m.c.h158.share⟧</td><td>⟦v9.pool.m.c.h158.p⟧</td><td>⟦v9.pool.m.c.h158.sdlo⟧ / ⟦v9.pool.m.c.h158.sdhi⟧</td></tr>
 <tr><td>只写身高 165 及以上</td><td>⟦v9.pool.m.c.h165.n⟧</td><td>⟦v9.pool.m.c.h165.share⟧</td><td>⟦v9.pool.m.c.h165.p⟧</td><td>⟦v9.pool.m.c.h165.sdlo⟧ / ⟦v9.pool.m.c.h165.sdhi⟧</td></tr>
 <tr><td>身高 160 及以上 + 本科及以上</td><td>⟦v9.pool.m.c.h160_ba.n⟧</td><td>⟦v9.pool.m.c.h160_ba.share⟧</td><td>⟦v9.pool.m.c.h160_ba.p⟧</td><td>⟦v9.pool.m.c.h160_ba.sdlo⟧ / ⟦v9.pool.m.c.h160_ba.sdhi⟧</td></tr>
-</tbody></table><div class="src"><b>表 11-10</b>　数据：本审计抓取 + 模型抽取（篇数）＋ 国家统计数据（比例）｜“恰好”指身高下限和学历下限正好是这两个值，没写学历的不算进“身高 + 学历”行｜满足比例只取决于条件，与篇数无关；两项按独立相乘｜层级：篇数为结果分析（模型判断，未经人工核对），比例为规则换算</div></div>
-<p><span class="chip ana">研究者的经验</span>我的经验（V7）是，多数人对男方要求极高，像在幻想。“要求很高”有数据支持。按帖子写的身高和学历，女作者帖里一半的帖，全国同龄男性满足的不到 ⟦v9.pool.f.all.med⟧。⟦v9.pool.f.all.lt50⟧ 的帖不到一半。多数女作者帖要的是少数男性。男作者帖对女方的中位数是 ⟦v9.pool.m.all.med⟧，也多是要少数人，比女作者帖宽。</p>
+</tbody></table><div class="src"><b>表 11-10</b>　数据：本审计抓取 + 模型抽取（篇数）＋ 国家统计数据（比例）｜“恰好”指最低身高要求和学历下限正好是这两个值，没写学历的不算进“身高 + 学历”行｜满足比例只取决于条件，与篇数无关；两项按独立相乘｜层级：篇数为结果分析（模型判断，未经人工核对），比例为规则换算</div></div>
+<p><span class="chip ana">研究者的经验</span>我的经验（V7）是，多数人对男方要求极高，像在幻想。“要求很高”有数据支持。按帖子写的身高和学历，女作者帖里一半的帖，全国同龄男性满足的不到 ⟦v9.pool.f.all.med⟧。⟦v9.pool.f.all.lt50⟧ 的帖不到一半。多数女作者帖要的是少数男性。男作者帖里一半的帖，全国同龄女性满足的不到 ⟦v9.pool.m.all.med⟧，也多是要少数人，比女作者帖宽。</p>
 <div class="read"><div class="k">为什么</div><div class="v">帖子里的条件多是一两条好记的线，写的人通常不会去查这条线在全国排在哪。线写得整齐，算出的比例也扎堆，女作者帖的四分位 ⟦v9.pool.f.all.p25⟧ 和 ⟦v9.pool.f.all.p75⟧ 正好是“175 + 本科”和“175”两种写法。这里算的是条件在全国排在哪，能不能找到还取决于作者自己的条件、城市和对方意愿。算出的比例有偏低也有偏高。身高和学历往往一起高，独立相乘会少算，大城市年轻人的学历也高于全国。没乘进去的收入、房、车、户口、体重会让比例偏高，女作者帖里还要求了这些的占 ⟦v9.pool.f.unq⟧。相亲场合的身高多是自报，“自称 175 以上”的人会比测量的比例多。</div></div>
 </section>

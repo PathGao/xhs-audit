@@ -1,11 +1,11 @@
-<!-- ===================== A3 哪种关系剧本拿到更多互动 ===================== --><section class="part">
-<div class="opener"><div class="big">13</div><div class="path">PART 13 · WHICH SCRIPT GETS ENGAGEMENT</div><h1>粉丝数相同时，让对方多承担的剧本没多拿赞<span class="dot">.</span></h1>
-<div class="lead one"><div><b>主线：把粉丝数、帖龄、视频和大类拉平后，剧本里“要对方承担”的角色多一个，点赞看不出差别；男作者把剧本反过来写，也看不出差别。</b></div><div>女作者每多一个要对方承担的角色，点赞是原来的 ⟦v6.rw.likes.asym.f⟧ 倍，男作者是 ⟦v6.rw.likes.asym.m⟧ 倍，区间都包含 1。和点赞有关的是剧本写得多不多，而不是写给谁承担。女作者每多写一个角色，点赞是 ⟦v6.rw.likes.nfill.f⟧ 倍。</div></div></div>
+<!-- ===================== A3 哪种规矩的帖拿到更多互动 ===================== --><section class="part">
+<div class="opener"><div class="big">13</div><div class="path">PART 13 · WHICH SCRIPT GETS ENGAGEMENT</div><h1>粉丝数相同时，让对方多承担的帖没多拿赞<span class="dot">.</span></h1>
+<div class="lead one"><div><b>主线：把粉丝数、帖龄、视频和大类拉平后，规矩里“要对方承担”的角色多一个，点赞看不出差别；男作者把规矩反过来写，也看不出差别。</b></div><div>女作者每多一个要对方承担的角色，点赞是原来的 ⟦v6.rw.likes.asym.f⟧ 倍，男作者是 ⟦v6.rw.likes.asym.m⟧ 倍，区间都包含 1。和点赞有关的是写了几个角色，而不是写给谁承担。女作者每多写一个角色，点赞是 ⟦v6.rw.likes.nfill.f⟧ 倍。</div></div></div>
 
 <h2><span class="no">13.1</span>女作者帖多半让对方承担至少一个角色</h2>
-<p>这一章看读者的回应。同样粉丝数的作者，写不同关系剧本的帖，互动是否不同。关系剧本沿用第 3 章的四个角色：谁主动、谁出钱、谁先证明自己、谁来评判。</p>
+<p>这一章看读者的回应。同样粉丝数的作者，按不同规矩写的帖，互动是否不同。规矩沿用第 3 章的四个角色：谁主动、谁出钱、谁先证明自己、谁来评判。</p>
 <p>为了让男女作者放在一把尺子上比，四个角色按作者性别翻转，数“要对方承担”的角色有几个。主动、出钱、先证明落在对方性别上，各算一个。评判落在作者自己这一侧，也算一个。女作者写“女方评判、男方出钱、男方先证明”，记 3 个。男作者写“男方评判、女方出钱、女方先证明”，同样记 3 个。这个数叫“不对等程度”，从 0 到 4。</p>
-<p><span class="chip fact">事实数据</span>样本是切题、作者性别能判断、帖龄已知的帖，共 ⟦v6.rw.n⟧ 篇，其中女作者 ⟦v6.rw.n.f⟧ 篇，男作者 ⟦v6.rw.n.m⟧ 篇。至少让对方承担一个角色的，女作者帖 ⟦v6.rw.asym1.f⟧，男作者帖 ⟦v6.rw.asym1.m⟧。在这些话题下公开发帖找人的，多处在“收信、挑人”的位置，写的自然是自己挑、对方表现。这一点男女作者都一样，只是女作者帖里写得多得多。</p>
+<p><span class="chip fact">事实数据</span>样本是真在聊这个话题、作者性别能判断、帖龄已知的帖，共 ⟦v6.rw.n⟧ 篇，其中女作者 ⟦v6.rw.n.f⟧ 篇，男作者 ⟦v6.rw.n.m⟧ 篇。至少让对方承担一个角色的，女作者帖 ⟦v6.rw.asym1.f⟧，男作者帖 ⟦v6.rw.asym1.m⟧。在这些话题下公开发帖找人的，多处在“收信、挑人”的位置，写的自然是自己挑、对方表现。这一点男女作者都一样，只是女作者帖里写得多得多。</p>
 <div class="tbl"><table>
 <thead><tr><th>要对方承担的角色</th><th class="r">女作者（篇）</th><th class="r">男作者（篇）</th></tr></thead>
 <tbody>
@@ -18,9 +18,9 @@
 <div class="src"><b>表 13-1</b>　数据：本审计抓取 + 模型读帖｜分母：女作者 ⟦v6.rw.n.f⟧ 篇、男作者 ⟦v6.rw.n.m⟧ 篇（含没写任何角色的帖）｜最后一行是比例，其余是篇数｜角色来自 analysis/topics_v4.py 的 script 一项，翻转规则和计数在 report/regs/reward.py｜“双方”和“未涉及”不算要对方承担｜男作者出钱、先证明、主动三项都不到 30 篇｜层级：结果分析</div></div>
 
 <h2><span class="no">13.2</span>让对方多承担，点赞看不出差别</h2>
-<p>做法和第 2 章新空号热度的回归一样。点赞、收藏、评论数各取 log(数+1)，用普通最小二乘回归（OLS，找一条最贴近数据的直线），控制作者粉丝数、帖龄、是否视频、所在大类，再控制这篇帖一共写了几个角色。同一作者的多篇帖不当成独立样本。结果换算成倍数，1 表示没差别，区间跨过 1 就是看不出差别。</p>
+<p>做法和第 2 章新空号（小号评分 4–5 分的号）热度的回归一样。点赞、收藏、评论数各取 log(数+1)，用普通最小二乘回归（OLS，找一条最贴近数据的直线），控制作者粉丝数、帖龄、是否视频、所在大类，再控制这篇帖一共写了几个角色。同一作者的多篇帖不当成独立样本。结果换算成倍数，1 表示没差别，区间跨过 1 就是看不出差别。</p>
 <p>控制“写了几个角色”，是在写了同样多角色的帖之间，比较把角色更多推给对方的帖互动是否更多。女作者每多一个要对方承担的角色，点赞是 ⟦v6.rw.likes.asym.f⟧ 倍，评论数也看不出差别。收藏是唯一区间不跨 1 的一项，女作者让对方多承担时收藏略少，⟦v6.rw.collects.asym.f⟧ 倍。</p>
-<p>男作者反向写，三项都看不出差别。男女两边的倍数相比，三项也都看不出差别。女作者的不对等剧本没有拿到更多互动，男作者的反向剧本和女作者也看不出不同。</p>
+<p>男作者反向写，三项都看不出差别。男女两边的倍数相比，三项也都看不出差别。女作者按不对等规矩写的帖没有拿到更多互动，男作者反着写的帖和女作者也看不出不同。</p>
 <div class="tbl"><table>
 <thead><tr><th>互动</th><th class="r">女作者：倍数</th><th class="r">95% 区间</th><th class="r">男作者：倍数</th><th class="r">95% 区间</th><th class="r">男 ÷ 女</th><th class="r">95% 区间</th></tr></thead>
 <tbody>
@@ -46,16 +46,33 @@
 <div class="src"><b>表 13-3</b>　数据：本审计抓取 + 模型读帖｜四个角色的哑变量（是/否两值的变量）和作者性别的交互同时进模型，控制同表 13-2｜男作者三项不到 30 篇，倍数见注册表 v6.rw.likes.*.m，篇数少｜“写了几个角色”是四个角色里不是“未涉及”的个数，0 到 4，和不对等程度同时进模型｜层级：结果分析</div></div>
 
 <h2><span class="no">13.4</span>换样本口径，点赞仍看不出差别</h2>
-<p>帖龄差别很大，老帖累计的互动多，回归虽然控制了帖龄，老帖和新帖的累计方式未必一样。所以我只看发帖 30 天以内的帖再跑一遍（⟦v6.rw.n.d30⟧ 篇）。引流号可能刷互动，所以我剔除引流嫌疑强的帖再跑一遍（⟦v6.rw.n.noag⟧ 篇）。</p>
+<p>帖龄差别很大，老帖累计的互动多，回归虽然控制了帖龄，老帖和新帖的累计方式未必一样。所以我只看发帖 30 天以内的帖再跑一遍（⟦v6.rw.n.d30⟧ 篇）。引流号可能刷互动，所以我剔除有明显引流号特征的帖再跑一遍（⟦v6.rw.n.noag⟧ 篇）。</p>
 <p>点赞在两种口径下男女都看不出差别，和主模型一致。女作者收藏略少，剔除引流帖后仍在（⟦v6.rw.collects.asym.f.noag⟧ 倍），只看 30 天内的帖时区间跨过 1。“收藏略少”只在一种口径下保持，证据弱。</p>
 <div class="tbl"><table>
 <thead><tr><th>口径</th><th class="r">女作者点赞</th><th class="r">男作者点赞</th><th class="r">女作者收藏</th><th class="r">男作者收藏</th></tr></thead>
 <tbody>
 <tr><td>主模型（⟦v6.rw.n⟧ 篇）</td><td class="r">⟦v6.rw.likes.asym.f⟧（⟦v6.rw.likes.asym.f:ci⟧）</td><td class="r">⟦v6.rw.likes.asym.m⟧（⟦v6.rw.likes.asym.m:ci⟧）</td><td class="r">⟦v6.rw.collects.asym.f⟧（⟦v6.rw.collects.asym.f:ci⟧）</td><td class="r">⟦v6.rw.collects.asym.m⟧（⟦v6.rw.collects.asym.m:ci⟧）</td></tr>
 <tr><td>发帖 ≤30 天</td><td class="r">⟦v6.rw.likes.asym.f.d30⟧（⟦v6.rw.likes.asym.f.d30:ci⟧）</td><td class="r">⟦v6.rw.likes.asym.m.d30⟧（⟦v6.rw.likes.asym.m.d30:ci⟧）</td><td class="r">⟦v6.rw.collects.asym.f.d30⟧（⟦v6.rw.collects.asym.f.d30:ci⟧）</td><td class="r">⟦v6.rw.collects.asym.m.d30⟧（⟦v6.rw.collects.asym.m.d30:ci⟧）</td></tr>
-<tr><td>剔除引流嫌疑强</td><td class="r">⟦v6.rw.likes.asym.f.noag⟧（⟦v6.rw.likes.asym.f.noag:ci⟧）</td><td class="r">⟦v6.rw.likes.asym.m.noag⟧（⟦v6.rw.likes.asym.m.noag:ci⟧）</td><td class="r">⟦v6.rw.collects.asym.f.noag⟧（⟦v6.rw.collects.asym.f.noag:ci⟧）</td><td class="r">⟦v6.rw.collects.asym.m.noag⟧（⟦v6.rw.collects.asym.m.noag:ci⟧）</td></tr>
+<tr><td>剔除有明显引流号特征的帖</td><td class="r">⟦v6.rw.likes.asym.f.noag⟧（⟦v6.rw.likes.asym.f.noag:ci⟧）</td><td class="r">⟦v6.rw.likes.asym.m.noag⟧（⟦v6.rw.likes.asym.m.noag:ci⟧）</td><td class="r">⟦v6.rw.collects.asym.f.noag⟧（⟦v6.rw.collects.asym.f.noag:ci⟧）</td><td class="r">⟦v6.rw.collects.asym.m.noag⟧（⟦v6.rw.collects.asym.m.noag:ci⟧）</td></tr>
 <tr><td>不控制已写角色数</td><td class="r">⟦v6.rw.likes.asym.f.nonfill⟧（⟦v6.rw.likes.asym.f.nonfill:ci⟧）</td><td class="r">⟦v6.rw.likes.asym.m.nonfill⟧（⟦v6.rw.likes.asym.m.nonfill:ci⟧）</td><td class="r">⟦v6.rw.collects.asym.f.nonfill⟧（⟦v6.rw.collects.asym.f.nonfill:ci⟧）</td><td class="r">⟦v6.rw.collects.asym.m.nonfill⟧（⟦v6.rw.collects.asym.m.nonfill:ci⟧）</td></tr>
 </tbody></table>
-<div class="src"><b>表 13-4</b>　数据：本审计抓取 + 模型读帖｜每格是“每多一个要对方承担的角色”的倍数，括号里是 95% 区间｜其余设定同表 13-2｜30 天以内用帖龄筛选，回归里仍控制帖龄｜引流嫌疑“强”指帖文明推、自称或像中介推广号、作者自己挂群（analysis/topics_v3.py）｜男作者区间都宽，差别不小也会量不出来｜层级：结果分析</div></div>
-<div class="read"><div class="k">为什么</div><div class="v">如果读者真的明显偏爱某种剧本，换口径后方向应当稳定，区间应当离开 1。这里点赞在各口径都贴着 1，说明在粉丝数相同的作者之间，剧本方向和点赞关系不大。点赞同时受推荐分发和读者偏好影响，平台推给多少人和读者点不点叠在一个数里，两种作用会互相抵消。要分开需要推荐流实验，这次做不了。</div></div>
+<div class="src"><b>表 13-4</b>　数据：本审计抓取 + 模型读帖｜每格是“每多一个要对方承担的角色”的倍数，括号里是 95% 区间｜其余设定同表 13-2｜30 天以内用帖龄筛选，回归里仍控制帖龄｜明显引流号特征（v3 引流嫌疑“强”）指帖文明推、自称或像中介推广号、作者自己挂群（analysis/topics_v3.py）｜男作者区间都宽，差别不小也会量不出来｜层级：结果分析</div></div>
+<div class="read"><div class="k">为什么</div><div class="v">如果读者真的明显偏爱某种规矩，换口径后方向应当稳定，区间应当离开 1。这里点赞在各口径都贴着 1，说明在粉丝数相同的作者之间，规矩的方向和点赞关系不大。点赞同时受推荐分发和读者偏好影响，平台推给多少人和读者点不点叠在一个数里，两种作用会互相抵消。要分开需要推荐流实验，这次做不了。</div></div>
+
+<h2><span class="no">13.5</span>搜索排名也不偏向对立的帖</h2>
+<p><span class="chip guess">个人臆测</span>我猜平台会给男女对立、女高男低的内容更多流量。推荐流我看不到，但搜索结果的先后由平台决定，是能看到的一个信号。所以我拿搜索排名来验证这个猜想。</p>
+<p>样本是 ⟦v9.rk.n⟧ 张搜索结果卡片，来自 ⟦v9.rk.n.kw⟧ 个搜索词、⟦v9.rk.n.au⟧ 位作者，其中女作者 ⟦v9.rk.n.f⟧ 张、男作者 ⟦v9.rk.n.m⟧ 张。只在同一个搜索词里比，卡片上的点赞、粉丝、帖子发了多久、是不是视频都拉平。</p>
+<p>结果和猜想相反。女作者把事说成男女两群对立的帖，排名数是其他帖的 ⟦v9.rk.d9hi.f⟧ 倍，也就是排得更靠后。只用对立框架能打分的帖，是 ⟦v9.rk.d9hi.f.sc⟧ 倍，结论一样。女作者对异性整体带敌意的帖也略靠后，⟦v9.rk.hostile.f⟧ 倍。让对方多承担的帖、作者本人主张对方承担的帖，排名看不出差别。能不能进前 20 名，这几类都看不出差别。男作者帖少，看不出方向。</p>
+<div class="tbl"><table>
+<thead><tr><th>帖子类型</th><th class="r">女作者</th><th class="r">男作者</th><th class="r">男女合并</th><th class="r">女作者进前 20 名</th></tr></thead>
+<tbody>
+<tr><td>群体对立框架 ≥2</td><td class="r">⟦v9.rk.d9hi.f⟧（⟦v9.rk.d9hi.f:ci⟧）</td><td class="r">⟦v9.rk.d9hi.m⟧（⟦v9.rk.d9hi.m:ci⟧）</td><td class="r">⟦v9.rk.d9hi.a⟧（⟦v9.rk.d9hi.a:ci⟧）</td><td class="r">⟦v9.rk.d9hi.f.top⟧</td></tr>
+<tr><td>对异性整体的敌意 ≥2</td><td class="r">⟦v9.rk.hostile.f⟧（⟦v9.rk.hostile.f:ci⟧）</td><td class="r">⟦v9.rk.hostile.m⟧（⟦v9.rk.hostile.m:ci⟧）</td><td class="r">⟦v9.rk.hostile.a⟧（⟦v9.rk.hostile.a:ci⟧）</td><td class="r">⟦v9.rk.hostile.f.top⟧</td></tr>
+<tr><td>每多一个让对方承担的角色</td><td class="r">⟦v9.rk.asym.f⟧（⟦v9.rk.asym.f:ci⟧）</td><td class="r">⟦v9.rk.asym.m⟧（⟦v9.rk.asym.m:ci⟧）</td><td class="r">⟦v9.rk.asym.a⟧（⟦v9.rk.asym.a:ci⟧）</td><td class="r">⟦v9.rk.asym.f.top⟧</td></tr>
+<tr><td>作者本人主张对方承担</td><td class="r">⟦v9.rk.ask.f⟧（⟦v9.rk.ask.f:ci⟧）</td><td class="r">⟦v9.rk.ask.m⟧（⟦v9.rk.ask.m:ci⟧）</td><td class="r">⟦v9.rk.ask.a⟧（⟦v9.rk.ask.a:ci⟧）</td><td class="r">⟦v9.rk.ask.f.top⟧</td></tr>
+<tr><td>对立框架，只用能打分的帖</td><td class="r">⟦v9.rk.d9hi.f.sc⟧（⟦v9.rk.d9hi.f.sc:ci⟧）</td><td class="r">⟦v9.rk.d9hi.m.sc⟧（⟦v9.rk.d9hi.m.sc:ci⟧）</td><td class="r">⟦v9.rk.d9hi.a.sc⟧（⟦v9.rk.d9hi.a.sc:ci⟧）</td><td class="r">—</td></tr>
+<tr><td>对立框架，不控制点赞</td><td class="r">⟦v9.rk.d9hi.f.nl⟧（⟦v9.rk.d9hi.f.nl:ci⟧）</td><td class="r">⟦v9.rk.d9hi.m.nl⟧（⟦v9.rk.d9hi.m.nl:ci⟧）</td><td class="r">⟦v9.rk.d9hi.a.nl⟧（⟦v9.rk.d9hi.a.nl:ci⟧）</td><td class="r">—</td></tr>
+</tbody></table>
+<div class="src"><b>表 13-5</b>　数据：本审计抓取（第一轮搜索，每个词列出 220 张卡片，第 1 张记为 0）+ 模型读帖｜每格是排名数的倍数，括号里是 95% 区间，大于 1 表示排得更靠后｜OLS log(排名+1)，搜索词固定效应，控制卡片上显示的点赞（⟦v9.rk.lmiss⟧ 的卡片没显示点赞，记 0 并加缺失标记）、log 粉丝、log 帖龄（按搜索那一刻算）、视频，按作者聚类｜进前 20 名一列是线性概率模型的百分点差｜对立框架和敌意没法打分的帖记为没有；对立框架能打分的卡片占 ⟦v9.rk.sc⟧｜点赞可能本身是排名的结果，所以另跑不控制点赞的版本｜男作者篇数少｜脚本 analysis/rank_a1.py，注册表 v9.rk.*｜层级：结果分析</div></div>
+<div class="read"><div class="k">为什么</div><div class="v">我猜原因在搜索排名本身：它先看帖子和搜索词对不对得上，再看互动。把事说成男女两群对立的帖，常常在借题发挥，和搜索词贴得没那么紧，所以排得靠后。首页推荐流我量不到，而且只有一个账号、一个时间点，打开帖子时按排名优先，靠后的帖打开得少。推荐流会不会偏向这类帖，要多个账号做推荐流实验才能回答。</div></div>
 </section>

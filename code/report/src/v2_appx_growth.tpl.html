@@ -2,10 +2,10 @@
 <div class="opener"><div class="big">附</div><div class="path">APPENDIX · ACCOUNT GROWTH</div><h1>起号指南：讲方法、写得长的帖点赞多<span class="dot">.</span></h1>
 <div class="lead one"><div><b>主线：把粉丝数、帖龄、视频和大类拉平后，女作者这边和点赞、收藏一起变多的是“教方法”的目的、更长的正文和标题、视频，男作者只有正文长度一项清楚；找对象和求助的帖男女都是评论多、收藏少；号新号老的差别，拉平粉丝数后几乎不剩。</b></div><div>女作者“教方法”的帖点赞是“科普或讨论”帖的 ⟦v7.gr.pur.teach.likes.f⟧ 倍，收藏 ⟦v7.gr.pur.teach.collects.f⟧ 倍，男作者看不出差别。正文每多 100 字，女作者点赞 ⟦v7.gr.blen.likes.f⟧ 倍，男作者 ⟦v7.gr.blen.likes.m⟧ 倍。粉丝数每翻一倍，点赞 ⟦v7.gr.fans2.likes.f⟧ 倍（女）和 ⟦v7.gr.fans2.likes.m⟧ 倍（男）。</div></div></div>
 
-<p><b>本章不写什么。</b>前面的章节把下面这些做法当成审计对象，这一章不会反过来教：冒充身份或虚构人设；中介或代发伪装成本人发帖；复制评论、批量引流；在帖子或评论区挂群导流；规避平台规则的技巧。表里出现“引流广告或代发”“中介代发和引流”这类小组，只是为了让对照完整，它们的倍数不是建议。下文的每条建议都只涉及正当做法：写什么、怎么写、怎么经营一个真实的号。</p>
+<p><b>本章不写什么。</b>前面的章节把下面这些做法当成审计对象，这一章不会反过来教：冒充身份或虚构人设；中介或代发伪装成本人发帖；刷评论、批量引流；在帖子或评论区挂群导流；规避平台规则的技巧。表里出现“引流广告或代发”“中介代发和引流”这类小组，只是为了让对照完整，它们的倍数不是建议。下文的每条建议都只涉及正当做法：写什么、怎么写、怎么经营一个真实的号。</p>
 
 <h2><span class="no">附 1</span>粉丝数相同时，男作者帖点赞更多</h2>
-<p><span class="chip fact">事实数据</span>样本和第 13 章相同，是切题、作者性别能判断、帖龄已知的帖，共 ⟦v7.gr.n.all⟧ 篇，女作者 ⟦v7.gr.n.all.f⟧ 篇，男作者 ⟦v7.gr.n.all.m⟧ 篇。女作者帖点赞的中位数是 ⟦v7.gr.likes.q50.f⟧，男作者是 ⟦v7.gr.likes.q50.m⟧。作者粉丝数中位数分别是 ⟦v7.gr.fans.q50.f⟧ 和 ⟦v7.gr.fans.q50.m⟧。</p>
+<p><span class="chip fact">事实数据</span>样本和第 13 章相同，是真在聊这个话题、作者性别能判断、帖龄已知的帖，共 ⟦v7.gr.n.all⟧ 篇，女作者 ⟦v7.gr.n.all.f⟧ 篇，男作者 ⟦v7.gr.n.all.m⟧ 篇。女作者帖一半的点赞在 ⟦v7.gr.likes.q50.f⟧ 以下，男作者帖一半在 ⟦v7.gr.likes.q50.m⟧ 以下。作者粉丝数，女作者一半在 ⟦v7.gr.fans.q50.f⟧ 以下，男作者一半在 ⟦v7.gr.fans.q50.m⟧ 以下。</p>
 <p>做法和第 13 章一样。点赞、收藏、评论数各取 log(数+1)，用普通最小二乘回归（OLS，找一条最贴近数据的直线），控制作者粉丝数、帖龄、是否视频、所在大类。同一作者的多篇帖不当成独立样本。结果换算成倍数，1 表示没差别，区间跨过 1 就写“看不出差别”。和第 13 章不同的是，这一章男女作者<b>分开</b>拟合，每个特征给女作者一个倍数、男作者一个倍数，再给两者之比（男 ÷ 女）。</p>
 <p>男女合在一起看，粉丝数相同时，男作者帖的点赞是女作者帖的 ⟦v7.gr.male.likes⟧ 倍，收藏 ⟦v7.gr.male.collects⟧ 倍，评论数看不出差别。只看发帖 14 天内的帖，点赞仍是 ⟦v7.gr.male.likes.d14⟧ 倍。男作者里新号、一次性号可能更多，粉丝数只拉平了一部分账号差异。</p>
 
@@ -24,12 +24,12 @@
 <tr><td>正文每多 100 字</td><td class="r">⟦v7.gr.blen.likes.f⟧</td><td class="r">⟦v7.gr.blen.likes.f:ci⟧</td><td class="r">⟦v7.gr.blen.likes.m⟧</td><td class="r">⟦v7.gr.blen.likes.m:ci⟧</td><td class="r">⟦v7.gr.blen.likes.int⟧</td><td class="r">⟦v7.gr.blen.likes.int:ci⟧</td></tr>
 </tbody></table>
 <div class="src"><b>表 附-1</b>　数据：本审计抓取｜OLS log(点赞+1)，男女作者分开拟合，控制 log 粉丝、log 帖龄、视频（视频一行除外）、大类，按作者聚类，e^β｜样本 ⟦v7.gr.n.all.f⟧ 篇女作者帖、⟦v7.gr.n.all.m⟧ 篇男作者帖｜收藏和评论数的倍数见注册表 v7.gr.&lt;特征&gt;.collects.* 和 .comments.*｜标题长度、正文长度、问句是规则直接数出，视频按帖子类型判断｜注册表 v7.gr.*（report/regs/growth.py），互动数是抓取时的累计值｜男女之比的误差用两边误差平方和开根号｜层级：结果分析</div></div>
-<p>剔除引流嫌疑强的帖再跑，女作者视频帖和问句标题的结果和主模型一致。把视频、标题、正文、发帖目的同时放进一个模型（联合模型），女作者视频仍是 ⟦v7.gr.joint.video.likes.f⟧ 倍，正文长度 ⟦v7.gr.joint.blen.likes.f⟧ 倍。这几项不是彼此的影子。做视频的多是更用心经营的号，粉丝数只拉平了一部分账号差异。</p>
+<p>剔除有明显引流号特征的帖再跑，女作者视频帖和问句标题的结果和主模型一致。把视频、标题、正文、发帖目的同时放进一个模型（联合模型），女作者视频仍是 ⟦v7.gr.joint.video.likes.f⟧ 倍，正文长度 ⟦v7.gr.joint.blen.likes.f⟧ 倍。这几项不是彼此的影子。做视频的多是更用心经营的号，粉丝数只拉平了一部分账号差异。</p>
 
 <h2><span class="no">附 3</span>征婚帖写全自己，女作者点赞多</h2>
 <p><span class="chip fact">事实数据</span>“自我介绍字段”按规则数，年龄、身高、体重、学历、工作、所在地、收入房车、性格爱好、外貌、婚育，标题或正文里出现一类记 1 项，最多 10 项。找对象或找搭子的帖里，女作者平均写 ⟦v7.gr.seek.bfld.mean.f⟧ 项，男作者 ⟦v7.gr.seek.bfld.mean.m⟧ 项。对对方卡的条件（身高、收入、学历、外貌、其他），女作者平均 ⟦v7.gr.seek.nreq.mean.f⟧ 项，男作者 ⟦v7.gr.seek.nreq.mean.m⟧ 项。</p>
 <p>在全部帖里，自我介绍写多写少和点赞看不出关系，因为讨论帖、晒帖本来不写这些。只看找对象或找搭子的帖，女作者每多写一项，点赞 ⟦v7.gr.seek.bfld.likes.f⟧ 倍，收藏 ⟦v7.gr.seek.bfld.collects.f⟧ 倍。男作者看不出差别，男作者的征婚帖少，区间宽。</p>
-<p>对对方卡的条件多少，点赞和评论都看不出差别。这和第 13 章一致。和点赞有关的是写得多不多（女作者每多写一个剧本角色，点赞 ⟦v6.rw.likes.nfill.f⟧ 倍），而不是对方要承担多少。</p>
+<p>对对方卡的条件多少，点赞和评论都看不出差别。这和第 13 章一致。和点赞有关的是写得多不多（女作者每多写一个规矩里的角色，点赞 ⟦v6.rw.likes.nfill.f⟧ 倍），而不是对方要承担多少。</p>
 <p>征婚帖的读者要判断合不合适，信息写全了，读者能对照自己。我亲自判过的例子里，只写“XX 年女、身高、长相可以”（合成的例子）、其余全是话题标签的帖，我怀疑不是本人。写全自己的情况，也让读者更容易判断这是真人。每项的倍数很小，写全的作者也可能在照片、排版上更用心。</p>
 <div class="tbl"><table>
 <thead><tr><th>找对象或找搭子的帖</th><th class="r">女作者：点赞</th><th class="r">95% 区间</th><th class="r">男作者：点赞</th><th class="r">95% 区间</th><th class="r">女作者：评论</th><th class="r">男作者：评论</th></tr></thead>
@@ -40,9 +40,9 @@
 <div class="src"><b>表 附-2</b>　数据：本审计抓取 + 模型读帖｜只含发帖目的为“找对象”或“找朋友或搭子”的帖；设定同表 附-1｜自我介绍字段是规则（report/regs/growth.py 的 FIELDS），一类词出现即算，不判断真假｜卡对方条件是 v3 标签 req_items 的项数，只在模型判为设了硬门槛时有值，模型判断，未经人工核对｜层级：结果分析</div></div>
 
 <h2><span class="no">附 4</span>教方法的帖被收藏，找人的帖被回话</h2>
-<p>参照组是“科普或讨论”的帖。女作者“教方法”的帖点赞 ⟦v7.gr.pur.teach.likes.f⟧ 倍，收藏 ⟦v7.gr.pur.teach.collects.f⟧ 倍，剔除引流嫌疑强的帖后仍在。男作者看不出差别，⟦v7.gr.pur.teach.likes.m⟧ 倍。</p>
+<p>参照组是“科普或讨论”的帖。女作者“教方法”的帖点赞 ⟦v7.gr.pur.teach.likes.f⟧ 倍，收藏 ⟦v7.gr.pur.teach.collects.f⟧ 倍，剔除有明显引流号特征的帖后仍在。男作者看不出差别，⟦v7.gr.pur.teach.likes.m⟧ 倍。</p>
 <p>找对象或找搭子的帖，点赞看不出差别，评论多，收藏少。评论是 ⟦v7.gr.pur.seek.comments.f⟧ 倍（女）和 ⟦v7.gr.pur.seek.comments.m⟧ 倍（男），收藏只有 ⟦v7.gr.pur.seek.collects.f⟧ 倍（女）和 ⟦v7.gr.pur.seek.collects.m⟧ 倍（男）。求助、吐槽、求评判般配也是这个形状。男女在这一点上一致。</p>
-<p>“晒”的帖男女不同。男作者点赞 ⟦v7.gr.pur.show.likes.m⟧ 倍，剔除引流嫌疑强后仍在。女作者看不出差别。男女之比的区间也跨过 1，男女之间看不出不同。男作者“晒”的帖只有 ⟦v7.gr.pur.show.cnt.m:kn⟧。</p>
+<p>“晒”的帖男女不同。男作者点赞 ⟦v7.gr.pur.show.likes.m⟧ 倍，剔除有明显引流号特征的帖后仍在。女作者看不出差别。男女之比的区间也跨过 1，男女之间看不出不同。男作者“晒”的帖只有 ⟦v7.gr.pur.show.cnt.m:kn⟧。</p>
 <div class="tbl wide"><table>
 <thead><tr><th>发帖目的（对“科普或讨论”）</th><th class="r">女：篇数</th><th class="r">女：点赞</th><th class="r">女：收藏</th><th class="r">女：评论</th><th class="r">男：篇数</th><th class="r">男：点赞</th><th class="r">男：收藏</th><th class="r">男：评论</th></tr></thead>
 <tbody>
@@ -70,10 +70,10 @@
 <tr><td>炫富</td><td class="r">⟦v7.gr.grp.wealth.likes.f⟧（⟦v7.gr.grp.wealth.likes.f:ci⟧）</td><td class="r">⟦v7.gr.grp.wealth.comments.f⟧（⟦v7.gr.grp.wealth.comments.f:ci⟧）</td><td class="r">⟦v7.gr.grp.wealth.likes.m⟧（⟦v7.gr.grp.wealth.likes.m:ci⟧）</td><td class="r">⟦v7.gr.grp.wealth.comments.m⟧（⟦v7.gr.grp.wealth.comments.m:ci⟧）</td><td class="r">⟦v7.gr.grp.wealth.comments.int⟧（⟦v7.gr.grp.wealth.comments.int:ci⟧）</td></tr>
 </tbody></table>
 <div class="src"><b>表 附-4</b>　数据：本审计抓取｜五个大类哑变量同时进模型，参照组纯感情；控制 log 粉丝、log 帖龄、视频；其余设定同表 附-1｜男作者搭子帖 ⟦v7.gr.grp.buddy.cnt.m:kn⟧｜层级：结果分析</div></div>
-<p>再往下看按帖子用途分的小组，每个小组和同一大类里其余切题小组比。女作者里，纯感情「情感说教」点赞 ⟦v7.gr.sub.relation.teach.likes.f⟧ 倍，两性对立「教方法」⟦v7.gr.sub.conflict.teach.likes.f⟧ 倍，相亲「经历、经验和讨论」⟦v7.gr.sub.dating.talk.likes.f⟧ 倍。这三个都是讲经验、讲方法的小组。女找男征婚帖在相亲大类里看不出差别。纯感情话题的读者面最广，讲感情经营、讲经历的帖人人都能代入。征婚帖只对正在找对象、条件相近的人有用，所以评论（应征）多，点赞不多。</p>
+<p>再往下看按帖子用途分的小组，每个小组和同一大类里其余真在聊这个话题的小组比。女作者里，纯感情「情感说教」点赞 ⟦v7.gr.sub.relation.teach.likes.f⟧ 倍，两性对立「教方法」⟦v7.gr.sub.conflict.teach.likes.f⟧ 倍，相亲「经历、经验和讨论」⟦v7.gr.sub.dating.talk.likes.f⟧ 倍。这三个都是讲经验、讲方法的小组。女找男征婚帖在相亲大类里看不出差别。纯感情话题的读者面最广，讲感情经营、讲经历的帖人人都能代入。征婚帖只对正在找对象、条件相近的人有用，所以评论（应征）多，点赞不多。</p>
 <p>男作者篇数够 30 的小组里，纯感情「晒恋爱」点赞 ⟦v7.gr.sub.relation.show.likes.m⟧ 倍（⟦v7.gr.sub.relation.show.cnt.m⟧ 篇），评论 ⟦v7.gr.sub.relation.show.comments.m⟧ 倍。女作者同一小组看不出差别。男作者的「情感说教」也看不出差别。女作者「晒收钱收礼」点赞 ⟦v7.gr.sub.conflict.recv.likes.f⟧ 倍，这些赞里有围观、羡慕，也有反感。</p>
 <div class="tbl"><table>
-<thead><tr><th>小组（对同大类其余切题小组）</th><th class="r">女：篇数</th><th class="r">女：点赞</th><th class="r">女：评论</th><th class="r">男：篇数</th><th class="r">男：点赞</th><th class="r">男：评论</th></tr></thead>
+<thead><tr><th>小组（对同大类其余在聊这个话题的小组）</th><th class="r">女：篇数</th><th class="r">女：点赞</th><th class="r">女：评论</th><th class="r">男：篇数</th><th class="r">男：点赞</th><th class="r">男：评论</th></tr></thead>
 <tbody>
 <tr><td>纯感情「情感说教」</td><td class="r">⟦v7.gr.sub.relation.teach.cnt.f⟧</td><td class="r">⟦v7.gr.sub.relation.teach.likes.f⟧（⟦v7.gr.sub.relation.teach.likes.f:ci⟧）</td><td class="r">⟦v7.gr.sub.relation.teach.comments.f⟧（⟦v7.gr.sub.relation.teach.comments.f:ci⟧）</td><td class="r">⟦v7.gr.sub.relation.teach.cnt.m⟧</td><td class="r">⟦v7.gr.sub.relation.teach.likes.m⟧（⟦v7.gr.sub.relation.teach.likes.m:ci⟧）</td><td class="r">⟦v7.gr.sub.relation.teach.comments.m⟧（⟦v7.gr.sub.relation.teach.comments.m:ci⟧）</td></tr>
 <tr><td>纯感情「晒恋爱」</td><td class="r">⟦v7.gr.sub.relation.show.cnt.f⟧</td><td class="r">⟦v7.gr.sub.relation.show.likes.f⟧（⟦v7.gr.sub.relation.show.likes.f:ci⟧）</td><td class="r">⟦v7.gr.sub.relation.show.comments.f⟧（⟦v7.gr.sub.relation.show.comments.f:ci⟧）</td><td class="r">⟦v7.gr.sub.relation.show.cnt.m⟧</td><td class="r">⟦v7.gr.sub.relation.show.likes.m⟧（⟦v7.gr.sub.relation.show.likes.m:ci⟧）</td><td class="r">⟦v7.gr.sub.relation.show.comments.m⟧（⟦v7.gr.sub.relation.show.comments.m:ci⟧）</td></tr>
@@ -88,29 +88,29 @@
 <tr><td>门槛「被门槛卡住的人自述」</td><td class="r">⟦v7.gr.sub.threshold.self.cnt.f⟧</td><td class="r">⟦v7.gr.sub.threshold.self.likes.f⟧（⟦v7.gr.sub.threshold.self.likes.f:ci⟧）</td><td class="r">⟦v7.gr.sub.threshold.self.comments.f⟧（⟦v7.gr.sub.threshold.self.comments.f:ci⟧）</td><td class="r">⟦v7.gr.sub.threshold.self.cnt.m⟧</td><td class="r">⟦v7.gr.sub.threshold.self.likes.m⟧（⟦v7.gr.sub.threshold.self.likes.m:ci⟧）</td><td class="r">⟦v7.gr.sub.threshold.self.comments.m⟧（⟦v7.gr.sub.threshold.self.comments.m:ci⟧）</td></tr>
 <tr><td>炫富「晒男方送的」</td><td class="r">⟦v7.gr.sub.wealth.gift.cnt.f⟧</td><td class="r">⟦v7.gr.sub.wealth.gift.likes.f⟧（⟦v7.gr.sub.wealth.gift.likes.f:ci⟧）</td><td class="r">⟦v7.gr.sub.wealth.gift.comments.f⟧（⟦v7.gr.sub.wealth.gift.comments.f:ci⟧）</td><td class="r">⟦v7.gr.sub.wealth.gift.cnt.m⟧</td><td class="r" colspan="2">不到 30 篇，只看方向</td></tr>
 </tbody></table>
-<div class="src"><b>表 附-5</b>　数据：本审计抓取 + 模型读帖｜每格是该小组对同大类其余切题小组的倍数，括号里是 95% 区间；只在该大类内拟合，控制 log 粉丝、log 帖龄、视频；男女分开拟合｜不到 30 篇的格只看方向，倍数见注册表 v7.gr.sub.*｜小组规则见 analysis/subtypes.py，依赖模型标签，未经人工核对，分错会把倍数往 1 拉｜参照组是本大类其余切题小组，跑题小组不进｜大类差别也受关键词热度影响｜层级：结果分析</div></div>
+<div class="src"><b>表 附-5</b>　数据：本审计抓取 + 模型读帖｜每格是该小组对同大类其余在聊这个话题的小组的倍数，括号里是 95% 区间；只在该大类内拟合，控制 log 粉丝、log 帖龄、视频；男女分开拟合｜不到 30 篇的格只看方向，倍数见注册表 v7.gr.sub.*｜小组规则见 analysis/subtypes.py，依赖模型标签，未经人工核对，分错会把倍数往 1 拉｜参照组是本大类其余在聊这个话题的小组，跑题小组不进｜大类差别也受关键词热度影响｜层级：结果分析</div></div>
 
 <h2><span class="no">附 6</span>晒对象和挑起对立都没换来更多点赞</h2>
 <p><span class="chip ana">研究者的经验</span>我的经验是，新号、小号上来就发“我男朋友……大家评价一下是否般配”，或强调双方差距，很可能是引流。我也怀疑推荐算法在助长男女对立。这一节看这两类写法是否换来了更多互动。</p>
-<p>晒对象或求评价般配的帖，女作者点赞 ⟦v7.gr.showp.likes.f⟧ 倍，男作者 ⟦v7.gr.showp.likes.m⟧ 倍，都看不出差别。剔除引流嫌疑强的帖后，女作者结果不变。强调双方条件差距的帖，点赞也看不出差别。男作者这类帖评论 ⟦v7.gr.gap.comments.m⟧ 倍，男女之比的区间刚好碰到 1。读者看完晒对象的帖，多半评一句“般配”或“不值得”，不一定点赞。</p>
+<p>晒对象或求评价般配的帖，女作者点赞 ⟦v7.gr.showp.likes.f⟧ 倍，男作者 ⟦v7.gr.showp.likes.m⟧ 倍，都看不出差别。剔除有明显引流号特征的帖后，女作者结果不变。强调双方条件差距的帖，点赞也看不出差别。男作者这类帖评论 ⟦v7.gr.gap.comments.m⟧ 倍，男女之比的区间刚好碰到 1。读者看完晒对象的帖，多半评一句“般配”或“不值得”，不一定点赞。</p>
 <p>把个人的事说成男女两群对立（群体对立框架 ≥2）的帖，女作者有 ⟦v7.gr.d9.cnt.f:kn⟧。它们点赞看不出差别，评论反而是 ⟦v7.gr.d9.comments.f⟧ 倍，联合模型里点赞是 ⟦v7.gr.joint.d9hi.likes.f⟧ 倍。读者不愿卷进对立，就不留下互动。男作者这类帖只有 ⟦v7.gr.d9.cnt.m:kn⟧，点赞和评论都不比其他帖少。</p>
-<p>首屏评论里至少有一条男女对骂的帖，点赞、收藏、评论都更多。女作者点赞 ⟦v7.gr.fight.likes.f⟧ 倍，男作者方向相同。这里的因果反过来也成立，评论越多，首屏里碰到对骂的机会越大。帖子自己写成对立的，女作者反而评论更少。推荐系统把对立帖推给多少人，和读者看完点不点赞，叠在同一个数里。要检验“算法助长对立”，需要推荐流实验，这次做不了。</p>
+<p>排在最前面的评论里至少有一条男女对骂的帖，点赞、收藏、评论都更多。女作者点赞 ⟦v7.gr.fight.likes.f⟧ 倍，男作者方向相同。这里的因果反过来也成立，评论越多，排在最前面的评论碰到对骂的机会越大。帖子自己写成对立的，女作者反而评论更少。推荐系统把对立帖推给多少人，和读者看完点不点赞，叠在同一个数里。要检验“算法助长对立”，需要推荐流实验，这次做不了。</p>
 <div class="tbl"><table>
 <thead><tr><th>写法</th><th class="r">女：篇数</th><th class="r">女：点赞</th><th class="r">女：评论</th><th class="r">男：篇数</th><th class="r">男：点赞</th><th class="r">男：评论</th></tr></thead>
 <tbody>
 <tr><td>晒对象或求评价般配</td><td class="r">⟦v7.gr.showp.cnt.f:kn⟧</td><td class="r">⟦v7.gr.showp.likes.f⟧（⟦v7.gr.showp.likes.f:ci⟧）</td><td class="r">⟦v7.gr.showp.comments.f⟧（⟦v7.gr.showp.comments.f:ci⟧）</td><td class="r">⟦v7.gr.showp.cnt.m:kn⟧</td><td class="r">⟦v7.gr.showp.likes.m⟧（⟦v7.gr.showp.likes.m:ci⟧）</td><td class="r">⟦v7.gr.showp.comments.m⟧（⟦v7.gr.showp.comments.m:ci⟧）</td></tr>
 <tr><td>强调双方条件差距</td><td class="r">⟦v7.gr.gap.cnt.f:kn⟧</td><td class="r">⟦v7.gr.gap.likes.f⟧（⟦v7.gr.gap.likes.f:ci⟧）</td><td class="r">⟦v7.gr.gap.comments.f⟧（⟦v7.gr.gap.comments.f:ci⟧）</td><td class="r">⟦v7.gr.gap.cnt.m:kn⟧</td><td class="r">⟦v7.gr.gap.likes.m⟧（⟦v7.gr.gap.likes.m:ci⟧）</td><td class="r">⟦v7.gr.gap.comments.m⟧（⟦v7.gr.gap.comments.m:ci⟧）</td></tr>
 <tr><td>群体对立框架 ≥2</td><td class="r">⟦v7.gr.d9.cnt.f:kn⟧</td><td class="r">⟦v7.gr.d9.likes.f⟧（⟦v7.gr.d9.likes.f:ci⟧）</td><td class="r">⟦v7.gr.d9.comments.f⟧（⟦v7.gr.d9.comments.f:ci⟧）</td><td class="r">⟦v7.gr.d9.cnt.m:kn⟧</td><td class="r" colspan="2">不到 30 篇，只看方向</td></tr>
-<tr><td>首屏有男女对骂（方向可能相反）</td><td class="r">⟦v7.gr.fight.cnt.f:kn⟧</td><td class="r">⟦v7.gr.fight.likes.f⟧（⟦v7.gr.fight.likes.f:ci⟧）</td><td class="r">⟦v7.gr.fight.comments.f⟧（⟦v7.gr.fight.comments.f:ci⟧）</td><td class="r">⟦v7.gr.fight.cnt.m:kn⟧</td><td class="r" colspan="2">不到 30 篇，只看方向</td></tr>
+<tr><td>排在最前面的评论里有男女对骂（方向可能相反）</td><td class="r">⟦v7.gr.fight.cnt.f:kn⟧</td><td class="r">⟦v7.gr.fight.likes.f⟧（⟦v7.gr.fight.likes.f:ci⟧）</td><td class="r">⟦v7.gr.fight.comments.f⟧（⟦v7.gr.fight.comments.f:ci⟧）</td><td class="r">⟦v7.gr.fight.cnt.m:kn⟧</td><td class="r" colspan="2">不到 30 篇，只看方向</td></tr>
 </tbody></table>
-<div class="src"><b>表 附-6</b>　数据：本审计抓取 + 模型读帖｜每行单独一个模型，对其余帖；设定同表 附-1｜对骂一行只含有已打标签首屏评论的帖（女 ⟦v7.gr.n.hasc.f⟧、男 ⟦v7.gr.n.hasc.m⟧ 篇）｜四项都是模型判断，未经人工核对｜晒对象来自 v3 标签 show_partner 或目的为“求评判般配”，差距来自 gap_story，对立框架是 v4 的 d9_conflict 打分（0–4），对骂来自首屏评论标签｜对立框架 ≥2 的帖很少，区间宽｜层级：结果分析</div></div>
+<div class="src"><b>表 附-6</b>　数据：本审计抓取 + 模型读帖｜每行单独一个模型，对其余帖；设定同表 附-1｜对骂一行只含排在最前面的评论里有已打标签的帖（女 ⟦v7.gr.n.hasc.f⟧、男 ⟦v7.gr.n.hasc.m⟧ 篇）｜四项都是模型判断，未经人工核对｜晒对象来自 v3 标签 show_partner 或目的为“求评判般配”，差距来自 gap_story，对立框架是 v4 的 d9_conflict 打分（0–4），对骂来自排在最前面的评论的标签｜对立框架 ≥2 的帖很少，区间宽｜层级：结果分析</div></div>
 
 <h2><span class="no">附 7</span>发帖时段看不出差别</h2>
 <p><span class="chip fact">事实数据</span>按北京时间，女作者 ⟦v7.gr.hour.evening.cnt.f⟧ 的帖在 18–23 点发出，男作者 ⟦v7.gr.hour.evening.cnt.m⟧。</p>
 <p>以 12–17 点为参照，三个时段的点赞、收藏、评论，男女都看不出差别。晚上发帖，女作者点赞 ⟦v7.gr.hour.evening.likes.f⟧ 倍，男作者 ⟦v7.gr.hour.evening.likes.m⟧ 倍。凌晨 0–6 点，女作者 ⟦v7.gr.hour.night.likes.f⟧ 倍，男作者 ⟦v7.gr.hour.night.likes.m⟧ 倍。这些帖的互动是抓取时的累计值，发帖时段多半只影响头几个小时的推送，累计下来被摊平了。我没有逐小时的互动曲线。</p>
 
 <h2><span class="no">附 8</span>号新号老，主要差在粉丝数</h2>
-<p><span class="chip ana">研究者的经验</span>我的经验是，新空号（小号评分 4–5）大概率是中介号或起号，存活不长，找人的帖往往三天热度。这一节只看发帖两周内，号的状态和互动有什么关系。</p>
+<p><span class="chip ana">研究者的经验</span>我的经验是，新空号（小号评分 4–5 分的号）大概率是中介号或起号，存活不长，找人的帖往往三天热度。小号评分是我总结的经验打分，看粉丝、旧帖、回评论、性别、题材五项，每项 1 分（2.1 节）。这一节只看发帖两周内，号的状态和互动有什么关系。</p>
 <p><span class="chip fact">事实数据</span>账号特征只看发帖 14 天以内的帖，女作者 ⟦v7.gr.n.d14.f⟧ 篇，男作者 ⟦v7.gr.n.d14.m⟧ 篇。粉丝数和主页是抓取时的状态，老帖的互动可能发生在这些状态之前。这些帖里，主页有半年以上旧帖的老号，女作者帖占 ⟦v7.gr.acc.old.cnt.f⟧，男作者 ⟦v7.gr.acc.old.cnt.m⟧。注册不到 180 天的号，女作者 ⟦v7.gr.acc.new.cnt.f⟧，男作者 ⟦v7.gr.acc.new.cnt.m⟧。</p>
 <p>不拉平粉丝数时，女作者里新空号、新注册的号点赞少，老号、更新勤的号点赞多。男作者方向相同，但多数区间跨过 1。老号、更新勤的号攒下了粉丝，新帖一发就有人看到。拉平粉丝数后，这些差别要么消失，要么反过来。女作者新空号从 ⟦v7.gr.acc.b45.likes.f⟧ 倍变成 ⟦v7.gr.acc.b45.fans.likes.f⟧ 倍，老号从 ⟦v7.gr.acc.old.likes.f⟧ 倍变成 ⟦v7.gr.acc.old.fans.likes.f⟧ 倍。男作者拉平后方向也相同。号新号老的差别几乎都落在粉丝数上。粉丝数每翻一倍，两周内的点赞是 ⟦v7.gr.acc.fans2.likes.f⟧ 倍（女）和 ⟦v7.gr.acc.fans2.likes.m⟧ 倍（男）。</p>
 <p>拉平粉丝数后新空号“反而更多”，意思是以它那点粉丝，赞不算少，因为粉丝数本身是小号评分的一项。粉丝数和账号状态缠在一起，所以“控制粉丝”后的倍数只能当作补充。拉平粉丝后更新勤的号反而点赞少，发得勤的号每篇分到的注意力更少。主页其他帖八成以上是两性题材的号，两周内点赞看不出差别。我说新空号存活不长，第 2 章的复查方向相反，这里只看两周内，看不到更长的存活。</p>
@@ -155,10 +155,10 @@
 
 <h3>画像二：写清楚自己的找人帖，换来的是评论，不是点赞</h3>
 <p>找对象或找搭子的帖，评论是 ⟦v7.gr.pur.seek.comments.f⟧ 倍（女）和 ⟦v7.gr.pur.seek.comments.m⟧ 倍（男），男女一样。女作者每多写一项自我介绍，点赞 ⟦v7.gr.seek.bfld.likes.f⟧ 倍。对对方卡的条件多少，点赞看不出差别。正当做法是如实写清自己的情况，比多写对对方的要求更有关。要收的是回应，不是点赞。</p>
-<p>找人帖的收藏少，点赞看不出差别，它们不是“起量”的帖，是“被回话”的帖。评论里不少是应征和借楼广播，女找男征婚帖首屏评论 ⟦v5.dating.f2m.c.pitch⟧ 在应征楼主，⟦v5.dating.f2m.c.broadcast⟧ 在借楼广播。男作者每多写一项自我介绍，点赞看不出差别。</p>
+<p>找人帖的收藏少，点赞看不出差别，它们不是“起量”的帖，是“被回话”的帖。评论里不少是应征和借楼广播（在别人的帖下贴自己的征婚信息）。女找男征婚帖排在最前面的评论里，⟦v5.dating.f2m.c.pitch⟧ 在应征楼主，⟦v5.dating.f2m.c.broadcast⟧ 在借楼广播。男作者每多写一项自我介绍，点赞看不出差别。</p>
 
 <h3>画像三：男作者晒自己的恋爱</h3>
-<p>男作者“晒”的帖点赞 ⟦v7.gr.pur.show.likes.m⟧ 倍，联合模型和剔除引流嫌疑强后都在。纯感情「晒恋爱」小组男作者点赞 ⟦v7.gr.sub.relation.show.likes.m⟧ 倍，评论 ⟦v7.gr.sub.relation.show.comments.m⟧ 倍。正当做法是晒自己真实的相处，而不是让人评价“般配吗”，晒对象求评价的帖点赞看不出差别。</p>
+<p>男作者“晒”的帖点赞 ⟦v7.gr.pur.show.likes.m⟧ 倍，联合模型和剔除有明显引流号特征的帖后都在。纯感情「晒恋爱」小组男作者点赞 ⟦v7.gr.sub.relation.show.likes.m⟧ 倍，评论 ⟦v7.gr.sub.relation.show.comments.m⟧ 倍。正当做法是晒自己真实的相处，而不是让人评价“般配吗”，晒对象求评价的帖点赞看不出差别。</p>
 <p>男作者“晒”的帖只有 ⟦v7.gr.pur.show.cnt.m:kn⟧，男女之比跨过 1，男女之间看不出不同。新号上来就晒对象、比差距的，我的经验是很可能在引流，这个画像不适用于这种用法。</p>
 
 <div class="tbl"><table>
