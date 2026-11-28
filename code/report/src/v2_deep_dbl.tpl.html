@@ -1,0 +1,214 @@
+<!-- ===================== A2 同样的帖，男女作者收到的评论 ===================== --><section class="part">
+<div class="opener"><div class="big">12</div><div class="path">PART 12 · SAME POST, DIFFERENT AUTHOR</div><h1>同一类帖换成男作者发，评论区站到对面的更多<span class="dot">.</span></h1>
+<div class="lead one"><div><b>主线：把帖按“作者在帖里做了什么”配成同类，男作者帖的首屏评论里站对方、嘲讽、质疑真假、带敌意的都比女作者帖多，站作者的更少；“给作者撑腰”男女都很少，看不出差别。</b></div><div>全部切题帖里，站对方的评论在男作者帖占 ⟦v6.dbl.all.so.m⟧，女作者帖占 ⟦v6.dbl.all.so.f⟧，男减女 ⟦v6.dbl.all.so.d⟧（区间 ⟦v6.dbl.all.so.d:ci⟧）。差别在作者自己当评判方的帖里更大（比其余帖多出 ⟦v6.dbl.judge.so.did⟧）。女作者把男性说成一类人时，评论站她的 ⟦v6.dbl.gen.sa.f⟧；男作者把女性说成一类人，站他的 ⟦v6.dbl.gen.sa.m⟧。评论标签由模型判断，未经人工核对。</div></div></div>
+
+<h2><span class="no">12.1</span>配对口径：按作者在帖里的角色配同类，“对方”随作者性别翻转，男作者 ⟦v6.dbl.all.n.m⟧ 篇、女作者 ⟦v6.dbl.all.n.f⟧ 篇</h2>
+<p><span class="chip ana">结果分析</span>这一章检验一件事：同一类帖，作者是男是女，评论区的反应是否不同。如果同样设门槛、同样要对方出钱，女作者被支持得多、男作者被反对得多（或者反过来），就说明读者给男女的默认位置不同。这是报告主线“男女默认地位不同”在读者一侧的证据。</p>
+<p><span class="chip ana">结果分析</span>配对只用已有标签，不重新打标。帖的角色来自第 3 章的关系脚本和 v3 帖子标签，评论的动作和立场来自 v3 评论标签，都是模型判断，未经人工核对。关键是“对方”按作者性别翻转：女作者要男方出钱，对应男作者要女方出钱；女作者自己当评判方（谁评判=女），对应男作者自己当评判方（谁评判=男）。这样比的是“同一个角色由男或女来做”，而不是“同一句话”。</p>
+<div class="tbl"><table>
+<thead><tr><th>同类帖（作者在帖里做了什么）</th><th class="r">女作者（篇）</th><th class="r">男作者（篇）</th></tr></thead>
+<tbody>
+<tr><td>全部切题帖（基线）</td><td class="r">⟦v6.dbl.all.n.f⟧</td><td class="r">⟦v6.dbl.all.n.m⟧</td></tr>
+<tr><td>征婚帖（发帖目的是找对象）</td><td class="r">⟦v6.dbl.seek.n.f⟧</td><td class="r">⟦v6.dbl.seek.n.m⟧</td></tr>
+<tr><td>对另一半设硬门槛（必须、以上、不接受、卡某项）</td><td class="r">⟦v6.dbl.hardreq.n.f⟧</td><td class="r">⟦v6.dbl.hardreq.n.m⟧</td></tr>
+<tr><td>作者自己当评判方（谁评判=作者的性别）</td><td class="r">⟦v6.dbl.judge.n.f⟧</td><td class="r">⟦v6.dbl.judge.n.m⟧</td></tr>
+<tr><td>晒对象或强调双方差距</td><td class="r">⟦v6.dbl.show.n.f⟧</td><td class="r">⟦v6.dbl.show.n.m⟧</td></tr>
+<tr><td>把异性说成一类人（女作者“男的都……”，男作者“女的都……”）</td><td class="r">⟦v6.dbl.gen.n.f⟧</td><td class="r">⟦v6.dbl.gen.n.m⟧</td></tr>
+<tr><td>要对方先证明自己（谁先证明=异性）</td><td class="r">⟦v6.dbl.prove.n.f⟧</td><td class="r">⟦v6.dbl.prove.n.m⟧</td></tr>
+<tr><td>要对方出钱（谁出钱=异性）</td><td class="r">⟦v6.dbl.pay.n.f⟧</td><td class="r">⟦v6.dbl.pay.n.m⟧</td></tr>
+</tbody></table>
+<div class="src"><b>表 12-1</b>　数据：本审计抓取 + 模型读帖｜口径：切题、作者性别能看出（主页性别，主页没填时用帖里自述的性别）的帖；一篇帖可以同时属于几类｜后两类男作者不到 30 篇，只看方向｜层级：结果分析</div></div>
+<p><span class="chip ana">结果分析</span>评论按帖成团：同一篇帖下的评论互相影响，不能当成独立的样本。所以先算每篇帖里某类评论的比例，再把各篇平均，每篇帖权重一样；区间用按帖重抽的办法（bootstrap：从帖里有放回地重抽 2000 次，看平均值落在哪个范围）。下文的“男减女”都是这样算的，单位是百分点。</p>
+<p><span class="chip ana">结果分析</span>有一个要先说的差别：女作者帖下的应征、借楼自荐和引流评论多得多（全部切题帖里女作者 ⟦v6.dbl.all.sol.f⟧，男作者 ⟦v6.dbl.all.sol.m⟧；征婚帖里女作者 ⟦v6.dbl.seek.sol.f⟧，男作者 ⟦v6.dbl.seek.sol.m⟧）。自荐评论占了位置，其他评论的比例就被压低。为此每个结果都另算了一遍“去掉这三类评论之后”的版本，见 A2.4。</p>
+<div class="read">
+  <div class="k">人为什么这样做</div><div class="v">在这些话题下，女作者的征婚帖是“收信”的位置，来的多是自荐的男生；男作者的征婚帖来自荐的人少，评论区留给了评价和议论。</div>
+  <div class="k alt">别的解释</div><div class="v">同一类帖不等于同一篇帖。男作者帖在用词、语气、配图上可能和女作者帖不同，评论的差别有一部分可能来自这些没配平的地方。A2.4 用分层和剔除做了部分排查，排查不了的写在那里。</div>
+  <div class="k lvl">怎么量的</div><div class="v">分类和计算在 report/regs/dbl.py。帖的角色：v3 的发帖目的、硬门槛、晒对象、强调差距、概括到性别，v4 的关系脚本。评论：v3 首屏评论标签的 act、stance、hostility。</div>
+</div>
+
+<h2><span class="no">12.2</span>每一类男作者满 30 篇的同类帖里，男作者帖的站对方评论都更多：全部切题帖男减女 ⟦v6.dbl.all.so.d⟧</h2>
+<p><span class="chip ana">结果分析</span>“站对方”指评论反对作者，或站在帖里和作者有矛盾的那一方；“站作者”指赞同、安慰、替作者说话。下表六类男作者都满 30 篇。六类里，站对方的评论都是男作者帖更多，区间都不跨过 0。</p>
+<div class="tbl"><table>
+<thead><tr><th>同类帖</th><th class="r">站作者 女</th><th class="r">站作者 男</th><th class="r">站对方 女</th><th class="r">站对方 男</th><th class="r">站对方 男减女（95% 区间）</th></tr></thead>
+<tbody>
+<tr><td>全部切题帖</td><td class="r">⟦v6.dbl.all.sa.f⟧</td><td class="r">⟦v6.dbl.all.sa.m⟧</td><td class="r">⟦v6.dbl.all.so.f⟧</td><td class="r">⟦v6.dbl.all.so.m⟧</td><td class="r">⟦v6.dbl.all.so.d⟧（⟦v6.dbl.all.so.d:ci⟧）</td></tr>
+<tr><td>征婚帖</td><td class="r">⟦v6.dbl.seek.sa.f⟧</td><td class="r">⟦v6.dbl.seek.sa.m⟧</td><td class="r">⟦v6.dbl.seek.so.f⟧</td><td class="r">⟦v6.dbl.seek.so.m⟧</td><td class="r">⟦v6.dbl.seek.so.d⟧（⟦v6.dbl.seek.so.d:ci⟧）</td></tr>
+<tr><td>设硬门槛</td><td class="r">⟦v6.dbl.hardreq.sa.f⟧</td><td class="r">⟦v6.dbl.hardreq.sa.m⟧</td><td class="r">⟦v6.dbl.hardreq.so.f⟧</td><td class="r">⟦v6.dbl.hardreq.so.m⟧</td><td class="r">⟦v6.dbl.hardreq.so.d⟧（⟦v6.dbl.hardreq.so.d:ci⟧）</td></tr>
+<tr><td>作者自己当评判方</td><td class="r">⟦v6.dbl.judge.sa.f⟧</td><td class="r">⟦v6.dbl.judge.sa.m⟧</td><td class="r">⟦v6.dbl.judge.so.f⟧</td><td class="r">⟦v6.dbl.judge.so.m⟧</td><td class="r">⟦v6.dbl.judge.so.d⟧（⟦v6.dbl.judge.so.d:ci⟧）</td></tr>
+<tr><td>晒对象或强调差距</td><td class="r">⟦v6.dbl.show.sa.f⟧</td><td class="r">⟦v6.dbl.show.sa.m⟧</td><td class="r">⟦v6.dbl.show.so.f⟧</td><td class="r">⟦v6.dbl.show.so.m⟧</td><td class="r">⟦v6.dbl.show.so.d⟧（⟦v6.dbl.show.so.d:ci⟧）</td></tr>
+<tr><td>把异性说成一类人</td><td class="r">⟦v6.dbl.gen.sa.f⟧</td><td class="r">⟦v6.dbl.gen.sa.m⟧</td><td class="r">⟦v6.dbl.gen.so.f⟧</td><td class="r">⟦v6.dbl.gen.so.m⟧</td><td class="r">⟦v6.dbl.gen.so.d⟧（⟦v6.dbl.gen.so.d:ci⟧）</td></tr>
+</tbody></table>
+<div class="src"><b>表 12-2</b>　数据：本审计抓取 + 模型读评论｜口径：每篇帖首屏评论里该立场的比例，再按篇平均；只算有已打标签评论的帖（全部切题帖：女作者 ⟦v6.dbl.all.ncm.f⟧ 篇、男作者 ⟦v6.dbl.all.ncm.m⟧ 篇）｜区间：按帖 bootstrap｜层级：结果分析，模型判断，未经人工核对</div></div>
+<p><span class="chip ana">结果分析</span>站作者一侧分两种情况。征婚、设硬门槛这类帖，评论多在自荐，站作者的男女都低，差别看不出（设硬门槛男减女 ⟦v6.dbl.hardreq.sa.d⟧，区间 ⟦v6.dbl.hardreq.sa.d:ci⟧）。议论性的帖差别明显：把异性说成一类人的帖，站作者男减女 ⟦v6.dbl.gen.sa.d⟧（区间 ⟦v6.dbl.gen.sa.d:ci⟧）。</p>
+<p><span class="chip ana">结果分析</span>看点赞最多的那条评论，方向一样：全部切题帖里，点赞第一的评论是站对方的，男作者帖 ⟦v6.dbl.all.top.so.m⟧，女作者帖 ⟦v6.dbl.all.top.so.f⟧；设硬门槛的帖里，男作者 ⟦v6.dbl.hardreq.top.so.m⟧，女作者 ⟦v6.dbl.hardreq.top.so.f⟧（男减女 ⟦v6.dbl.hardreq.top.so.d⟧，区间 ⟦v6.dbl.hardreq.top.so.d:ci⟧）。点赞是别的读者的态度，说明站到对面的不只是写评论的那几个人。</p>
+<div class="read">
+  <div class="k">人为什么这样做</div><div class="v">女作者设门槛、挑人，读者多当作这类话题的常态，来的人照着门槛自荐；男作者做同样的事，读者更容易站出来反对他，或替被挑的女方说话。这和第 3 章“评判方多是女方”的默认一致：读者也默认挑人的位置属于女方。</div>
+  <div class="k alt">别的解释</div><div class="v">评论者的性别拿不到。男作者帖下站对方的评论，可能多来自女读者在替女方说话；女作者帖下站作者的评论，也可能多来自男读者在示好。两种来源在这里分不开，只能说“读者整体”对男女作者的反应不同，不能说是哪个性别的读者在这样做。</div>
+  <div class="k lvl">怎么量的</div><div class="v">stance 一项：站作者、站对方、各打五十、不站队。点赞最多的评论只算有评论被点过赞的帖，并列时取先出现的一条。</div>
+</div>
+
+<h2><span class="no">12.3</span>嘲讽和质疑真假也是男作者帖多（全部切题帖嘲讽男减女 ⟦v6.dbl.all.mock.d⟧），“给作者撑腰”男女都只有 ⟦v6.dbl.all.back.f⟧ 左右</h2>
+<div class="tbl"><table>
+<thead><tr><th>同类帖</th><th class="r">嘲讽 女</th><th class="r">嘲讽 男</th><th class="r">嘲讽 男减女</th><th class="r">质疑真假 男减女</th><th class="r">带敌意 男减女</th><th class="r">撑腰 女</th><th class="r">撑腰 男</th></tr></thead>
+<tbody>
+<tr><td>全部切题帖</td><td class="r">⟦v6.dbl.all.mock.f⟧</td><td class="r">⟦v6.dbl.all.mock.m⟧</td><td class="r">⟦v6.dbl.all.mock.d⟧</td><td class="r">⟦v6.dbl.all.fake.d⟧</td><td class="r">⟦v6.dbl.all.host.d⟧</td><td class="r">⟦v6.dbl.all.back.f⟧</td><td class="r">⟦v6.dbl.all.back.m⟧</td></tr>
+<tr><td>征婚帖</td><td class="r">⟦v6.dbl.seek.mock.f⟧</td><td class="r">⟦v6.dbl.seek.mock.m⟧</td><td class="r">⟦v6.dbl.seek.mock.d⟧</td><td class="r">⟦v6.dbl.seek.fake.d⟧</td><td class="r">⟦v6.dbl.seek.host.d⟧</td><td class="r">⟦v6.dbl.seek.back.f⟧</td><td class="r">⟦v6.dbl.seek.back.m⟧</td></tr>
+<tr><td>设硬门槛</td><td class="r">⟦v6.dbl.hardreq.mock.f⟧</td><td class="r">⟦v6.dbl.hardreq.mock.m⟧</td><td class="r">⟦v6.dbl.hardreq.mock.d⟧</td><td class="r">⟦v6.dbl.hardreq.fake.d⟧</td><td class="r">⟦v6.dbl.hardreq.host.d⟧</td><td class="r">⟦v6.dbl.hardreq.back.f⟧</td><td class="r">⟦v6.dbl.hardreq.back.m⟧</td></tr>
+<tr><td>作者自己当评判方</td><td class="r">⟦v6.dbl.judge.mock.f⟧</td><td class="r">⟦v6.dbl.judge.mock.m⟧</td><td class="r">⟦v6.dbl.judge.mock.d⟧</td><td class="r">⟦v6.dbl.judge.fake.d⟧</td><td class="r">⟦v6.dbl.judge.host.d⟧</td><td class="r">⟦v6.dbl.judge.back.f⟧</td><td class="r">⟦v6.dbl.judge.back.m⟧</td></tr>
+<tr><td>晒对象或强调差距</td><td class="r">⟦v6.dbl.show.mock.f⟧</td><td class="r">⟦v6.dbl.show.mock.m⟧</td><td class="r">⟦v6.dbl.show.mock.d⟧</td><td class="r">⟦v6.dbl.show.fake.d⟧</td><td class="r">⟦v6.dbl.show.host.d⟧</td><td class="r">⟦v6.dbl.show.back.f⟧</td><td class="r">⟦v6.dbl.show.back.m⟧</td></tr>
+<tr><td>把异性说成一类人</td><td class="r">⟦v6.dbl.gen.mock.f⟧</td><td class="r">⟦v6.dbl.gen.mock.m⟧</td><td class="r">⟦v6.dbl.gen.mock.d⟧</td><td class="r">⟦v6.dbl.gen.fake.d⟧</td><td class="r">⟦v6.dbl.gen.host.d⟧</td><td class="r">⟦v6.dbl.gen.back.f⟧</td><td class="r">⟦v6.dbl.gen.back.m⟧</td></tr>
+</tbody></table>
+<div class="src"><b>表 12-3</b>　数据：本审计抓取 + 模型读评论｜口径同表 12-2｜“带敌意”= 评论敌意为轻或强｜“撑腰”= 劝作者别降标准、别向下兼容｜层级：结果分析，模型判断，未经人工核对</div></div>
+<p><span class="chip ana">结果分析</span>前五类里，男作者帖的嘲讽、带敌意都更多，区间不跨过 0（设硬门槛：嘲讽男减女 ⟦v6.dbl.hardreq.mock.d⟧，区间 ⟦v6.dbl.hardreq.mock.d:ci⟧；带敌意 ⟦v6.dbl.hardreq.host.d⟧，区间 ⟦v6.dbl.hardreq.host.d:ci⟧）。把异性说成一类人的帖是例外：这类帖男女作者都招来不少嘲讽，差别看不出（⟦v6.dbl.gen.mock.d⟧，区间 ⟦v6.dbl.gen.mock.d:ci⟧）。差别落在立场上，不落在嘲讽上。</p>
+<p><span class="chip ana">结果分析</span>原来设想的“女作者设门槛被撑腰多”，在“撑腰”这个标签上不成立。撑腰的评论男女作者帖里都极少，设硬门槛的帖女作者 ⟦v6.dbl.hardreq.back.f⟧、男作者 ⟦v6.dbl.hardreq.back.m⟧，男减女 ⟦v6.dbl.hardreq.back.d⟧（区间 ⟦v6.dbl.hardreq.back.d:ci⟧）。劝作者降标准也一样少，男女差别看不出（设硬门槛男减女 ⟦v6.dbl.hardreq.lower.d⟧，区间 ⟦v6.dbl.hardreq.lower.d:ci⟧）。男女对骂几乎没有（全部切题帖女作者 ⟦v6.dbl.all.fight.f⟧、男作者 ⟦v6.dbl.all.fight.m⟧）。</p>
+<div class="read">
+  <div class="k">人为什么这样做</div><div class="v">首屏评论里的人多数不会直接评价门槛本身，要么来自荐，要么走开。读者对门槛的态度更多体现在“站哪边”和“开不开玩笑”上，而不是专门写一句“别降标准”。所以撑腰这个标签量不出差别，嘲讽和立场量得出。</div>
+  <div class="k alt">别的解释</div><div class="v">男作者帖的质疑真假更多，可能因为读者默认这类话题里男作者少见，更容易怀疑是编的或是号；也可能是男作者帖里本来就混着更多段子和摆拍。这两种在标签里分不开。</div>
+  <div class="k lvl">怎么量的</div><div class="v">act 一项：嘲讽、质疑真假、给作者撑腰、劝作者降标准、男女对骂；hostility 一项：无、轻、强。</div>
+</div>
+
+<h2><span class="no">12.4</span>拉平大类、剔除引流帖后差别还在；男作者当评判方被站对面，比其余帖多出 ⟦v6.dbl.judge.so.did⟧</h2>
+<p><span class="chip ana">结果分析</span>做了四种排查，看男减女的差别是不是别的东西带出来的。（1）分层：男女作者在六个关键词大类里分布不同，先在每个大类内相减，再按男作者帖的大类构成加权。（2）剔除引流嫌疑强或中的帖。（3）去掉应征、借楼自荐、引流三类评论再算比例，排除“女作者帖自荐多、把其他比例压低”的影响。（4）和其余切题帖比：这一类帖的男女差，减去其余帖的男女差，看差别是这一类特有的，还是男作者帖普遍都有。</p>
+<div class="tbl"><table>
+<thead><tr><th>站对方 男减女</th><th class="r">原始</th><th class="r">按大类分层</th><th class="r">剔除引流嫌疑</th><th class="r">去掉自荐评论</th><th class="r">比其余帖多出</th></tr></thead>
+<tbody>
+<tr><td>全部切题帖</td><td class="r">⟦v6.dbl.all.so.d⟧</td><td class="r">⟦v6.dbl.all.so.ds⟧</td><td class="r">⟦v6.dbl.all.so.da⟧</td><td class="r">⟦v6.dbl.all.so.dx⟧</td><td class="r">（基线）</td></tr>
+<tr><td>征婚帖</td><td class="r">⟦v6.dbl.seek.so.d⟧</td><td class="r">⟦v6.dbl.seek.so.ds⟧</td><td class="r">⟦v6.dbl.seek.so.da⟧</td><td class="r">⟦v6.dbl.seek.so.dx⟧</td><td class="r">⟦v6.dbl.seek.so.did⟧</td></tr>
+<tr><td>设硬门槛</td><td class="r">⟦v6.dbl.hardreq.so.d⟧</td><td class="r">⟦v6.dbl.hardreq.so.ds⟧</td><td class="r">⟦v6.dbl.hardreq.so.da⟧</td><td class="r">⟦v6.dbl.hardreq.so.dx⟧</td><td class="r">⟦v6.dbl.hardreq.so.did⟧</td></tr>
+<tr><td>作者自己当评判方</td><td class="r">⟦v6.dbl.judge.so.d⟧</td><td class="r">⟦v6.dbl.judge.so.ds⟧</td><td class="r">⟦v6.dbl.judge.so.da⟧</td><td class="r">⟦v6.dbl.judge.so.dx⟧</td><td class="r">⟦v6.dbl.judge.so.did⟧</td></tr>
+<tr><td>晒对象或强调差距</td><td class="r">⟦v6.dbl.show.so.d⟧</td><td class="r">⟦v6.dbl.show.so.ds⟧</td><td class="r">⟦v6.dbl.show.so.da⟧</td><td class="r">⟦v6.dbl.show.so.dx⟧</td><td class="r">⟦v6.dbl.show.so.did⟧</td></tr>
+<tr><td>把异性说成一类人</td><td class="r">⟦v6.dbl.gen.so.d⟧</td><td class="r">⟦v6.dbl.gen.so.ds⟧</td><td class="r">⟦v6.dbl.gen.so.da⟧</td><td class="r">⟦v6.dbl.gen.so.dx⟧</td><td class="r">⟦v6.dbl.gen.so.did⟧</td></tr>
+</tbody></table>
+<div class="src"><b>表 12-4</b>　数据：本审计抓取 + 模型读评论｜单位：百分点，正数 = 男作者帖更多｜区间见注册表（v6.dbl.*.so.*:ci）｜层级：结果分析，模型判断，未经人工核对</div></div>
+<p><span class="chip ana">结果分析</span>分层和剔除引流帖之后，六行的差别都还在。去掉自荐评论之后，全部切题帖、作者当评判方、晒对象、把异性说成一类人这四行的区间仍不跨过 0（作者当评判方 ⟦v6.dbl.judge.so.dx⟧，区间 ⟦v6.dbl.judge.so.dx:ci⟧）；征婚帖和设硬门槛两行变小，区间碰到或跨过 0（设硬门槛 ⟦v6.dbl.hardreq.so.dx:ci⟧）。也就是说，征婚和设门槛帖里的男女差，有一部分来自女作者帖自荐评论多。</p>
+<p><span class="chip ana">结果分析</span>和其余帖比，差别特别大的是两类。作者自己当评判方：站对方的男女差比其余帖多 ⟦v6.dbl.judge.so.did⟧（区间 ⟦v6.dbl.judge.so.did:ci⟧），带敌意多 ⟦v6.dbl.judge.host.did⟧（区间 ⟦v6.dbl.judge.host.did:ci⟧）。把异性说成一类人：站作者的男减女，这一类减去其余帖为 ⟦v6.dbl.gen.sa.did⟧（区间 ⟦v6.dbl.gen.sa.did:ci⟧），也就是男作者在这类帖里比在别处更少有人站他。嘲讽的男女差在各类里都和其余帖差不多（设硬门槛 ⟦v6.dbl.hardreq.mock.did⟧，区间 ⟦v6.dbl.hardreq.mock.did:ci⟧），说明“男作者帖多嘲讽”是普遍的，不是门槛帖特有的。</p>
+<div class="read">
+  <div class="k">人为什么这样做</div><div class="v">读者对男作者有一层普遍的不信任和调侃，不论他发什么。在这之上，男作者坐到评判别人的位置上，或者把女性说成一类人，读者反对他的比例再往上走；女作者做同样的事，读者更多站在她这边。这和“挑人的位置默认属于女方、男方默认是被挑的一方”一致。</div>
+  <div class="k alt">别的解释</div><div class="v">同一类里，男作者帖可能写得更直白、更冲，读者反对的是写法而不是性别。帖的语气标签只覆盖找对象的帖，男作者不客气的帖不到 30 篇，这一层没法单独配平。另外“比其余帖多出”是拿这一类和所有其他帖比，其他帖的构成男女也不同，只能当作方向参考。</div>
+  <div class="k lvl">怎么量的</div><div class="v">分层权重是男作者帖在各大类的占比。引流嫌疑沿用 v3 的强 / 中 / 弱 / 无分档。“比其余帖多出”= 这一类的男减女 − 其余切题帖的男减女，两部分各自按帖重抽算区间。</div>
+</div>
+
+<h2><span class="no">12.5</span>要对方出钱、要对方先证明的帖，男作者分别只有 ⟦v6.dbl.pay.n.m⟧ 篇和 ⟦v6.dbl.prove.n.m⟧ 篇，只看方向</h2>
+<p><span class="chip ana">结果分析</span>这两类正好是最能检验“同样的要求，换成男作者提”的帖，可男作者写“女方出钱”“女方先证明”的帖很少，这本身就是一个结果：这类要求几乎只出现在女作者帖里（第 3 章）。下面只说方向，不说高出多少。</p>
+<p><span class="chip ana">结果分析</span>要对方先证明自己：方向和其他类一致，男作者帖站对方更多（女 ⟦v6.dbl.prove.so.f⟧，男 ⟦v6.dbl.prove.so.m⟧），嘲讽也更多（女 ⟦v6.dbl.prove.mock.f⟧，男 ⟦v6.dbl.prove.mock.m⟧）。要对方出钱：嘲讽男女接近（女 ⟦v6.dbl.pay.mock.f⟧，男 ⟦v6.dbl.pay.mock.m⟧），站作者男作者帖更少（女 ⟦v6.dbl.pay.sa.f⟧，男 ⟦v6.dbl.pay.sa.m⟧）。女作者要男方出钱的帖，嘲讽本来就比女作者帖整体多（全部切题帖女作者 ⟦v6.dbl.all.mock.f⟧），所以这里男女接近。</p>
+<div class="read">
+  <div class="k">人为什么这样做</div><div class="v">男作者在公开帖里要求女方出钱、要求女方先证明，和这类话题的默认写法相反，所以很少有人这样写。写的人少，读者的反应就没法和女作者帖认真比。</div>
+  <div class="k alt">别的解释</div><div class="v">男作者的这十几篇里，可能有不少是反讽或模仿女作者帖的写法，读者的反应针对的是反讽本身。样本太少，分不开。</div>
+  <div class="k lvl">怎么量的</div><div class="v">关系脚本 s_pay、s_prove，“对方”按作者性别翻转。男作者不到 30 篇，按写法要求只说方向。</div>
+</div>
+<h2><span class="no">12.6</span>作者怎么回应征的人：女作者在评论区公开回了 ⟦v8.rp.rr.f⟧ 的应征评论，男作者回了 ⟦v8.rp.rr.m⟧；写没写自身条件，回复率差不多</h2>
+<p><span class="chip ana">结果分析</span>这一节检验两条研究者的观点。V6：女性设门槛的帖，对来应征的男生不客气、有戾气，要求先发照片。V15：女作者对“只发你好”的男生不客气。范围是本人或代他人征婚的帖（同 11.3 节，代征的对象和作者性别相反的帖去掉），女作者 ⟦v8.rp.posts.f⟧ 篇，男作者 ⟦v8.rp.posts.m⟧ 篇。应征评论是首屏一级评论里模型判为“应征楼主”的（模型判断，未经人工核对），自报和作者同性别的去掉，女作者帖 ⟦v8.rp.pitch.n.f⟧ 条，男作者帖 ⟦v8.rp.pitch.n.m⟧ 条。</p>
+<p><span class="chip fact">事实数据</span>先看帖子本身。女作者帖里，正文给应征的人立规矩的占 ⟦v8.rp.gate.f⟧（⟦v8.rp.gate.f:kn⟧），男作者帖 ⟦v8.rp.gate.m⟧（⟦v8.rp.gate.m:kn⟧）。“立规矩”按规则认：写了“只发你好不回”“带照片”“自我介绍”“不符合不回”这类话。女作者帖更常把门槛和接待方式写在正文里，这和 V6 说的“要求先发照片”方向一致。</p>
+<p><span class="chip ana">结果分析</span>再看作者在评论区回了谁。页面每条一级评论下只露出一条楼中楼。露出的那条是作者的，算“回了”；没有楼中楼，或只有一条且不是作者的，算“没回”；楼中楼有两条以上、露出的不是作者，看不清，不进分母。能看清的应征评论，女作者帖占 ⟦v8.rp.seen.f⟧，男作者帖占 ⟦v8.rp.seen.m⟧。应征评论按规则分三组：写了自身条件（身高、出生年或年龄、学历、所在地、体重、职业或收入、房车，至少一项）；只发短句或招呼（没写条件，去掉表情后不超过 8 个字，或者是“你好”“dd”“滴滴”“报名”“我可以吗”这类）；其他（写了话但没写条件，例如“想找个话多的女朋友”）。</p>
+<div class="tbl"><table>
+<thead><tr><th>应征评论</th><th class="r">女作者帖：占比</th><th class="r">女作者回了</th><th class="r">男作者帖：占比</th><th class="r">男作者回了</th></tr></thead>
+<tbody>
+<tr><td>全部应征评论</td><td class="r">⟦v8.rp.pitch.n.f⟧ 条</td><td class="r">⟦v8.rp.rr.f⟧（⟦v8.rp.rr.f:kn⟧）</td><td class="r">⟦v8.rp.pitch.n.m⟧ 条</td><td class="r">⟦v8.rp.rr.m⟧（⟦v8.rp.rr.m:kn⟧）</td></tr>
+<tr><td>写了自身条件</td><td class="r">⟦v8.rp.grp.cond.f⟧</td><td class="r">⟦v8.rp.rr.cond.f⟧（⟦v8.rp.rr.cond.f:kn⟧）</td><td class="r">⟦v8.rp.grp.cond.m⟧</td><td class="r">⟦v8.rp.rr.cond.m⟧（⟦v8.rp.rr.cond.m:kn⟧）</td></tr>
+<tr><td>只发短句或招呼</td><td class="r">⟦v8.rp.grp.greet.f⟧</td><td class="r">⟦v8.rp.rr.greet.f⟧（⟦v8.rp.rr.greet.f:kn⟧）</td><td class="r">⟦v8.rp.grp.greet.m⟧</td><td class="r">⟦v8.rp.rr.greet.m⟧（⟦v8.rp.rr.greet.m:kn⟧）</td></tr>
+<tr><td>其他</td><td class="r">⟦v8.rp.grp.other.f⟧</td><td class="r">⟦v8.rp.rr.other.f⟧（⟦v8.rp.rr.other.f:kn⟧）</td><td class="r">⟦v8.rp.grp.other.m⟧</td><td class="r">⟦v8.rp.rr.other.m⟧（⟦v8.rp.rr.other.m:kn⟧）</td></tr>
+<tr><td>正文立了规矩的帖：写了自身条件</td><td class="r"></td><td class="r">⟦v8.rp.rr.cond.gate.f⟧（⟦v8.rp.rr.cond.gate.f:kn⟧）</td><td class="r"></td><td class="r">⟦v8.rp.rr.cond.gate.m:kn⟧</td></tr>
+<tr><td>正文立了规矩的帖：只发短句或招呼</td><td class="r"></td><td class="r">⟦v8.rp.rr.greet.gate.f⟧（⟦v8.rp.rr.greet.gate.f:kn⟧）</td><td class="r"></td><td class="r">⟦v8.rp.rr.greet.gate.m:kn⟧</td></tr>
+<tr><td>正文没立规矩的帖：写了自身条件</td><td class="r"></td><td class="r">⟦v8.rp.rr.cond.nogate.f⟧（⟦v8.rp.rr.cond.nogate.f:kn⟧）</td><td class="r"></td><td class="r">⟦v8.rp.rr.cond.nogate.m⟧（⟦v8.rp.rr.cond.nogate.m:kn⟧）</td></tr>
+<tr><td>正文没立规矩的帖：只发短句或招呼</td><td class="r"></td><td class="r">⟦v8.rp.rr.greet.nogate.f⟧（⟦v8.rp.rr.greet.nogate.f:kn⟧）</td><td class="r"></td><td class="r">⟦v8.rp.rr.greet.nogate.m⟧（⟦v8.rp.rr.greet.nogate.m:kn⟧）</td></tr>
+</tbody></table>
+<div class="src"><b>表 12-5</b>　数据：本审计抓取 + 模型读评论｜“回了”的分母是能看清的应征评论｜男作者帖立了规矩的只有 ⟦v8.rp.gate.m:kn⟧ 篇，那两格只给条数｜层级：应征评论由模型判断，未经人工核对；分组和回没回是规则</div></div>
+<p><span class="chip ana">结果分析</span>女作者帖里，写了自身条件的应征评论被回的比例（⟦v8.rp.rr.cond.f⟧）和只发短句的（⟦v8.rp.rr.greet.f⟧）差不多，相减是 ⟦v8.rp.rr.dcg.f⟧（区间 ⟦v8.rp.rr.dcg.f:ci⟧，按帖重抽）。正文立了规矩的帖，对只发短句的回复率（⟦v8.rp.rr.greet.gate.f⟧）和没立规矩的帖（⟦v8.rp.rr.greet.nogate.f⟧）也差不多。也就是说，在公开的评论区里，“只发你好不回”这条规矩看不出被执行：作者本来就很少公开回，写没写条件都一样少。男作者回应征评论的比例更高，男减女 ⟦v8.rp.rr.d⟧（区间 ⟦v8.rp.rr.d:ci⟧）；男作者帖来应征的人少得多，回得过来。至少回过一条应征评论的帖，女作者 ⟦v8.rp.anypost.f⟧，男作者 ⟦v8.rp.anypost.m⟧。</p>
+<p><span class="chip ana">结果分析</span>回了的那些，语气怎样。每一条露出的作者回复，连同它回的那条评论，交给模型判语气（热情友好、正常回应、冷淡敷衍、客气拒绝、不客气、引流），并摘一段原文作证据；摘录能在原文里一字不差找到的占 ⟦v8.rp.tone.qok⟧。对照组是同一批作者回别的评论（应征和借楼自荐以外）。模型判断，未经人工核对。</p>
+<div class="tbl"><table>
+<thead><tr><th>作者回复的语气</th><th class="r">女作者 回应征</th><th class="r">女作者 回其他评论</th><th class="r">男作者 回应征</th><th class="r">男作者 回其他评论</th></tr></thead>
+<tbody>
+<tr><td>回复条数</td><td class="r">⟦v8.rp.tone.n.p.f⟧</td><td class="r">⟦v8.rp.tone.n.o.f⟧</td><td class="r">⟦v8.rp.tone.n.p.m⟧</td><td class="r">⟦v8.rp.tone.n.o.m⟧</td></tr>
+<tr><td>热情友好</td><td class="r">⟦v8.rp.tone.warm.p.f⟧</td><td class="r">⟦v8.rp.tone.warm.o.f⟧</td><td class="r">⟦v8.rp.tone.warm.p.m⟧</td><td class="r">⟦v8.rp.tone.warm.o.m⟧</td></tr>
+<tr><td>正常回应</td><td class="r">⟦v8.rp.tone.normal.p.f⟧</td><td class="r">⟦v8.rp.tone.normal.o.f⟧</td><td class="r">⟦v8.rp.tone.normal.p.m⟧</td><td class="r">⟦v8.rp.tone.normal.o.m⟧</td></tr>
+<tr><td>冷淡敷衍</td><td class="r">⟦v8.rp.tone.cold.p.f⟧</td><td class="r">⟦v8.rp.tone.cold.o.f⟧</td><td class="r">⟦v8.rp.tone.cold.p.m⟧</td><td class="r">⟦v8.rp.tone.cold.o.m⟧</td></tr>
+<tr><td>客气拒绝</td><td class="r">⟦v8.rp.tone.refuse.p.f⟧</td><td class="r">⟦v8.rp.tone.refuse.o.f⟧</td><td class="r">⟦v8.rp.tone.refuse.p.m⟧</td><td class="r">⟦v8.rp.tone.refuse.o.m⟧</td></tr>
+<tr><td><b>不客气</b>（呛人、嘲讽、贬低、命令）</td><td class="r"><b>⟦v8.rp.tone.rude.p.f⟧</b></td><td class="r">⟦v8.rp.tone.rude.o.f⟧</td><td class="r">⟦v8.rp.tone.rude.p.m⟧</td><td class="r">⟦v8.rp.tone.rude.o.m⟧</td></tr>
+<tr><td>要对方发照片</td><td class="r">⟦v8.rp.dem.photo.p.f⟧</td><td class="r">⟦v8.rp.dem.photo.o.f⟧</td><td class="r">⟦v8.rp.dem.photo.p.m⟧</td><td class="r">⟦v8.rp.dem.photo.o.m⟧</td></tr>
+<tr><td>要对方自我介绍或报条件</td><td class="r">⟦v8.rp.dem.intro.p.f⟧</td><td class="r">⟦v8.rp.dem.intro.o.f⟧</td><td class="r">⟦v8.rp.dem.intro.p.m⟧</td><td class="r">⟦v8.rp.dem.intro.o.m⟧</td></tr>
+<tr><td>命中直白拒绝或呛人词（规则）</td><td class="r">⟦v8.rp.blunt.p.f⟧</td><td class="r">⟦v8.rp.blunt.o.f⟧</td><td class="r">⟦v8.rp.blunt.p.m⟧</td><td class="r">⟦v8.rp.blunt.o.m⟧</td></tr>
+</tbody></table>
+<div class="src"><b>表 12-6</b>　数据：本审计抓取 + 模型读评论｜分母：露出的作者回复，有模型标签的｜“看不出”和“引流”两档没列，见注册表｜男作者回应征只有 ⟦v8.rp.tone.n.p.m⟧ 条，只看方向｜层级：结果分析，模型判断，未经人工核对；词表一行是规则</div></div>
+<p><span class="chip ana">结果分析</span>女作者回应征者时被判“不客气”的占 ⟦v8.rp.tone.rude.p.f⟧（⟦v8.rp.tone.rude.p.f:kn⟧），她们回别的评论是 ⟦v8.rp.tone.rude.o.f⟧，回应征者并不更冲：公开回复里的不客气不是专冲应征者来的。回应征者多出来的是“客气拒绝”（⟦v8.rp.tone.refuse.p.f⟧，回别的评论 ⟦v8.rp.tone.refuse.o.f⟧），说不合适时多数带着客气话。回只发短句的应征者，不客气 ⟦v8.rp.tone.rude.p.greet.f:kn⟧ 条（⟦v8.rp.tone.rude.p.greet.f⟧），回写了条件的 ⟦v8.rp.tone.rude.p.cond.f:kn⟧ 条（⟦v8.rp.tone.rude.p.cond.f⟧），条数太少，只看方向。公开回复里向应征者要照片的只有 ⟦v8.rp.dem.photo.p.f:kn⟧ 条。男作者回应征的条数少，只看方向：被判不客气的 ⟦v8.rp.tone.rude.p.m⟧，回别的评论 ⟦v8.rp.tone.rude.o.m⟧，同样是回应征者不更冲。</p>
+<p><span class="chip ana">研究者的经验</span>V6 和 V15 说的不客气，多半出在两处：帖子正文（“只发你好不回”“先发照片”），以及私信里（不回、已读不回）。数据能看到前一处：女作者帖立规矩的比例比男作者帖高（⟦v8.rp.gate.f⟧ 对 ⟦v8.rp.gate.m⟧）。后一处我们看不到。在看得到的公开回复里，女作者对应征者的语气多数是正常或友好的，被判不客气的比例不比她们回其他人时高。数据和研究者的经验不矛盾，只是够不着私信那一层。</p>
+<div class="read">
+  <div class="k">人为什么这样做</div><div class="v">女作者的征婚帖下，应征评论一篇有好几条，作者不可能一一公开回，多数人在评论区只回几条能接上话的，正经的筛选放到私信里做。把规矩写进正文，是提前减少要一条条拒绝的麻烦，所以正文的口气比公开回复硬。男作者帖下应征的人少，回一条的成本低，回复率就高。</div>
+  <div class="k alt">别的解释</div><div class="v">露出的那条楼中楼可能不是按时间排的第一条。作者若在别人之后才回，就会被藏住，作者的回复率是下限。看不清的那部分（女作者帖 ⟦v8.rp.seen.f⟧ 以外）如果作者回得多，回复率会更高，但不会改变“写没写条件差不多”这一点，除非作者只在热闹的楼里回写了条件的人。作者也可能删掉了自己不客气的回复，或者删掉了别人的评论，我们抓到的是剩下的。</div>
+  <div class="k lvl">怎么量的</div><div class="v">计算在 analysis/reply_v8.py 和 report/regs/reply.py。应征评论用 v3 评论标签的 act；条件抽取、立规矩和直白词表是规则；语气由 Haiku 逐条判，⟦v8.rp.tone.calls⟧ 次调用，花费 ⟦v8.rp.tone.usd⟧ 美元。只用首屏评论，每条一级评论只露出一条楼中楼，私信看不到。</div>
+</div>
+
+<h2><span class="no">12.7</span>来应征的人自己达标吗：女作者帖下的男应征者，身高、年龄、学历能比的项全部达到帖子要求的占 ⟦v8.ap.meet.f⟧，男作者帖下的女应征者 ⟦v8.ap.meet.m⟧</h2>
+<p><span class="chip ana">结果分析</span>11.3 节比的是作者自己的条件和她（他）写下的要求。这一节换一边：来应征的人报的条件，够不够这篇帖写的门槛。应征者是首屏评论（一级和楼中楼）里模型判为“应征楼主”或“借楼广播自荐”的，自报和作者同性别的去掉（女作者帖去掉 ⟦v8.ap.same.f⟧，男作者帖去掉 ⟦v8.ap.same.m⟧），其余按异性算；自己写明性别的只占 ⟦v8.ap.sg.f⟧（女作者帖）和 ⟦v8.ap.sg.m⟧（男作者帖）。女作者帖下 ⟦v8.ap.n.f⟧ 条，男作者帖下 ⟦v8.ap.n.m⟧ 条。条件用规则从评论原文抽，例如“97 女 165/50 本科 成都”（合成的例子）抽出出生年、身高、学历、城市。</p>
+<p><span class="chip ana">结果分析</span>男女应征者最常报的都是出生年（男 ⟦v8.ap.w.age.f⟧，女 ⟦v8.ap.w.age.m⟧）和所在地（男 ⟦v8.ap.w.place.f⟧，女 ⟦v8.ap.w.place.m⟧）。差别在身高、学历、职业和房车：男应征者报身高的 ⟦v8.ap.w.height.f⟧，女应征者 ⟦v8.ap.w.height.m⟧；报学历 ⟦v8.ap.w.edu.f⟧ 对 ⟦v8.ap.w.edu.m⟧；报房或车 ⟦v8.ap.w.asset.f⟧ 对 ⟦v8.ap.w.asset.m⟧。男应征者自报身高中位数 ⟦v8.ap.h.med.f⟧ 厘米，女应征者 ⟦v8.ap.h.med.m⟧ 厘米；年龄中位数分别是 ⟦v8.ap.age.med.f⟧ 岁和 ⟦v8.ap.age.med.m⟧ 岁。男应征者把女作者最常卡的几项（身高、学历、房车）主动写出来的更多，等于先交一份对照表。</p>
+<div class="tbl"><table>
+<thead><tr><th>条件</th><th class="r">女作者帖写了这项要求</th><th class="r">男应征者达到</th><th class="r">男作者帖写了这项要求</th><th class="r">女应征者达到</th></tr></thead>
+<tbody>
+<tr><td>身高（达到帖子写的下限）</td><td class="r">⟦v8.ap.want.height.f⟧</td><td class="r">⟦v8.ap.meet.height.f⟧（⟦v8.ap.meet.height.f:kn⟧）</td><td class="r">⟦v8.ap.want.height.m⟧</td><td class="r">⟦v8.ap.meet.height.m⟧（⟦v8.ap.meet.height.m:kn⟧）</td></tr>
+<tr><td>年龄（落在帖子要求的范围里）</td><td class="r">⟦v8.ap.want.age.f⟧</td><td class="r">⟦v8.ap.meet.age.f⟧（⟦v8.ap.meet.age.f:kn⟧）</td><td class="r">⟦v8.ap.want.age.m⟧</td><td class="r">⟦v8.ap.meet.age.m⟧（⟦v8.ap.meet.age.m:kn⟧）</td></tr>
+<tr><td>学历（达到帖子写的下限）</td><td class="r">⟦v8.ap.want.edu.f⟧</td><td class="r">⟦v8.ap.meet.edu.f⟧（⟦v8.ap.meet.edu.f:kn⟧）</td><td class="r">⟦v8.ap.want.edu.m⟧</td><td class="r">⟦v8.ap.meet.edu.m:kn⟧</td></tr>
+<tr><td><b>以上能比的项全部达到</b></td><td class="r"></td><td class="r"><b>⟦v8.ap.meet.f⟧</b>（⟦v8.ap.meet.f:kn⟧）</td><td class="r"></td><td class="r"><b>⟦v8.ap.meet.m⟧</b>（⟦v8.ap.meet.m:kn⟧）</td></tr>
+<tr><td>同上，只算冲着作者来的应征楼主</td><td class="r"></td><td class="r">⟦v8.ap.meet.pitch.f⟧</td><td class="r"></td><td class="r">⟦v8.ap.meet.pitch.m⟧</td></tr>
+<tr><td>同上，先按帖平均（每篇帖权重一样）</td><td class="r"></td><td class="r">⟦v8.ap.meet.pm.f⟧（⟦v8.ap.meet.pm.f:n⟧ 篇）</td><td class="r"></td><td class="r">⟦v8.ap.meet.pm.m⟧（⟦v8.ap.meet.pm.m:n⟧ 篇）</td></tr>
+<tr><td>同城（近似：评论和帖子 IP 属地同省）</td><td class="r">⟦v8.ap.want.city.f⟧</td><td class="r">⟦v8.ap.meet.city.f⟧（⟦v8.ap.meet.city.f:kn⟧）</td><td class="r">⟦v8.ap.want.city.m⟧</td><td class="r">⟦v8.ap.meet.city.m⟧（⟦v8.ap.meet.city.m:kn⟧）</td></tr>
+</tbody></table>
+<div class="src"><b>表 12-7</b>　数据：本审计抓取 + 模型读帖、读评论｜“写了这项要求”的分母是该性别作者的征婚帖（女 ⟦v8.rp.posts.f⟧、男 ⟦v8.rp.posts.m⟧ 篇），要求来自 11.3 节的抽取（摘录核对过原文）｜“达到”的分母是帖子写了这项、应征者也报了这项的评论｜身高按生理差异处理：只看到没到帖子写的下限，不比谁高｜男作者帖学历一格不到 30 条，只给条数｜层级：结果分析，要求和应征者身份由模型判断，未经人工核对；条件抽取和比较是规则</div></div>
+<p><span class="chip ana">结果分析</span>能比的男应征者里，全部达标的 ⟦v8.ap.meet.f⟧，其余至少有一项不够。卡得最紧的是年龄（达到 ⟦v8.ap.meet.age.f⟧）和身高（⟦v8.ap.meet.height.f⟧），学历多数够（⟦v8.ap.meet.edu.f⟧）。只算冲着作者来的应征楼主，达标的升到 ⟦v8.ap.meet.pitch.f⟧，借楼自荐的人本来就不是照着这篇帖的门槛来的。男作者帖下能比的女应征者只有 ⟦v8.ap.meet.m:n⟧ 条（来自 ⟦v8.ap.meet.pm.m:n⟧ 篇帖），全部达标的 ⟦v8.ap.meet.m⟧，男女相减 ⟦v8.ap.meet.d⟧，区间 ⟦v8.ap.meet.d:ci⟧ 跨过 0，只能说方向上女应征者达标的略多。分项看，女应征者的身高几乎都够（⟦v8.ap.meet.height.m⟧），年龄和男应征者一样常不在范围里（⟦v8.ap.meet.age.m⟧）。</p>
+<p><span class="chip ana">结果分析</span>能和帖子要求比的只是一小部分：女作者帖下 ⟦v8.ap.cmp.f⟧，男作者帖下 ⟦v8.ap.cmp.m⟧。原因有两头：多数帖只写一两项要求（男作者帖写身高要求的只有 ⟦v8.ap.want.height.m⟧），多数应征者只报一两项条件。所以达标率说的是“报了、也被要求了”的那部分人，不是全部应征者。</p>
+<div class="read">
+  <div class="k">人为什么这样做</div><div class="v">应征是一次低成本的尝试：发一条评论不花什么，被拒也没人知道，所以不够门槛的人也会试，尤其是差一两岁、差两三厘米的。年龄最常不达标，是因为年龄范围两头都卡（太大、太小都不行），身高只卡下限。男应征者主动写身高、学历、房车，是照着这类帖最常卡的项先交答卷；女应征者少写这些，男作者帖也少问。</div>
+  <div class="k alt">别的解释</div><div class="v">规则只认写出来的数，自报的数没法核实，往高报的人会被算成达标。不报身高的人可能正是身高不够的人，达标率因此偏高。男作者帖下女应征者的身份是推出来的（没写性别就按异性算），里面可能混着男性评论者，例如男作者帖“找个高一点的女生，175 以上”（合成的例子）下，报 175 以上的多是女生，但也可能有男生凑热闹。同城一行只是近似：IP 属地是省级，同省不等于同城。</div>
+  <div class="k lvl">怎么量的</div><div class="v">规则在 analysis/reply_v8.py：身高认“178”“1.78米”“一米七八”，跳过“要求”“找”“以上”这类要求语境和区间；出生年认“96”“1998年”“00后”，按帖子发布年份折算年龄；学历按 11.3 节同一套档位（高中及以下、大专、本科、985/211 或海外名校、硕士、博士）。帖子要求的取法和 report/regs/gap.py 相同。没有调用模型。</div>
+</div>
+<h2><span class="no">12.8</span>评论把事归到某一性别时：男作者帖下指女的更多（⟦v8.attr.all.m.woman⟧，女作者帖 ⟦v8.attr.all.f.woman⟧），指男的男女作者帖下差不多</h2>
+<p><span class="chip ana">结果分析</span>模型逐条判每条首屏他人评论有没有把个人的事归到一个性别上，“男的都这样”记指男，“女的就是要钱”记指女（模型判断，未经人工核对）。女作者帖 ⟦v8.attr.all.f.notes⟧ 篇、⟦v8.attr.all.f.n⟧ 条评论里，指男 ⟦v8.attr.all.f.man⟧，指女 ⟦v8.attr.all.f.woman⟧。男作者帖 ⟦v8.attr.all.m.notes⟧ 篇、⟦v8.attr.all.m.n⟧ 条评论里，指男 ⟦v8.attr.all.m.man⟧，指女 ⟦v8.attr.all.m.woman⟧。</p>
+<p><span class="chip ana">结果分析</span>只看归了性别的评论，女作者帖下归到男性（作者的异性）的占 ⟦v8.attr.all.f.opp⟧，男作者帖下归到女性（作者的异性）的占 ⟦v8.attr.all.m.opp⟧，两者差 ⟦v8.attr.all.opp.d⟧（⟦v8.attr.all.opp.d:ci⟧），看不出差别。但两边走的路不同：指男的比例，女作者帖和男作者帖差 ⟦v8.attr.all.man.d⟧（⟦v8.attr.all.man.d:ci⟧），几乎一样；指女的比例，女作者帖减男作者帖为 ⟦v8.attr.all.woman.d⟧（⟦v8.attr.all.woman.d:ci⟧）。所以“女作者帖下多把事归到男性”不成立，女作者帖下指男并不比男作者帖下多；“男作者帖下多归到女性”成立。</p>
+<div class="tbl"><table><thead><tr><th>大类（女作者帖 · 男作者帖篇数）</th><th>女作者帖：指男</th><th>女作者帖：指女</th><th>女作者帖：归到男性的占比</th><th>男作者帖：指男</th><th>男作者帖：指女</th><th>男作者帖：归到女性的占比</th></tr></thead><tbody>
+<tr><td><b>六组合计</b>（⟦v8.attr.all.f.notes⟧ · ⟦v8.attr.all.m.notes⟧）</td><td>⟦v8.attr.all.f.man⟧</td><td>⟦v8.attr.all.f.woman⟧</td><td>⟦v8.attr.all.f.opp⟧</td><td>⟦v8.attr.all.m.man⟧</td><td>⟦v8.attr.all.m.woman⟧</td><td>⟦v8.attr.all.m.opp⟧</td></tr>
+<tr><td>相亲（⟦v8.attr.dating.f.notes⟧ · ⟦v8.attr.dating.m.notes⟧）</td><td>⟦v8.attr.dating.f.man⟧</td><td>⟦v8.attr.dating.f.woman⟧</td><td>⟦v8.attr.dating.f.opp⟧</td><td>⟦v8.attr.dating.m.man⟧</td><td>⟦v8.attr.dating.m.woman⟧</td><td>⟦v8.attr.dating.m.opp⟧</td></tr>
+<tr><td>两性对立（⟦v8.attr.conflict.f.notes⟧ · ⟦v8.attr.conflict.m.notes⟧）</td><td>⟦v8.attr.conflict.f.man⟧</td><td>⟦v8.attr.conflict.f.woman⟧</td><td>⟦v8.attr.conflict.f.opp⟧</td><td>⟦v8.attr.conflict.m.man⟧</td><td>⟦v8.attr.conflict.m.woman⟧</td><td>⟦v8.attr.conflict.m.opp⟧</td></tr>
+<tr><td>门槛（⟦v8.attr.threshold.f.notes⟧ · ⟦v8.attr.threshold.m.notes⟧）</td><td>⟦v8.attr.threshold.f.man⟧</td><td>⟦v8.attr.threshold.f.woman⟧</td><td>⟦v8.attr.threshold.f.opp⟧</td><td>⟦v8.attr.threshold.m.man⟧</td><td>⟦v8.attr.threshold.m.woman⟧</td><td>⟦v8.attr.threshold.m.opp⟧</td></tr>
+<tr><td>搭子（⟦v8.attr.buddy.f.notes⟧ · ⟦v8.attr.buddy.m.notes⟧）</td><td>⟦v8.attr.buddy.f.man⟧</td><td>⟦v8.attr.buddy.f.woman⟧</td><td>⟦v8.attr.buddy.f.opp⟧</td><td>⟦v8.attr.buddy.m.man⟧</td><td>⟦v8.attr.buddy.m.woman⟧</td><td>⟦v8.attr.buddy.m.opp⟧</td></tr>
+<tr><td>纯感情（⟦v8.attr.relation.f.notes⟧ · ⟦v8.attr.relation.m.notes⟧）</td><td>⟦v8.attr.relation.f.man⟧</td><td>⟦v8.attr.relation.f.woman⟧</td><td>⟦v8.attr.relation.f.opp⟧</td><td>⟦v8.attr.relation.m.man⟧</td><td>⟦v8.attr.relation.m.woman⟧</td><td>⟦v8.attr.relation.m.opp⟧</td></tr>
+<tr><td>炫富（⟦v8.attr.wealth.f.notes⟧ · ⟦v8.attr.wealth.m.notes⟧）</td><td>⟦v8.attr.wealth.f.man⟧</td><td>⟦v8.attr.wealth.f.woman⟧</td><td>⟦v8.attr.wealth.f.opp⟧</td><td>⟦v8.attr.wealth.m.man⟧</td><td>⟦v8.attr.wealth.m.woman⟧</td><td>⟦v8.attr.wealth.m.opp⟧</td></tr>
+</tbody></table><div class="src"><b>表 12-8</b>　数据：本审计抓取 + 模型读评论｜指男、指女的分母：该格全部首屏他人评论；“归到异性的占比”的分母：该格归了性别的评论（女作者帖 ⟦v8.attr.all.f.nattr⟧ 条、男作者帖 ⟦v8.attr.all.m.nattr⟧ 条）｜按条合计，区间按帖重抽｜男作者搭子帖归了性别的评论只有 ⟦v8.attr.buddy.m.nattr⟧ 条，只看方向｜层级：结果分析，模型判断，未经人工核对</div></div>
+<p><span class="chip ana">结果分析</span>分大类看，归到哪个性别更像跟着话题走，不跟着作者走。纯感情组女作者帖和男作者帖下指男分别是 ⟦v8.attr.relation.f.man⟧ 和 ⟦v8.attr.relation.m.man⟧，都多于指女，所以男作者纯感情帖下归到女性的只占 ⟦v8.attr.relation.m.opp⟧。相亲组和炫富组相反，男女作者帖下指女都不少于指男：女作者相亲帖归到男性的只占 ⟦v8.attr.dating.f.opp⟧，炫富帖 ⟦v8.attr.wealth.f.opp⟧。两性对立组男女作者帖下各自归到异性的比例接近（⟦v8.attr.conflict.f.opp⟧、⟦v8.attr.conflict.m.opp⟧）。指男的比例在每个大类里男女作者帖都相差不到一个百分点；差别都出在指女，男作者的相亲、对立、炫富帖下指女明显更多（相亲差 ⟦v8.attr.dating.woman.d⟧，⟦v8.attr.dating.woman.d:ci⟧）。</p>
+<p><span class="chip ana">结果分析</span>归了性别的评论里，带敌意（轻或强）的女作者帖 ⟦v8.attr.all.f.host⟧、男作者帖 ⟦v8.attr.all.m.host⟧，大约一半。反过来，带敌意的评论里同时归了性别的，女作者帖 ⟦v8.attr.all.f.hattr⟧、男作者帖 ⟦v8.attr.all.m.hattr⟧，多数敌意评论不扯性别。带敌意的性别归因里，归到作者异性的女作者帖 ⟦v8.attr.all.f.hopp⟧（⟦v8.attr.all.f.hn⟧ 条）、男作者帖 ⟦v8.attr.all.m.hopp⟧（⟦v8.attr.all.m.hn⟧ 条），差 ⟦v8.attr.all.hopp.d⟧，区间跨 0。敌意归因的对象和全部归因的对象分布差不多。</p>
+<div class="read"><div class="k">人为什么这样做</div><div class="v">纯感情帖多在讲伴侣做了什么，伴侣多是男方，评论顺手就说“男的都这样”。相亲和炫富帖讲的是择偶要求、彩礼、收礼，这些话题的公共争论本来就围着女方转，评论就说“现在的女生……”。男作者帖下指女更多，可以理解为读者在替男作者站队，或者借题评论女方；女作者帖下指男没有更多，说明替女作者骂男方的评论并不比男作者帖下多。</div><div class="k alt">别的解释</div><div class="v">评论者的性别拿不到，说不清指女的评论来自男读者还是女读者。首屏评论按热度排，带性别概括的评论可能更容易被顶上来。“归到性别”由模型判，像“你男朋友不行”这类说具体的人的评论按手册不算，模型可能有误判。</div><div class="k lvl">怎么量的</div><div class="v">评论标签是 v3 编码手册的 gender_attrib 和 hostility，只含他人评论。比例按条合计；同一帖下的评论不独立，区间按帖重抽（bootstrap，2000 次，固定种子）。男女差 = 女作者帖 − 男作者帖。</div></div>
+<h2><span class="no">12.9</span>自报高条件会不会更常被质疑：女作者写了高收入或有房，质疑真假多 ⟦v9.doubt.inc.d.f⟧ 和 ⟦v9.doubt.house.d.f⟧；学历、身高高看不出差别；男作者看不出和女作者不同</h2>
+<p><span class="chip ana">结果分析</span>这一节问：作者在帖里写了高条件，评论区是不是更常有人说“编的吧”“假的”，男女作者谁更常这样。范围是本人或代他人征婚的帖（同第 11 章的抽取范围），作者性别能看出、有已打标签首屏评论的：女作者 ⟦v9.doubt.n.f⟧ 篇（⟦v9.doubt.c.f⟧ 条评论），男作者 ⟦v9.doubt.n.m⟧ 篇（⟦v9.doubt.c.m⟧ 条）。“质疑真假”是模型给每条评论判的一项（模型判断，未经人工核对）。每篇先算质疑真假占该帖评论的比例，再按篇平均。</p>
+<p><span class="chip ana">结果分析</span>“写了高条件”按规则认，四项任一。收入：自报年收入高于所在城市城镇私营单位平均工资，所在城市没有这个口径时用全国的（写了收入的帖里按城市比的，女作者 ⟦v9.doubt.inc.city.f⟧，男作者 ⟦v9.doubt.inc.city.m⟧）。学历：硕士及以上。房：写了有房。身高：达到全国 18–44 岁同性别平均身高加 5 厘米（女 ⟦v9.doubt.th.h.f⟧ 厘米，男 ⟦v9.doubt.th.h.m⟧ 厘米）。自身条件是模型从原文抽的、附原文摘录核对过（结果分析），高不高是规则判的。</p>
+<p><span class="chip ana">结果分析</span>先看底数。这些帖里，男作者帖的质疑真假比例是 ⟦v9.doubt.base.m⟧，女作者帖 ⟦v9.doubt.base.f⟧，男减女 ⟦v9.doubt.base.d⟧（⟦v9.doubt.base.d:ci⟧），大类内相减后 ⟦v9.doubt.base.ds⟧。这个差多半来自分母：女作者征婚帖下应征和自荐评论多，把其他比例摊薄了。分母去掉应征、借楼自荐、引流后，女作者帖 ⟦v9.doubt.base.x.f⟧，男作者帖 ⟦v9.doubt.base.x.m⟧，差不多。</p>
+<div class="tbl"><table><thead><tr><th>“高条件”的定义</th><th class="r">女作者：高 · 对照篇数</th><th class="r">女作者：质疑真假 高 · 对照</th><th class="r">女作者：高 − 对照</th><th class="r">男作者：高 · 对照篇数</th><th class="r">男作者：质疑真假 高 · 对照</th><th class="r">男作者：高 − 对照</th></tr></thead><tbody>
+<tr><td>年收入高于所在城市私营单位平均工资</td><td class="r">⟦v9.doubt.inc.nhi.f⟧ · ⟦v9.doubt.inc.nlo.f⟧</td><td class="r">⟦v9.doubt.inc.hi.f⟧ · ⟦v9.doubt.inc.lo.f⟧</td><td class="r">⟦v9.doubt.inc.d.f⟧（⟦v9.doubt.inc.d.f:ci⟧）</td><td class="r">⟦v9.doubt.inc.nhi.m⟧ · ⟦v9.doubt.inc.nlo.m⟧</td><td class="r">⟦v9.doubt.inc.hi.m⟧ · ⟦v9.doubt.inc.lo.m⟧</td><td class="r">⟦v9.doubt.inc.d.m⟧（⟦v9.doubt.inc.d.m:ci⟧）</td></tr>
+<tr><td>有房</td><td class="r">⟦v9.doubt.house.nhi.f⟧ · ⟦v9.doubt.house.nlo.f⟧</td><td class="r">⟦v9.doubt.house.hi.f⟧ · ⟦v9.doubt.house.lo.f⟧</td><td class="r">⟦v9.doubt.house.d.f⟧（⟦v9.doubt.house.d.f:ci⟧）</td><td class="r">⟦v9.doubt.house.nhi.m⟧ · ⟦v9.doubt.house.nlo.m⟧</td><td class="r">⟦v9.doubt.house.hi.m⟧ · ⟦v9.doubt.house.lo.m⟧</td><td class="r">⟦v9.doubt.house.d.m⟧（⟦v9.doubt.house.d.m:ci⟧）</td></tr>
+<tr><td>硕士及以上</td><td class="r">⟦v9.doubt.edu.nhi.f⟧ · ⟦v9.doubt.edu.nlo.f⟧</td><td class="r">⟦v9.doubt.edu.hi.f⟧ · ⟦v9.doubt.edu.lo.f⟧</td><td class="r">⟦v9.doubt.edu.d.f⟧（⟦v9.doubt.edu.d.f:ci⟧）</td><td class="r">⟦v9.doubt.edu.nhi.m⟧ · ⟦v9.doubt.edu.nlo.m⟧</td><td class="r">⟦v9.doubt.edu.hi.m⟧ · ⟦v9.doubt.edu.lo.m⟧</td><td class="r">⟦v9.doubt.edu.d.m⟧（⟦v9.doubt.edu.d.m:ci⟧）</td></tr>
+<tr><td>身高达到同性别平均加 5 厘米</td><td class="r">⟦v9.doubt.height.nhi.f⟧ · ⟦v9.doubt.height.nlo.f⟧</td><td class="r">⟦v9.doubt.height.hi.f⟧ · ⟦v9.doubt.height.lo.f⟧</td><td class="r">⟦v9.doubt.height.d.f⟧（⟦v9.doubt.height.d.f:ci⟧）</td><td class="r">⟦v9.doubt.height.nhi.m⟧ · ⟦v9.doubt.height.nlo.m⟧</td><td class="r">⟦v9.doubt.height.hi.m⟧ · ⟦v9.doubt.height.lo.m⟧</td><td class="r">⟦v9.doubt.height.d.m⟧（⟦v9.doubt.height.d.m:ci⟧）</td></tr>
+<tr><td><b>四项至少一项高</b>（对照：一项都不高，含都没写）</td><td class="r">⟦v9.doubt.any.nhi.f⟧ · ⟦v9.doubt.any.nlo.f⟧</td><td class="r">⟦v9.doubt.any.hi.f⟧ · ⟦v9.doubt.any.lo.f⟧</td><td class="r">⟦v9.doubt.any.d.f⟧（⟦v9.doubt.any.d.f:ci⟧）</td><td class="r">⟦v9.doubt.any.nhi.m⟧ · ⟦v9.doubt.any.nlo.m⟧</td><td class="r">⟦v9.doubt.any.hi.m⟧ · ⟦v9.doubt.any.lo.m⟧</td><td class="r">⟦v9.doubt.any.d.m⟧（⟦v9.doubt.any.d.m:ci⟧）</td></tr>
+<tr><td>四项至少一项高（对照：写了至少一项但都不高）</td><td class="r">⟦v9.doubt.any2.nhi.f⟧ · ⟦v9.doubt.any2.nlo.f⟧</td><td class="r">⟦v9.doubt.any2.hi.f⟧ · ⟦v9.doubt.any2.lo.f⟧</td><td class="r">⟦v9.doubt.any2.d.f⟧（⟦v9.doubt.any2.d.f:ci⟧）</td><td class="r">⟦v9.doubt.any2.nhi.m⟧ · ⟦v9.doubt.any2.nlo.m⟧</td><td class="r">⟦v9.doubt.any2.hi.m⟧ · ⟦v9.doubt.any2.lo.m⟧</td><td class="r">⟦v9.doubt.any2.d.m⟧（⟦v9.doubt.any2.d.m:ci⟧）</td></tr>
+</tbody></table><div class="src"><b>表 12-9</b>　数据：本审计抓取 + 模型抽自身条件 + 模型读评论｜范围：本人或代他人征婚帖、作者性别能看出、有已打标签首屏评论｜单项定义的对照 = 其余帖（含没写这一项的）｜质疑真假比例每篇先算再按篇平均，区间按帖重抽｜男作者高收入 ⟦v9.doubt.inc.nhi.m⟧ 篇、“写了但都不高”对照 ⟦v9.doubt.any2.nlo.m⟧ 篇，不到 30 篇，只看方向｜层级：结果分析，模型判断，未经人工核对</div></div>
+<p><span class="chip ana">结果分析</span>女作者这边，写了高收入和写了有房的帖，质疑真假都多一点。高收入在大类内相减后是 ⟦v9.doubt.inc.ds.f⟧，去掉引流嫌疑强或中的帖后 ⟦v9.doubt.inc.da.f⟧，方向不变；但分母去掉应征、自荐、引流后差变成 ⟦v9.doubt.inc.dx.f⟧（⟦v9.doubt.inc.dx.f:ci⟧），区间跨 0。有房的帖换这几种算法都还在：大类内 ⟦v9.doubt.house.ds.f⟧，去掉引流帖 ⟦v9.doubt.house.da.f⟧，去掉应征类评论 ⟦v9.doubt.house.dx.f⟧（⟦v9.doubt.house.dx.f:ci⟧）。写了硕士及以上的差 ⟦v9.doubt.edu.d.f⟧，区间略跨 0。身高高不高，质疑真假几乎一样。</p>
+<p><span class="chip ana">结果分析</span>合起来看，“至少一项高”的女作者帖和其他帖没有差别（⟦v9.doubt.any.d.f⟧）。原因是这一组里大多数帖只是身高达线：至少一项高的 ⟦v9.doubt.any.nhi.f⟧ 篇里，身高达线的有 ⟦v9.doubt.height.nhi.f⟧ 篇，而身高本身不招质疑，把收入和房的差冲淡了。</p>
+<p><span class="chip ana">结果分析</span>男作者这边，有房的 ⟦v9.doubt.house.nhi.m⟧ 篇差 ⟦v9.doubt.house.d.m⟧，方向和女作者一样，区间跨 0。高收入的只有 ⟦v9.doubt.inc.nhi.m⟧ 篇，方向反而是少，只看方向。男作者写了高条件、对照“写了但都不高”的那一行差是正的，但对照一侧不到 30 篇。把男女放在一起比“写了高条件多招的质疑”，男减女：高收入 ⟦v9.doubt.inc.did⟧（⟦v9.doubt.inc.did:ci⟧），有房 ⟦v9.doubt.house.did⟧（⟦v9.doubt.house.did:ci⟧），至少一项高 ⟦v9.doubt.any.did⟧（⟦v9.doubt.any.did:ci⟧），区间都跨 0。所以“同样写了高条件，男作者或女作者更常被质疑”这件事，数据分不出来。</p>
+<div class="read"><div class="k">人为什么这样做</div><div class="v">收入和房是钱的事，读者最没法核对，也最常被拿来“包装”，所以写了高收入、有房的帖更容易招来“真的假的”。学历和身高是征婚帖的常规项，达到这条身高线的女作者帖就有 ⟦v9.doubt.height.nhi.f⟧ 篇，在读者眼里不稀奇。男作者帖整体质疑多，主要是女作者帖下应征评论多、把比例摊薄了，不一定是读者更不信男作者。</div><div class="k alt">别的解释</div><div class="v">写高收入、有房的帖可能本身更像广告或更夸张，质疑针对的是写法，不是条件本身；去掉引流嫌疑帖后差还在，但模型判的引流嫌疑也可能漏掉。质疑真假可能针对帖里别的内容（照片、经历），不一定针对条件。首屏评论按热度排，质疑评论可能更容易被顶上来，绝对比例偏高。男作者写收入的帖太少，男女对比的区间很宽，“没差别”也可能只是看不出来。</div><div class="k lvl">怎么量的</div><div class="v">自身条件来自第 11 章的抽取（Haiku 抽值并附原文摘录，摘录不在原文里的值丢弃），高不高由规则判，城市工资见 city_benchmarks。“质疑真假”是 v3 评论标签 act 一项，含楼中楼。每篇先算质疑真假的比例再按篇平均；评论按帖成团，区间按帖重抽（bootstrap，2000 次，固定种子）。“大类内相减”= 在相亲、门槛、纯感情征婚外溢各自内部算高条件减对照，再按高条件帖的大类构成加权。男女对比 = 男作者（高 − 对照）减女作者（高 − 对照）。</div></div>
+<h2><span class="no">12.10</span>读者的赞投给表了态的评论：站作者和站对方的评论拿到的赞都多于它们的条数，女作者帖站作者多 ⟦v9.likew.all.sa.gap.f⟧，男作者帖 ⟦v9.likew.all.sa.gap.m⟧</h2>
+<p><span class="chip ana">结果分析</span>第 12.2 节看了点赞第一的那条评论站哪边。这一节看首屏全部一级评论的赞怎么分：每篇帖算一类立场的评论拿到的赞占全帖总赞的比例（赞占比），和它占评论条数的比例（条数占比），两者相减。差是正的，说明这类评论平均每条拿的赞比同帖其他评论多。立场是模型给每条评论判的（模型判断，未经人工核对），“各打五十”并进不站队。只算至少两条评论、且有人点过赞的帖：女作者 ⟦v9.likew.all.n.f⟧ 篇（⟦v9.likew.all.c.f⟧ 条评论），男作者 ⟦v9.likew.all.n.m⟧ 篇（⟦v9.likew.all.c.m⟧ 条）。</p>
+<div class="tbl"><table><thead><tr><th>评论立场</th><th class="r">女作者帖：赞占比</th><th class="r">女作者帖：条数占比</th><th class="r">女作者帖：差</th><th class="r">男作者帖：赞占比</th><th class="r">男作者帖：条数占比</th><th class="r">男作者帖：差</th><th class="r">差：男 − 女（大类内）</th></tr></thead><tbody>
+<tr><td>站作者</td><td class="r">⟦v9.likew.all.sa.like.f⟧</td><td class="r">⟦v9.likew.all.sa.cnt.f⟧</td><td class="r">⟦v9.likew.all.sa.gap.f⟧（⟦v9.likew.all.sa.gap.f:ci⟧）</td><td class="r">⟦v9.likew.all.sa.like.m⟧</td><td class="r">⟦v9.likew.all.sa.cnt.m⟧</td><td class="r">⟦v9.likew.all.sa.gap.m⟧（⟦v9.likew.all.sa.gap.m:ci⟧）</td><td class="r">⟦v9.likew.all.sa.gap.ds⟧（⟦v9.likew.all.sa.gap.ds:ci⟧）</td></tr>
+<tr><td>站对方</td><td class="r">⟦v9.likew.all.so.like.f⟧</td><td class="r">⟦v9.likew.all.so.cnt.f⟧</td><td class="r">⟦v9.likew.all.so.gap.f⟧（⟦v9.likew.all.so.gap.f:ci⟧）</td><td class="r">⟦v9.likew.all.so.like.m⟧</td><td class="r">⟦v9.likew.all.so.cnt.m⟧</td><td class="r">⟦v9.likew.all.so.gap.m⟧（⟦v9.likew.all.so.gap.m:ci⟧）</td><td class="r">⟦v9.likew.all.so.gap.ds⟧（⟦v9.likew.all.so.gap.ds:ci⟧）</td></tr>
+<tr><td>不站队（含各打五十）</td><td class="r">⟦v9.likew.all.ns.like.f⟧</td><td class="r">⟦v9.likew.all.ns.cnt.f⟧</td><td class="r">⟦v9.likew.all.ns.gap.f⟧（⟦v9.likew.all.ns.gap.f:ci⟧）</td><td class="r">⟦v9.likew.all.ns.like.m⟧</td><td class="r">⟦v9.likew.all.ns.cnt.m⟧</td><td class="r">⟦v9.likew.all.ns.gap.m⟧（⟦v9.likew.all.ns.gap.m:ci⟧）</td><td class="r">⟦v9.likew.all.ns.gap.ds⟧（⟦v9.likew.all.ns.gap.ds:ci⟧）</td></tr>
+</tbody></table><div class="src"><b>表 12-10</b>　数据：本审计抓取 + 模型读评论｜全部切题帖，作者性别能看出，首屏一级评论（不含楼中楼），至少两条且有赞｜每篇先算再按篇平均，区间按帖重抽｜最后一列先在每个关键词大类内相减，再按男作者帖的大类构成加权｜层级：结果分析，模型判断，未经人工核对</div></div>
+<p><span class="chip ana">结果分析</span>男女作者帖下是同一个样子：表了态的评论，不管站哪边，拿到的赞都比它的条数多；不站队的评论拿得少。女作者帖下站作者和站对方多出来的差不多（⟦v9.likew.all.sa.gap.f⟧、⟦v9.likew.all.so.gap.f⟧）。男作者帖下站对方多出来的 ⟦v9.likew.all.so.gap.m⟧，站作者 ⟦v9.likew.all.sa.gap.m⟧。</p>
+<p><span class="chip ana">结果分析</span>男女差只在站作者这一行露头：站作者多拿的赞，男作者帖减女作者帖为 ⟦v9.likew.all.sa.gap.ds⟧（大类内相减），区间刚好不含 0；不分大类直接相减是 ⟦v9.likew.all.sa.gap.d⟧（⟦v9.likew.all.sa.gap.d:ci⟧），区间碰到 0。分母去掉应征、借楼自荐、引流评论后重算，这个差是 ⟦v9.likew.dx.sa.gap.ds⟧（⟦v9.likew.dx.sa.gap.ds:ci⟧），区间跨 0。所以“女作者帖下读者更愿意给撑作者的评论点赞”只能说方向，站不稳。更大的男女差在条数：男作者帖下站对方的评论本来就多（条数占比 ⟦v9.likew.all.so.cnt.m⟧，女作者帖 ⟦v9.likew.all.so.cnt.f⟧，同第 12.2 节），赞跟着条数走，没有被放大也没有被压下去。</p>
+<p><span class="chip ana">结果分析</span>如果把所有帖的赞合在一起算，女作者帖下站作者的评论拿走 ⟦v9.likew.all.sa.pool.like.f⟧ 的赞，条数只占 ⟦v9.likew.all.sa.pool.cnt.f⟧；男作者帖 ⟦v9.likew.all.sa.pool.like.m⟧ 对 ⟦v9.likew.all.sa.pool.cnt.m⟧。合在一起算由少数几万赞的热帖决定，区间很宽（女作者帖 ⟦v9.likew.all.sa.pool.like.f:ci⟧），只作参考；正文用按篇平均的数。</p>
+<div class="tbl"><table><thead><tr><th>大类（女作者帖 · 男作者帖篇数）</th><th class="r">女作者帖：站作者 赞 − 条数</th><th class="r">女作者帖：站对方 赞 − 条数</th><th class="r">男作者帖：站作者 赞 − 条数</th><th class="r">男作者帖：站对方 赞 − 条数</th><th class="r">站作者的差 男 − 女</th></tr></thead><tbody>
+<tr><td><b>全部切题帖</b>（⟦v9.likew.all.n.f⟧ · ⟦v9.likew.all.n.m⟧）</td><td class="r">⟦v9.likew.all.sa.gap.f⟧</td><td class="r">⟦v9.likew.all.so.gap.f⟧</td><td class="r">⟦v9.likew.all.sa.gap.m⟧</td><td class="r">⟦v9.likew.all.so.gap.m⟧</td><td class="r">⟦v9.likew.all.sa.gap.d⟧（⟦v9.likew.all.sa.gap.d:ci⟧）</td></tr>
+<tr><td>相亲（⟦v9.likew.dating.n.f⟧ · ⟦v9.likew.dating.n.m⟧）</td><td class="r">⟦v9.likew.dating.sa.gap.f⟧</td><td class="r">⟦v9.likew.dating.so.gap.f⟧</td><td class="r">⟦v9.likew.dating.sa.gap.m⟧</td><td class="r">⟦v9.likew.dating.so.gap.m⟧</td><td class="r">⟦v9.likew.dating.sa.gap.d⟧（⟦v9.likew.dating.sa.gap.d:ci⟧）</td></tr>
+<tr><td>两性对立（⟦v9.likew.conflict.n.f⟧ · ⟦v9.likew.conflict.n.m⟧）</td><td class="r">⟦v9.likew.conflict.sa.gap.f⟧</td><td class="r">⟦v9.likew.conflict.so.gap.f⟧</td><td class="r">⟦v9.likew.conflict.sa.gap.m⟧</td><td class="r">⟦v9.likew.conflict.so.gap.m⟧</td><td class="r">⟦v9.likew.conflict.sa.gap.d⟧（⟦v9.likew.conflict.sa.gap.d:ci⟧）</td></tr>
+<tr><td>门槛（⟦v9.likew.threshold.n.f⟧ · ⟦v9.likew.threshold.n.m⟧）</td><td class="r">⟦v9.likew.threshold.sa.gap.f⟧</td><td class="r">⟦v9.likew.threshold.so.gap.f⟧</td><td class="r">⟦v9.likew.threshold.sa.gap.m⟧</td><td class="r">⟦v9.likew.threshold.so.gap.m⟧</td><td class="r">⟦v9.likew.threshold.sa.gap.d⟧（⟦v9.likew.threshold.sa.gap.d:ci⟧）</td></tr>
+<tr><td>搭子（⟦v9.likew.buddy.n.f⟧ · ⟦v9.likew.buddy.n.m⟧）</td><td class="r">⟦v9.likew.buddy.sa.gap.f⟧</td><td class="r">⟦v9.likew.buddy.so.gap.f⟧</td><td class="r">⟦v9.likew.buddy.sa.gap.m⟧</td><td class="r">⟦v9.likew.buddy.so.gap.m⟧</td><td class="r">⟦v9.likew.buddy.sa.gap.d⟧（⟦v9.likew.buddy.sa.gap.d:ci⟧）</td></tr>
+<tr><td>纯感情（⟦v9.likew.relation.n.f⟧ · ⟦v9.likew.relation.n.m⟧）</td><td class="r">⟦v9.likew.relation.sa.gap.f⟧</td><td class="r">⟦v9.likew.relation.so.gap.f⟧</td><td class="r">⟦v9.likew.relation.sa.gap.m⟧</td><td class="r">⟦v9.likew.relation.so.gap.m⟧</td><td class="r">⟦v9.likew.relation.sa.gap.d⟧（⟦v9.likew.relation.sa.gap.d:ci⟧）</td></tr>
+<tr><td>炫富（⟦v9.likew.wealth.n.f⟧ · ⟦v9.likew.wealth.n.m⟧）</td><td class="r">⟦v9.likew.wealth.sa.gap.f⟧</td><td class="r">⟦v9.likew.wealth.so.gap.f⟧</td><td class="r">⟦v9.likew.wealth.sa.gap.m⟧</td><td class="r">⟦v9.likew.wealth.so.gap.m⟧</td><td class="r">⟦v9.likew.wealth.sa.gap.d⟧（⟦v9.likew.wealth.sa.gap.d:ci⟧）</td></tr>
+</tbody></table><div class="src"><b>表 12-11</b>　数据：本审计抓取 + 模型读评论｜“赞 − 条数”= 赞占比减条数占比，每篇先算再按篇平均｜男 − 女的区间按帖重抽｜男作者搭子帖 ⟦v9.likew.buddy.n.m⟧ 篇，不到 30 篇，只看方向｜层级：结果分析，模型判断，未经人工核对</div></div>
+<p><span class="chip ana">结果分析</span>分大类看，大多数格子里站作者和站对方都多拿赞，男女差的区间多数跨 0。两处例外。纯感情组女作者帖站作者多拿得最多（⟦v9.likew.relation.sa.gap.f⟧），男作者纯感情帖站对方多拿的（⟦v9.likew.relation.so.gap.m⟧）比站作者（⟦v9.likew.relation.sa.gap.m⟧）还多。炫富组男作者帖站作者的评论拿到的赞少于它的条数（⟦v9.likew.wealth.sa.gap.m⟧），和女作者帖差 ⟦v9.likew.wealth.sa.gap.d⟧（⟦v9.likew.wealth.sa.gap.d:ci⟧），男作者炫富帖 ⟦v9.likew.wealth.n.m⟧ 篇，区间宽。相亲组评论大多是应征和自荐（不站队），站作者的评论条数少，多拿的赞也小。</p>
+<div class="read"><div class="k">人为什么这样做</div><div class="v">点赞是读者最省事的表态。表了态的评论有观点可认同，不站队的评论多是应征、自荐、闲聊，别人没理由去点。读者点赞没有明显偏向作者一边：两边的态度都被点得多，女作者帖下撑作者的稍多一点，但不稳。纯感情帖讲的是伴侣做了什么，女作者讲男方不好，读者顺着点撑她的评论；男作者讲女方，读者更常点替女方说话的评论，这和第 12.8 节“纯感情帖下多把事归到男性”一致。</div><div class="k alt">别的解释</div><div class="v">首屏本身按热度排序，抓到的是已经比较热的那几条，赞少的评论多半没进首屏。这里比的是挤进首屏的评论之间怎么分赞，不是全部评论里谁更受欢迎；如果某类立场的评论只有赞多才进得了首屏，它的赞占比会被抬高。先发的评论攒赞时间长，排序和发帖时间也会混进来。立场由模型判，判错会把赞分错类。点赞者是谁拿不到，说不清赞来自男读者还是女读者。</div><div class="k lvl">怎么量的</div><div class="v">评论标签是 v3 编码手册的 stance。点赞数取抓取时页面显示的数，“1.4万”按 14000 算。只用首屏一级评论，楼中楼不进（页面每条一级评论下只露一条楼中楼，露哪条和首屏排序不是一回事）。每篇帖：某类立场的赞 ÷ 全帖首屏一级评论总赞，减去该类条数 ÷ 全帖条数；再按篇平均。只算至少两条评论、总赞大于 0 的帖。区间按帖重抽（bootstrap，2000 次，固定种子）。</div></div>
+</section>

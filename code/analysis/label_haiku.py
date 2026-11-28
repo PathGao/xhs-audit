@@ -491,7 +491,7 @@ def write():
 def usage():
     tot = {}
     for fn in sorted(os.listdir(WORK)):
-        if not fn.endswith(".jsonl") or fn in ("batches.jsonl",) or fn.startswith("hand"): continue
+        if not fn.endswith(".jsonl") or fn in ("batches.jsonl",) or fn.startswith(("hand", "pilot_topic", "raw_topic", "batches_topic", "rel_topic", "pilot_v3", "raw_v3", "batches_v3", "rel_v3", "pilot_v4", "raw_v4", "batches_v4", "rel_v4", "cross_v4", "raw_premise", "batches_premise", "pilot_gap", "raw_gap", "batches_gap", "pilot_soft", "raw_soft", "batches_soft", "pilot_claim", "raw_claim", "batches_claim", "raw_cf_swap", "batches_cf_swap", "rp_", "pilot_cross8", "raw_cross8", "batches_cross8", "pilot_showgap", "raw_showgap", "batches_showgap")): continue  # topic labels (label_topics.py) count their own cost
         rs = rows(f"{WORK}/{fn}")
         tin, tout = sum(r["usage"][0] for r in rs), sum(r["usage"][1] for r in rs)
         cost = sum((r["usage"][0] * PRICE[0] + r["usage"][1] * PRICE[1]) / 1e6 * (.5 if r.get("mode") == "batch" else 1) for r in rs)

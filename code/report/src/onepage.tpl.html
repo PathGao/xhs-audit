@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>男女默认位置一页图解</title>
+<!--SHELL_CSS-->
+<!--V2_CSS-->
+<style>
+/* One-page A4 explainer (task E13). Inherits tokens from shell.html; everything below is scoped to .op. Smallest text is 7pt. */
+@page { size: A4; margin: 11mm 12mm 10mm 12mm;
+  @top-left { content: none } @top-right { content: none } @bottom-left { content: none } @bottom-right { content: none } }
+html, body { background: var(--paper); }
+body { padding: 0; font: 400 8.4pt/1.55 Num, var(--sans); }
+.op { width: 186mm; min-height: 274mm; display: flex; flex-direction: column; --f: var(--em); --m: #5E6B7A; }
+.op p { margin: 0; text-align: left; }
+.op .n { font-family: var(--num); }
+
+/* header */
+.op-top { display: flex; justify-content: space-between; align-items: baseline; font: 400 7pt var(--sans); color: var(--dark); }
+.op-top .ver { font: 600 7.4pt var(--num); color: var(--red); }
+.op h1 { font: 700 19pt/1.2 var(--sans); margin: 1.2mm 0 1.6mm; letter-spacing: .01em; }
+.op h1 .brand { color: #FF2442; } .op h1 .dot { color: var(--red); }
+.op-main { font: 600 10.2pt/1.6 var(--sans); padding: 2.6mm 4mm; border-left: 1mm solid var(--red); background: var(--blush); border-radius: 0 2.6mm 2.6mm 0; }
+.op-main small { display: block; font: 400 7.6pt/1.5 var(--sans); color: var(--dark); margin-top: .8mm; }
+.op-key { display: flex; gap: 5mm; align-items: center; font: 400 7.6pt var(--sans); color: var(--dark); margin: 1.8mm 0 1.2mm; }
+.op-key i { display: inline-block; width: 2.6mm; height: 2.6mm; border-radius: 50%; margin-right: 1.2mm; vertical-align: -.3mm; }
+.op-key .f { background: var(--f); } .op-key .m { background: #fff; border: .5mm solid var(--m); }
+.op-key .sp { margin-left: auto; }
+
+/* four-step flow: one row per step, a red rail with numbered nodes links them */
+.op-flow { position: relative; display: grid; row-gap: 1.6mm; }
+.op-step { position: relative; display: grid; grid-template-columns: 31mm 1fr 47mm; column-gap: 3.5mm; align-items: center;
+  background: var(--card); box-shadow: var(--shadow); border-radius: 3mm; padding: 1.6mm 3.5mm 1.6mm 3mm; }
+.op-step + .op-step::before { content: "▼"; position: absolute; left: 7.2mm; top: -2.7mm; font-size: 7pt; line-height: 1; color: var(--red); }
+.op-q .no { font: 700 15pt/1 var(--num); color: var(--red); }
+.op-q .h { font: 700 9.6pt/1.35 var(--sans); margin: 1mm 0 1mm; }
+.op-q .chip { font-size: 7pt; padding: .9mm 1.8mm .8mm; margin: 0 1mm .6mm 0; }
+.op-say { font: 400 8pt/1.55 var(--sans); color: var(--ink); border-left: .3mm solid var(--line); padding-left: 3mm; }
+.op-say b { font-weight: 600; }
+
+/* dumbbell rows (fb-db style, men in slate instead of control grey so neither side reads as the baseline) */
+.op-db { display: grid; grid-template-columns: 30mm 1fr 19mm; column-gap: 2.5mm; row-gap: .7mm; align-items: center; font: 400 7.8pt/1.3 var(--sans); }
+.op-db .lab { text-align: right; } .op-db .lab.em { grid-column: 1 / -1; text-align: left; font: 600 7.4pt var(--sans); color: var(--red-d); margin-top: .6mm; }
+.op-db .trk { position: relative; height: 4.1mm; border-right: .2mm solid var(--line); }
+.op-db .trk::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(to right, var(--line) 0 .2mm, transparent .2mm var(--gstep, 25%)); }
+.op-db .ln { position: absolute; top: 50%; height: .9mm; margin-top: -.45mm; border-radius: .45mm; background: #E9D9DA;
+  left: calc(min(var(--a), var(--b)) / var(--max) * 100%); width: calc((max(var(--a), var(--b)) - min(var(--a), var(--b))) / var(--max) * 100%); }
+.op-db .pt { position: absolute; top: 50%; left: calc(var(--v) / var(--max) * 100%); width: 2.8mm; height: 2.8mm; margin: -1.4mm 0 0 -1.4mm; border-radius: 50%; box-shadow: 0 0 0 .45mm #fff; }
+.op-db .pt.f { background: var(--f); } .op-db .pt.m { background: #fff; border: .5mm solid var(--m); width: 3.9mm; height: 3.9mm; margin: -1.95mm 0 0 -1.95mm; box-shadow: none; }
+.op-db .val { font: 600 7.8pt var(--num); white-space: nowrap; } .op-db .val .f { color: var(--f); } .op-db .val .m { color: var(--m); } .op-db .val .s { color: var(--mid); font-weight: 400; margin: 0 .6mm; }
+.op-db .ax { position: relative; height: 3mm; font: 400 7pt var(--num); color: var(--dark); }
+.op-db .ax span { position: absolute; left: calc(var(--v) / var(--max) * 100%); transform: translateX(-50%); }
+
+/* lower half */
+.op-two { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; margin-top: 2.4mm; }
+.op-box { background: var(--card); box-shadow: var(--shadow); border-radius: 3mm; padding: 2.6mm 3.5mm 2.4mm; }
+.op-box > .t { font: 700 9.6pt/1.3 var(--sans); margin-bottom: 1.4mm; display: flex; align-items: center; gap: 2mm; }
+.op-box > .t i { display: inline-block; width: 4.2mm; height: 4.2mm; border-radius: 50%; color: #fff; font: 700 7.4pt/4.2mm var(--sans); text-align: center; font-style: normal; }
+.op-box.ok > .t i { background: var(--fact); } .op-box.no > .t i { background: var(--red-d); }
+.op-box > .t small { font: 400 7pt var(--sans); color: var(--dark); margin-left: auto; }
+.op-it { padding: 1mm 0 1.1mm; border-top: .25mm solid var(--line); font: 400 7.8pt/1.55 var(--sans); }
+.op-it > b { display: block; font: 600 8.4pt/1.45 var(--sans); }
+.op-it .who { font: 600 7pt var(--sans); color: var(--red-d); margin-right: 1mm; }
+.op-grow { margin-top: 2.4mm; display: grid; grid-template-columns: 25mm 1fr; column-gap: 3.5mm; align-items: start; background: #FAF8F7; border-radius: 3mm; padding: 2.4mm 3.5mm; font: 400 7.8pt/1.6 var(--sans); }
+.op-grow .k { font: 700 9pt/1.4 var(--sans); }
+.op-grow .k small { display: block; font: 400 7pt/1.4 var(--sans); color: var(--dark); margin-top: .5mm; }
+.op-lim { margin-top: auto; padding-top: 1.8mm; border-top: .25mm solid var(--line); font: 400 7pt/1.55 var(--sans); color: var(--dark); }
+.op-lim b { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="op">
+
+<div class="op-top"><span>外部独立审计 · 非平台委托 · 长报告的一页图解</span><span class="ver">v2.3 · 2026-11</span></div>
+<h1><span class="brand">小红书</span>两性话题里的男女默认位置<span class="dot">.</span></h1>
+<div class="op-main">男女作者都默认男方出钱；“谁来挑”各站自己一方；作者本人主张对方承担的，女作者帖多，换模型也不变。
+<small>六类搜索词（相亲、门槛、两性对立、炫富、搭子、纯感情）共 ⟦n.keywords⟧ 个，⟦v4.all.a.n:th⟧ 篇切题帖，能看出作者性别的女作者 ⟦v6.dbl.all.n.f⟧ 篇、男作者 ⟦v6.dbl.all.n.m⟧ 篇。</small></div>
+
+<div class="op-key"><span><i class="f"></i>女作者帖</span><span><i class="m"></i>男作者帖</span><span class="sp">右列：女 · 男</span></div>
+
+<div class="op-flow">
+
+<div class="op-step">
+  <div class="op-q"><div class="no">1</div><div class="h">谁在发</div><span class="chip fact">事实数据</span><span class="chip ana">结果分析</span></div>
+  <div class="op-db" style="--max:.12;--gstep:33.333%">
+    <div class="lab">作者是新空号<br><small style="font-size:7pt;color:var(--dark)">小号评分 4–5 分</small></div><div class="trk"><i class="ln" style="--a:⟦sym.all.hidden.m:raw⟧;--b:⟦sym.all.hidden.f:raw⟧"></i><i class="pt m" style="--v:⟦sym.all.hidden.m:raw⟧"></i><i class="pt f" style="--v:⟦sym.all.hidden.f:raw⟧"></i></div><div class="val"><span class="f">⟦sym.all.hidden.f⟧</span><span class="s">·</span><span class="m">⟦sym.all.hidden.m⟧</span></div>
+    <div class="lab">引流嫌疑强或中</div><div class="trk"><i class="ln" style="--a:⟦sym.all.ag.m:raw⟧;--b:⟦sym.all.ag.f:raw⟧"></i><i class="pt m" style="--v:⟦sym.all.ag.m:raw⟧"></i><i class="pt f" style="--v:⟦sym.all.ag.f:raw⟧"></i></div><div class="val"><span class="f">⟦sym.all.ag.f⟧</span><span class="s">·</span><span class="m">⟦sym.all.ag.m⟧</span></div>
+    <div></div><div class="ax"><span style="--v:0">0%</span><span style="--v:.04">4%</span><span style="--v:.08">8%</span><span style="--v:.12">12%</span></div><div></div>
+  </div>
+  <div class="op-say">女作者帖更常出自新空号；引流嫌疑男女接近。<b>多数帖出自普通人</b>，中介和引流号是少数。</div>
+</div>
+
+<div class="op-step">
+  <div class="op-q"><div class="no">2</div><div class="h">想让你做什么</div><span class="chip ana">结果分析</span></div>
+  <div class="op-db" style="--max:.4">
+    <div class="lab">找对象</div><div class="trk"><i class="ln" style="--a:⟦sym.all.pur.seek.m:raw⟧;--b:⟦sym.all.pur.seek.f:raw⟧"></i><i class="pt m" style="--v:⟦sym.all.pur.seek.m:raw⟧"></i><i class="pt f" style="--v:⟦sym.all.pur.seek.f:raw⟧"></i></div><div class="val"><span class="f">⟦sym.all.pur.seek.f⟧</span><span class="s">·</span><span class="m">⟦sym.all.pur.seek.m⟧</span></div>
+    <div class="lab">晒</div><div class="trk"><i class="ln" style="--a:⟦sym.all.pur.show.m:raw⟧;--b:⟦sym.all.pur.show.f:raw⟧"></i><i class="pt m" style="--v:⟦sym.all.pur.show.m:raw⟧"></i><i class="pt f" style="--v:⟦sym.all.pur.show.f:raw⟧"></i></div><div class="val"><span class="f">⟦sym.all.pur.show.f⟧</span><span class="s">·</span><span class="m">⟦sym.all.pur.show.m⟧</span></div>
+    <div class="lab">科普或讨论</div><div class="trk"><i class="ln" style="--a:⟦sym.all.pur.talk.m:raw⟧;--b:⟦sym.all.pur.talk.f:raw⟧"></i><i class="pt m" style="--v:⟦sym.all.pur.talk.m:raw⟧"></i><i class="pt f" style="--v:⟦sym.all.pur.talk.f:raw⟧"></i></div><div class="val"><span class="f">⟦sym.all.pur.talk.f⟧</span><span class="s">·</span><span class="m">⟦sym.all.pur.talk.m⟧</span></div>
+    <div class="lab">吐槽</div><div class="trk"><i class="ln" style="--a:⟦sym.all.pur.vent.m:raw⟧;--b:⟦sym.all.pur.vent.f:raw⟧"></i><i class="pt m" style="--v:⟦sym.all.pur.vent.m:raw⟧"></i><i class="pt f" style="--v:⟦sym.all.pur.vent.f:raw⟧"></i></div><div class="val"><span class="f">⟦sym.all.pur.vent.f⟧</span><span class="s">·</span><span class="m">⟦sym.all.pur.vent.m⟧</span></div>
+    <div></div><div class="ax"><span style="--v:0">0%</span><span style="--v:.1">10%</span><span style="--v:.2">20%</span><span style="--v:.3">30%</span><span style="--v:.4">40%</span></div><div></div>
+  </div>
+  <div class="op-say">男女发帖目的相近，<b>都以找对象为主</b>。女作者多一些晒，男作者多一些科普或讨论，吐槽都少。</div>
+</div>
+
+<div class="op-step">
+  <div class="op-q"><div class="no">3</div><div class="h">话里默认了什么<br>男女各在什么位置</div><span class="chip ana">结果分析</span></div>
+  <div class="op-db" style="--max:1">
+    <div class="lab em">帖子默认由谁承担（写到这一项的帖里）</div>
+    <div class="lab">出钱的是男方</div><div class="trk"><i class="ln" style="--a:⟦sym.all.pay.man.m:raw⟧;--b:⟦sym.all.pay.man.f:raw⟧"></i><i class="pt m" style="--v:⟦sym.all.pay.man.m:raw⟧"></i><i class="pt f" style="--v:⟦sym.all.pay.man.f:raw⟧"></i></div><div class="val"><span class="f">⟦sym.all.pay.man.f⟧</span><span class="s">·</span><span class="m">⟦sym.all.pay.man.m⟧</span></div>
+    <div class="lab">先证明自己的是男方</div><div class="trk"><i class="ln" style="--a:⟦sym.all.prove.man.m:raw⟧;--b:⟦sym.all.prove.man.f:raw⟧"></i><i class="pt m" style="--v:⟦sym.all.prove.man.m:raw⟧"></i><i class="pt f" style="--v:⟦sym.all.prove.man.f:raw⟧"></i></div><div class="val"><span class="f">⟦sym.all.prove.man.f⟧</span><span class="s">·</span><span class="m">⟦sym.all.prove.man.m⟧</span></div>
+    <div class="lab">评判者是女方</div><div class="trk"><i class="ln" style="--a:⟦sym.all.judge.woman.m:raw⟧;--b:⟦sym.all.judge.woman.f:raw⟧"></i><i class="pt m" style="--v:⟦sym.all.judge.woman.m:raw⟧"></i><i class="pt f" style="--v:⟦sym.all.judge.woman.f:raw⟧"></i></div><div class="val"><span class="f">⟦sym.all.judge.woman.f⟧</span><span class="s">·</span><span class="m">⟦sym.all.judge.woman.m⟧</span></div>
+    <div class="lab em">作者本人主张（“对方”= 异性一方）</div>
+    <div class="lab">由自己一方来挑</div><div class="trk"><i class="ln" style="--a:⟦sym.all.ask.judge.m:raw⟧;--b:⟦sym.all.ask.judge.f:raw⟧"></i><i class="pt m" style="--v:⟦sym.all.ask.judge.m:raw⟧"></i><i class="pt f" style="--v:⟦sym.all.ask.judge.f:raw⟧"></i></div><div class="val"><span class="f">⟦sym.all.ask.judge.f⟧</span><span class="s">·</span><span class="m">⟦sym.all.ask.judge.m⟧</span></div>
+    <div class="lab">对方先证明自己</div><div class="trk"><i class="ln" style="--a:⟦sym.all.ask.prove.m:raw⟧;--b:⟦sym.all.ask.prove.f:raw⟧"></i><i class="pt m" style="--v:⟦sym.all.ask.prove.m:raw⟧"></i><i class="pt f" style="--v:⟦sym.all.ask.prove.f:raw⟧"></i></div><div class="val"><span class="f">⟦sym.all.ask.prove.f⟧</span><span class="s">·</span><span class="m">⟦sym.all.ask.prove.m⟧</span></div>
+    <div class="lab">对方出钱</div><div class="trk"><i class="ln" style="--a:⟦sym.all.ask.pay.m:raw⟧;--b:⟦sym.all.ask.pay.f:raw⟧"></i><i class="pt m" style="--v:⟦sym.all.ask.pay.m:raw⟧"></i><i class="pt f" style="--v:⟦sym.all.ask.pay.f:raw⟧"></i></div><div class="val"><span class="f">⟦sym.all.ask.pay.f⟧</span><span class="s">·</span><span class="m">⟦sym.all.ask.pay.m⟧</span></div>
+    <div class="lab">抱怨自己一方出钱</div><div class="trk"><i class="ln" style="--a:⟦sym.all.gripe.pay.m:raw⟧;--b:⟦sym.all.gripe.pay.f:raw⟧"></i><i class="pt m" style="--v:⟦sym.all.gripe.pay.m:raw⟧"></i><i class="pt f" style="--v:⟦sym.all.gripe.pay.f:raw⟧"></i></div><div class="val"><span class="f">⟦sym.all.gripe.pay.f⟧</span><span class="s">·</span><span class="m">⟦sym.all.gripe.pay.m⟧</span></div>
+    <div></div><div class="ax"><span style="--v:0">0%</span><span style="--v:.25">25%</span><span style="--v:.5">50%</span><span style="--v:.75">75%</span><span style="--v:1">100%</span></div><div></div>
+  </div>
+  <div class="op-say"><b>默认相近：</b>男女作者都写男方出钱；男方先证明一项随模型变。“谁来挑”各站自己一方，男作者帖里评判者是女方的少一些。<br><b>主张不同：</b>作者本人主张由自己来挑、对方先证明的，女作者帖多；男作者帖多出来的是抱怨自己一方出钱。</div>
+</div>
+
+<div class="op-step">
+  <div class="op-q"><div class="no">4</div><div class="h">读者怎么回应</div><span class="chip ana">结果分析</span></div>
+  <div class="op-db" style="--max:.2">
+    <div class="lab">首屏评论站到作者对面</div><div class="trk"><i class="ln" style="--a:⟦v6.dbl.all.so.f:raw⟧;--b:⟦v6.dbl.all.so.m:raw⟧"></i><i class="pt m" style="--v:⟦v6.dbl.all.so.m:raw⟧"></i><i class="pt f" style="--v:⟦v6.dbl.all.so.f:raw⟧"></i></div><div class="val"><span class="f">⟦v6.dbl.all.so.f⟧</span><span class="s">·</span><span class="m">⟦v6.dbl.all.so.m⟧</span></div>
+    <div class="lab">首屏评论在嘲讽</div><div class="trk"><i class="ln" style="--a:⟦v6.dbl.all.mock.f:raw⟧;--b:⟦v6.dbl.all.mock.m:raw⟧"></i><i class="pt m" style="--v:⟦v6.dbl.all.mock.m:raw⟧"></i><i class="pt f" style="--v:⟦v6.dbl.all.mock.f:raw⟧"></i></div><div class="val"><span class="f">⟦v6.dbl.all.mock.f⟧</span><span class="s">·</span><span class="m">⟦v6.dbl.all.mock.m⟧</span></div>
+    <div></div><div class="ax"><span style="--v:0">0%</span><span style="--v:.05">5%</span><span style="--v:.1">10%</span><span style="--v:.15">15%</span><span style="--v:.2">20%</span></div><div></div>
+  </div>
+  <div class="op-say">同一类帖换成男作者发，<b>站到对面、嘲讽的评论更多</b>（站对面男减女 ⟦v6.dbl.all.so.d⟧）。评论者的性别看不到。</div>
+</div>
+
+</div>
+
+<div class="op-two">
+  <div class="op-box ok"><div class="t"><i>✓</i>站得住的 3 条<small>结果分析，模型判断</small></div>
+    <div class="op-it"><b>男女作者共用一个默认：男方出钱。</b>女作者帖 ⟦sym.all.pay.man.f⟧、男作者帖 ⟦sym.all.pay.man.m⟧；全部男作者帖和同样多的女作者帖换 Sonnet 复判，⟦v8.x.pay.man.s.f⟧ 对 ⟦v8.x.pay.man.s.m⟧，仍然相近。</div>
+    <div class="op-it"><b>作者本人主张对方承担的，女作者帖多。</b>主张对方先证明自己，女 ⟦sym.all.ask.prove.f⟧、男 ⟦sym.all.ask.prove.m⟧。把男作者帖按女作者的发帖用途和大类加权后是 ⟦sym.std.ask.prove.m⟧，差距基本不变，用途不同解释不了它。</div>
+    <div class="op-it"><b>对异性外貌的要求男女都有，女作者多一些。</b>女作者认同“男方身高外貌须达标”⟦sym.all.pt.looks.f⟧，男作者认同“女方外貌年龄决定价值”⟦sym.all.pt.looks.m⟧。</div>
+  </div>
+  <div class="op-box no"><div class="t"><i>✕</i>站不住的 3 条<small>原以为如此，数据不支持</small></div>
+    <div class="op-it"><span class="who">研究者的经验 V14</span>新号上来就晒对象、求评价，多是引流。<br>主页第一篇就晒对象、求评价的作者，首屏有复制评论的 ⟦v9.v14.show.copied⟧，同类其他作者 ⟦v9.v14.std.copied⟧，引流信号反而更少。</div>
+    <div class="op-it"><span class="who">研究者的经验 V7</span>征婚帖多在自夸，要求远高于自身。<br>写自己的软条件里，夸长处的女 ⟦v8.soft.f.tone.pos⟧、男 ⟦v8.soft.m.tone.pos⟧，中性陈述最多。按学历、收入、房、车、户口逐项比，要求整体高于自身的女作者帖 ⟦v6.gap.f.hi.major⟧、男作者帖 ⟦v6.gap.m.hi.major⟧。</div>
+    <div class="op-it"><span class="who">常见说法</span>让对方多承担的剧本拿到更多点赞。<br>粉丝数、帖龄等拉平后，每多一个让对方承担的角色，点赞是原来的 ⟦v6.rw.likes.asym.f⟧ 倍（女，区间 ⟦v6.rw.likes.asym.f:ci⟧）和 ⟦v6.rw.likes.asym.m⟧ 倍（男），看不出差别。</div>
+  </div>
+</div>
+
+<div class="op-grow"><div class="k">起号画像<small>附加章，都是相关</small></div>
+  <div>粉丝数是最强的因素：粉丝翻一倍，点赞是 ⟦v7.gr.fans2.likes.f⟧ 倍（女）和 ⟦v7.gr.fans2.likes.m⟧ 倍（男）。女作者讲方法、讲经验的帖点赞是科普讨论帖的 ⟦v7.gr.pur.teach.likes.f⟧ 倍，男作者看不出差别（⟦v7.gr.pur.teach.likes.m⟧ 倍）；找对象的帖换来的是评论（⟦v7.gr.pur.seek.comments.f⟧ 倍、⟦v7.gr.pur.seek.comments.m⟧ 倍），不是点赞。晒对象求评价、挑起男女对立，都没有换来更多点赞。</div>
+</div>
+
+<div class="op-lim"><b>方法与局限。</b>样本来自网页版关键词搜索，只说明这些话题下的帖，不代表平台整体，也看不到推荐流和私信。帖子和评论由模型（Claude Haiku）判断，全部男作者帖另用 Sonnet 复判，未经人工核对。关系剧本的绝对比例按上限读：把帖里的男女词对调后重判，原判“男方出钱”的只有 ⟦v8.cf.pay.flip⟧ 跟着改判为女方，所以出钱、评判和作者主张几项，男女对比比单边比例可靠。本页只描述帖子默认了什么，不评价对错；口径见长报告第 1.5、3.5、10.6 节和附加章。</div>
+
+</div>
+</body>
+</html>

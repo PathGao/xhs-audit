@@ -1,0 +1,167 @@
+<!-- ===================== 封面 ===================== --><section class="cover">
+  <div class="band"></div>
+  <div class="kind"><span class="chip plain">外部独立审计报告 · 非平台委托</span></div>
+  <div class="ver">v2.3</div>
+  <div class="titleblock">
+    <h1><span class="brand">小红书</span>两性话题里的<br>男女默认位置<span class="dot">.</span></h1>
+    <div class="subtitle">六类搜索词、⟦v4.all.a.n:th⟧ 篇切题帖：谁在发、想让人做什么、默认男女各站在哪里、读者怎么回应</div>
+    <div class="tags"><span class="chip topic">相亲</span><span class="chip topic">门槛</span><span class="chip topic">两性对立</span><span class="chip topic">炫富</span><span class="chip topic">搭子</span><span class="chip topic">纯感情</span></div>
+  </div>
+  <div class="covercards">
+    <div class="card"><span class="chip ana">结果分析</span><div class="big">⟦v4.all.a.s_judge.f|big⟧</div><div class="cap">写到“谁来挑选、评判”的帖里，由女方来评判（男方 ⟦v4.all.a.s_judge.m⟧）</div></div>
+    <div class="card"><span class="chip ana">结果分析</span><div class="big">⟦v4.all.a.s_prove.m|big⟧</div><div class="cap">写到“谁要先证明自己”的帖里，由男方先证明（先发照片、先自我介绍、先拿出条件）</div></div>
+    <div class="card"><span class="chip ana">结果分析</span><div class="big">⟦v4.all.a.s_pay.m|big⟧</div><div class="cap">写到“谁出钱”的帖里，由男方出钱（女方 ⟦v4.all.a.s_pay.f⟧，双方 ⟦v4.all.a.s_pay.b⟧）</div></div>
+  </div>
+  <div class="meta"><div><b>数据</b>2026-11-12 到 11-26 收集<br>模型读帖：Claude Haiku，交叉检验：Claude Sonnet</div><div><b>独立性</b>不是平台委托，也不代表任何机构立场<br>和这次核查的平台没有利益关系</div><div><b>隐私</b>原始数据只存在本地<br>账号全部匿名，不放截图和笔记链接</div></div>
+</section>
+
+<!-- ===================== 摘要 ===================== --><section class="part">
+<h2 style="margin-top:0">摘要<span class="r">.</span></h2>
+<p><b>背景。</b>小红书的相亲和两性话题里，常见的担心是假相亲、中介和引流号、评论区挂群，以及男女对立。研究者用过相亲板块，带着一组自己的判断开始这次审计：新空号多是中介或起号，女性设门槛的帖对来应征的男生不客气，帖子里默认男方该追、该付钱、该先证明自己。</p>
+<p><b>问题。</b>这些话题下，谁在发帖，想让读者做什么；帖子默认男女各站在什么位置，是否对等；女性作者表现出什么样的意识倾向，和男性作者比有什么不同；读者怎么回应。</p>
+<p><b>方法。</b>用一个审计账号在网页版搜相亲、门槛、两性对立、炫富、搭子、纯感情六类共 ⟦n.keywords⟧ 个词，取其中 ⟦v4.all.a.n:th⟧ 篇切题帖和它们的首屏评论。帖子分三层读：账号层用规则（研究者的小号评分、发帖轨迹、评论区挂群、跨帖复制评论）；帖子层由模型读帖，记九个不带褒贬的维度、四个关系角色（谁追、谁出钱、谁先证明、谁评判）和最多三条潜台词，每个判断都要附一句原文；评论层记每条评论在做什么。每个大类再按帖子的实际用途分小组，逐组看。没有人工核对；模型的可靠程度用两种办法量：同一模型判两遍，以及换 Sonnet 再判一遍。</p>
+<p><b>结果。</b>一、男女作者共用一套默认：写到这一项的帖里，⟦v4.all.a.s_pay.m⟧ 由男方出钱，换 Sonnet 复判全部男作者帖也是男女相近（女 ⟦v8.x.pay.man.s.f⟧、男 ⟦v8.x.pay.man.s.m⟧）；⟦v4.all.a.s_prove.m⟧ 由男方先证明自己，但这一项 Sonnet 判女作者帖低一截（⟦v8.x.prove.man.s.f⟧ 对 ⟦v8.x.prove.man.s.m⟧）；“谁来挑”则各站自己一方，全部帖里 ⟦v4.all.a.s_judge.f⟧ 由女方来评判，主要因为作者多是女性；默认男方出钱的，女作者帖 ⟦sym.all.pay.man.f⟧、男作者帖 ⟦sym.all.pay.man.m⟧，几乎一样；默认女方评判的，男作者帖少一些（⟦sym.all.judge.woman.m⟧）。换 Sonnet 判，这三项比例接近。二、默认相同，作者的主张不同。v2.1 的“镜像不对称”把同一个默认数了两次，这一版改看作者本人是否主张对方承担：主张对方出钱，女作者帖 ⟦sym.all.ask.pay.f⟧，男作者帖（主张女方出钱）⟦sym.all.ask.pay.m⟧；主张对方先证明自己，⟦sym.all.ask.prove.f⟧ 对 ⟦sym.all.ask.prove.m⟧；主张由自己一方来挑，⟦sym.all.ask.judge.f⟧ 对 ⟦sym.all.ask.judge.m⟧。反方向，男作者帖抱怨或反对男方出钱的 ⟦sym.all.gripe.pay.m⟧。男女发帖目的相近，按用途加权后出钱、先证明两项的差距基本不变。三、潜台词也成对：女作者认同“男方身高外貌须达标”⟦sym.all.pt.looks.f⟧，男作者认同“女方外貌年龄决定价值”⟦sym.all.pt.looks.m⟧。四、读者这一侧，同一类帖换成男作者发，首屏评论里站对方的更多（女作者帖 ⟦v6.dbl.all.so.f⟧，男作者帖 ⟦v6.dbl.all.so.m⟧）；按粉丝数拉平后，点赞看不出偏向哪种剧本。五、按学历、收入、房、车、户口逐项对比，女作者帖要求整体高于自身的只有 ⟦v6.gap.f.hi.major⟧，至少一项低于自身的 ⟦v6.gap.f.lo.any⟧；模型打分判出的“要求远高于自身”（Haiku ⟦v6.gap.d4.haiku_all.model_hi⟧）明显偏重。身高、年龄单独看：女作者要男方高 ⟦v6.gap.f.dh.med⟧ 厘米左右，接近男女平均身高差；女作者要对方年龄大的 ⟦v6.gap.f.da.older⟧，男作者要对方年龄小的只有 ⟦v6.gap.m.da.younger⟧。六、骂整个异性的帖很少。研究者认为的“新号晒对象求评价是引流”，数据没有支持。</p>
+<p><b>局限。</b>模型读帖时会按惯例补全：换性别测试里，男女词对调后只有约四成判断跟着翻转，所以关系剧本的绝对比例偏高，男女对比更可靠；样本按我们挑的搜索词抓，只能说“这些话题下”，不能说平台整体；没有人工核对，模型判断只当结果分析；用搜索而不是首页推荐流取样，避开了按账号历史个性化的偏差，但也看不到推荐流里实际推给用户的是什么，搜索排序本身仍由平台决定；看不到私信和曝光量。</p>
+</section>
+
+<!-- ===================== 核心发现 ===================== --><section class="part">
+<h2 style="margin-top:0">核心发现<span class="r">.</span></h2>
+<div class="howto">
+  <div><span class="chip fact">事实数据</span><br>规则直接数出来的，带分母，随时能核对。</div>
+  <div><span class="chip ana">结果分析</span><br>模型读帖判断的，或从数字推出来的；未经人工核对，写明换模型后成不成立。</div>
+  <div><span class="chip guess">个人臆测</span><br>数据够不着的猜想，写明要什么数据才能验证。</div>
+</div>
+<ul class="findings">
+  <li><b>男女在帖子里默认的位置不对等；换模型稳定，但绝对比例里有一部分是模型按惯例补的。</b><span class="chip ana">结果分析</span>写到这一项的帖里，评判者是女方 ⟦v4.all.a.s_judge.f⟧（男作者帖只有 ⟦sym.all.judge.woman.m⟧，男作者征婚帖多主张自己来挑），先证明自己的是男方 ⟦v4.all.a.s_prove.m⟧，出钱的是男方 ⟦v4.all.a.s_pay.m⟧。同一批 300 篇换 Sonnet 判：评判者女方 ⟦v4.cmp.judge_f.sonnet⟧（Haiku ⟦v4.cmp.judge_f.haiku⟧），出钱男方 ⟦v4.cmp.pay_m.sonnet⟧（Haiku ⟦v4.cmp.pay_m.haiku⟧）。换性别测试：把帖里的男女词对调后重判，原判“男方出钱”的只有 ⟦v8.cf.pay.flip⟧ 跟着改成“女方出钱”，其余多改判成“没写到”；所以这些比例要读成“模型读出的、符合惯例的剧本”的上限。全部男作者帖换 Sonnet 复判：出钱、评判和作者本人的主张几项，男女之间的差别换模型不变（主张对方先证明：Haiku 差 ⟦v8.x.ask.prove.h.d⟧、Sonnet 差 ⟦v8.x.ask.prove.s.d⟧）；先证明、主动两项的默认随模型变（第 1.6 节）。<span class="ref">→ 第 1.5、3 章</span></li>
+  <li><b>默认相近，主张不同：女作者帖更多主张对方先证明自己、由自己来挑；全部男作者帖换 Sonnet 复判，这几项的男女差不变。</b><span class="chip ana">结果分析</span>男女作者都默认男方出钱（女作者帖 ⟦sym.all.pay.man.f⟧，男作者帖 ⟦sym.all.pay.man.m⟧；Sonnet 复判 ⟦v8.x.pay.man.s.f⟧、⟦v8.x.pay.man.s.m⟧）；男方先证明一项 Haiku 判男女相同（⟦sym.all.prove.man.f⟧、⟦sym.all.prove.man.m⟧），Sonnet 判女作者帖低一截；评判者是女方这一项男女不同（⟦sym.all.judge.woman.f⟧、⟦sym.all.judge.woman.m⟧）。看作者本人的态度（模型判断，证据句须在原文里）：主张对方先证明自己，女作者帖 ⟦sym.all.ask.prove.f⟧，男作者帖 ⟦sym.all.ask.prove.m⟧；主张对方出钱，⟦sym.all.ask.pay.f⟧ 对 ⟦sym.all.ask.pay.m⟧；主张由自己一方来挑，⟦sym.all.ask.judge.f⟧ 对 ⟦sym.all.ask.judge.m⟧。男作者帖并不更少赞成男方出钱，多出来的是抱怨（⟦sym.all.gripe.pay.m⟧）。按发帖用途加权后，前两项差距基本不变（主张对方先证明：加权后男作者 ⟦sym.std.ask.prove.m⟧）。<span class="ref">→ 第 3 章 3.5 节，第 4–9 章末节</span></li>
+  <li><b>读者对男女作者也不一样：同类的帖，男作者收到的反对更多。</b><span class="chip ana">结果分析</span>首屏评论里站到作者对面的，女作者帖 ⟦v6.dbl.all.so.f⟧，男作者帖 ⟦v6.dbl.all.so.m⟧（差 ⟦v6.dbl.all.so.d⟧，区间 ⟦v6.dbl.all.so.d:ci⟧）；嘲讽也是男作者帖多（⟦v6.dbl.all.mock.f⟧ 对 ⟦v6.dbl.all.mock.m⟧）。“给作者撑腰”男女都很少。评论者的性别看不到。<span class="ref">→ 第 12 章</span></li>
+  <li><b>点赞没有偏向哪种剧本。</b><span class="chip ana">结果分析</span>粉丝数、帖龄、视频、大类拉平后，剧本里每多一个让对方承担的角色，女作者帖点赞是原来的 ⟦v6.rw.likes.asym.f⟧ 倍（区间 ⟦v6.rw.likes.asym.f:ci⟧），男作者帖 ⟦v6.rw.likes.asym.m⟧ 倍，都看不出差别。分不开推荐分发和读者偏好。<span class="ref">→ 第 13 章</span></li>
+  <li><b>女性作者的择偶潜台词集中在男方的身高外貌和物质条件。</b><span class="chip ana">结果分析</span>有潜台词的帖里，女作者认同“男方身高外貌须达标”⟦v4.pt06.all.f⟧、“男方须有房车收入”⟦v4.pt05.all.f⟧，男作者同项 ⟦v4.pt06.all.m⟧、⟦v4.pt05.all.m⟧；男作者更常认同“女方外貌年龄决定价值”（⟦v4.pt07.all.m⟧ 对女作者 ⟦v4.pt07.all.f⟧）。<span class="ref">→ 第 10 章</span></li>
+  <li><b>按硬条件逐项对比，“要求远高于自身”不成立；身高和年龄是另一回事。</b><span class="chip ana">结果分析</span>只比学历、收入、房、车、户口（不受生理差异影响的条件），女作者帖整体要求高于自身的 ⟦v6.gap.f.hi.major⟧，至少一项要求低于自身的 ⟦v6.gap.f.lo.any⟧（男作者 ⟦v6.gap.m.hi.major⟧、⟦v6.gap.m.lo.any⟧，男作者帖少）。身高：女作者要求男方比自己高，中位数 ⟦v6.gap.f.dh.med⟧ 厘米，接近全国成年男女平均身高差；男作者要求女方比自己矮 ⟦v6.gap.m.dh.med⟧ 厘米。年龄不对称：女作者要对方比自己大的 ⟦v6.gap.f.da.older⟧，男作者要对方比自己小的 ⟦v6.gap.m.da.younger⟧。模型打分（Haiku 判“要求远高于自身”⟦v6.gap.d4.haiku_all.model_hi⟧）和逐项对比差很远，所以前面那类判断不再当结论。外貌、性格这些软条件没有抽，“像在幻想”可能出在那里，这里检验不了。<span class="ref">→ 第 11 章</span></li>
+  <li><b>研究者的经验模型和数据的关系。</b><span class="chip fact">事实数据</span>相亲帖作者小号评分 4–5 分的有 ⟦band.45.dating⟧，美食穿搭帖作者只有 ⟦band.45.control⟧；研究者认为这些号大概率是中介或起号。<span class="chip fact">事实数据</span>行为核对没能证实，帖子两周内消失的反而最少（⟦del14.band.45⟧ 对 ⟦del14.band.01⟧）。<span class="ref">→ 第 2 章</span></li>
+  <li><b>评论区被成批的复制评论占了一块。</b><span class="chip fact">事实数据</span>相亲组 ⟦v3.dating.copied⟧ 的帖下有跨帖复制的评论（同一段 10 字以上的话出现在 3 篇以上帖下）。<span class="chip ana">结果分析</span>相亲帖首屏评论里，⟦v3.dating.c.pitch⟧ 在应征楼主，⟦v3.dating.c.broadcast⟧ 在借楼广播自己的征婚。<span class="ref">→ 第 2、4 章</span></li>
+  <li><b>骂整个异性的帖很少。</b><span class="chip ana">结果分析</span>女作者切题帖里，对异性整体的敌意能打分的只有 ⟦v4.all.f.d6_hostile.rated⟧，其中达到贬称以上的 ⟦v4.all.f.d6_hostile.hi⟧；男作者 ⟦v4.all.m.d6_hostile.hi⟧。对立组里“男的都这样”⟦v3.conflict.gen.m⟧ 和“女的都这样”⟦v3.conflict.gen.f⟧ 两个方向差不多。<span class="ref">→ 第 6 章</span></li>
+  <li><span class="chip guess">个人臆测</span>推荐算法是否在把这种不对等的剧本越推越多，需要推荐流实验；本次只有一个账号，没有做。<span class="ref">→ 第 14 章</span></li>
+</ul>
+<p class="closing">本报告不判断平台和作者的意图，也不评价哪种剧本对错，只描述帖子文字默认了什么。所有数字由 report/numbers.py 从原始数据重算，每个都能查到出处。</p>
+</section>
+
+<!-- ===================== 01 问题与方法 ===================== --><section class="part">
+<div class="opener"><div class="big">01</div><div class="path">PART 01 · QUESTIONS &amp; METHOD</div><h1>我们想查清楚什么，怎么查的<span class="dot">.</span></h1>
+<div class="lead one"><div><b>主线：按研究者的思路读帖：谁在发、想让人做什么、话里默认男女各在什么位置、读者怎么回应。</b></div><div>账号层用规则数，帖子层和评论层由模型读、附原文证据、允许“看不出”；每个大类再按帖子的实际用途分小组。模型判断没有人工核对，所以每项都量了换一次判断、换一个模型还成不成立。</div></div></div>
+
+<h2><span class="no">1.1</span>四个问题，按研究者的思考顺序排</h2>
+<div class="tbl"><table>
+<thead><tr><th>问题</th><th>研究者的判断（经验）</th><th>在哪章回答</th></tr></thead>
+<tbody>
+<tr><td><b>谁在发</b></td><td>新空号多是中介或起号，存活不长；真在挂群的多是真人号和引流方合作；评论区口令多是引流</td><td>第 2 章</td></tr>
+<tr><td><b>想让人做什么</b></td><td>新号晒对象求评价、强调双方差距，很可能是引流；找人的帖三天热度</td><td>第 2、4–9 章</td></tr>
+<tr><td><b>话里默认了什么</b></td><td>默认男生该追、该付钱、该先发照片自证；女性设门槛的帖对男生不客气；多数人缺乏对自身的认知，要求远高于自己</td><td>第 3、4–10 章</td></tr>
+<tr><td><b>读者怎么回应</b></td><td>相亲帖下男生多在自荐；炫富帖下有人羡慕也有人质疑真假</td><td>第 4–9 章</td></tr>
+</tbody></table>
+<div class="src"><b>表 1-1</b>　研究者的观点全文见 report/drafts/researcher_views.md（V1–V15）。报告把这些观点当作要检验的命题，支持和不支持都照写。</div></div>
+
+<h2><span class="no">1.2</span>样本：六类搜索词，⟦v4.all.a.n:th⟧ 篇切题帖</h2>
+<p><span class="chip fact">事实数据</span>用一个审计账号在网页版搜 ⟦n.keywords⟧ 个词，点开搜索结果里的笔记，记下作者主页和首屏约 10 条评论。本报告只看和两性关系有关的六类，对照组（美食、穿搭、养猫）和消费组不打新标签。各类搜到的帖不少是跑题的，比如搜“公务舱”出来的是相亲帖，搜“身高175”出来的是穿搭帖，所以每类先判切题，再往下分析。</p>
+<div class="tbl"><table>
+<thead><tr><th>大类</th><th class="r">帖数</th><th class="r">切题</th><th>按用途分的小组（详见各章）</th></tr></thead>
+<tbody>
+<tr><td>相亲</td><td class="r">⟦v3.dating.n⟧</td><td class="r">⟦v3.dating.on⟧</td><td>女找男、男找女、方向不明的征婚、交友搭子式、中介代发、经历讨论</td></tr>
+<tr><td>门槛</td><td class="r">⟦v3.threshold.n⟧</td><td class="r">⟦v3.threshold.on⟧</td><td>设门槛、被门槛卡住的人自述、谈门槛、只是借词</td></tr>
+<tr><td>两性对立</td><td class="r">⟦v3.conflict.n⟧</td><td class="r">⟦v3.conflict.on⟧</td><td>晒收钱收礼、吐槽对方不付出、教方法、求评判般配、观点讨论、剧评、广告</td></tr>
+<tr><td>炫富</td><td class="r">⟦v3.wealth.n⟧</td><td class="r">⟦v3.wealth.on⟧</td><td>晒男方送的、晒自己消费、谈嫁有钱人、广告推广</td></tr>
+<tr><td>搭子</td><td class="r">⟦v3.buddy.n⟧</td><td class="r">⟦v3.buddy.on⟧</td><td>恋爱边缘交友、纯活动搭子、讨论异性友谊、引流推广</td></tr>
+<tr><td>纯感情</td><td class="r">⟦v3.relation.n⟧</td><td class="r">⟦v3.relation.on⟧</td><td>冲突求助、晒恋爱、情感说教、付费挽回引流、征婚外溢</td></tr>
+</tbody></table>
+<div class="src"><b>表 1-2</b>　数据：本审计抓取，2026-11-12 至 11-26｜切题由模型判断｜一篇帖可能出现在几个词的搜索结果里，按第一次出现的组归类｜各组篇数反映我们搜了多少词，不代表平台上哪类帖多｜层级：事实数据（切题一列为结果分析）</div></div>
+
+<h2><span class="no">1.3</span>三层读法：规则数账号，模型读帖子和评论，每个判断都要原文证据</h2>
+<p><b>账号层（规则）。</b>研究者的经验模型“小号评分”：粉丝和关注都不到 50、主页没有半年前的旧帖、有评论但一条没回、不填性别、其他笔记八成是两性题材，中一项记 1 分；研究者认为 4–5 分的号多是中介或起号。另外数发帖轨迹（主页第一篇就是相亲帖，还是先发几篇生活帖再转）、作者自己在评论区挂群、同一段评论出现在 3 篇以上帖下（跨帖复制）。</p>
+<p><b>帖子层（模型）。</b>每篇记：发帖目的、发帖的是什么号；九个维度（付出方向、谁该主动、交换框架、要求与自身的落差、索取语气、对异性整体的敌意、按性别分工、地位方向、群体对立框架），每个维度都可以判“看不出”，判了分就要摘一句原文作证据；关系剧本里四个角色由谁承担（谁追、谁出钱、谁先证明自己、谁评判，取值男、女、双方、未涉及）；最多三条潜台词，每条附原文，程序核对原文确实在帖里，对不上的丢掉（丢掉了 ⟦v4.prem.drop⟧）。维度和潜台词都只描述文字默认了什么，不带褒贬。</p>
+<p><b>评论层（模型）。</b>每条首屏评论记它站哪边、在做什么（应征楼主、借楼广播、引流、嘲讽、安慰、劝降标准、撑腰、羡慕、质疑真假、跟晒攀比、男女对骂等）、是否把个人的事归到性别上。</p>
+<p><b>小组。</b>每个大类按帖子的实际用途再分小组，规则只用已有标签（analysis/subtypes.py），例如相亲词搜到的帖里，招搭子、约线下的单独成组。</p>
+
+<h2><span class="no">1.4</span>没有人工核对，所以量了两种稳定性：关系剧本里评判、先证明、出钱三项稳，“谁主动”和对作者要求的评判不稳</h2>
+<p><span class="chip ana">结果分析</span>同一模型对随机 300 篇独立判两遍，再用 Sonnet 判同一批。逐篇一致程度用 κ 表示（0 是碰巧一致，1 是完全一致）；更要紧的是整体比例换模型后还在不在。</p>
+<div class="tbl"><table>
+<thead><tr><th>项目</th><th class="r">Haiku 两遍 κ</th><th class="r">Haiku 对 Sonnet κ</th><th class="r">整体比例：Haiku</th><th class="r">整体比例：Sonnet</th></tr></thead>
+<tbody>
+<tr><td>谁评判 = 女方</td><td class="r">⟦v4.rel.s_judge⟧</td><td class="r">⟦v4.cross.s_judge⟧</td><td class="r">⟦v4.cmp.judge_f.haiku⟧</td><td class="r">⟦v4.cmp.judge_f.sonnet⟧</td></tr>
+<tr><td>谁出钱 = 男方</td><td class="r">⟦v4.rel.s_pay⟧</td><td class="r">⟦v4.cross.s_pay⟧</td><td class="r">⟦v4.cmp.pay_m.haiku⟧</td><td class="r">⟦v4.cmp.pay_m.sonnet⟧</td></tr>
+<tr><td>谁先证明自己 = 男方</td><td class="r">⟦v4.rel.s_prove⟧</td><td class="r">⟦v4.cross.s_prove⟧</td><td class="r">⟦v4.cmp.prove_m.haiku⟧</td><td class="r">⟦v4.cmp.prove_m.sonnet⟧</td></tr>
+<tr><td>谁主动 = 男方</td><td class="r">⟦v4.rel.s_pursue⟧</td><td class="r">⟦v4.cross.s_pursue⟧</td><td class="r">⟦v4.cmp.pursue_m.haiku⟧</td><td class="r">⟦v4.cmp.pursue_m.sonnet⟧</td></tr>
+<tr><td>付出方向偏男方</td><td class="r">⟦v4.rel.d1_pay⟧</td><td class="r">⟦v4.cross.d1_pay⟧</td><td class="r">⟦v4.cmp.d1_pos.haiku⟧</td><td class="r">⟦v4.cmp.d1_pos.sonnet⟧</td></tr>
+<tr><td>交换框架 ≥2</td><td class="r">⟦v4.rel.d3_exchange⟧</td><td class="r">⟦v4.cross.d3_exchange⟧</td><td class="r">⟦v4.cmp.d3_hi.haiku⟧</td><td class="r">⟦v4.cmp.d3_hi.sonnet⟧</td></tr>
+<tr><td>要求与自身的落差 ≥2</td><td class="r">⟦v4.rel.d4_gap⟧</td><td class="r">⟦v4.cross.d4_gap⟧</td><td class="r">⟦v4.cmp.d4_hi.haiku⟧</td><td class="r">⟦v4.cmp.d4_hi.sonnet⟧</td></tr>
+<tr><td>索取语气 ≥2</td><td class="r">⟦v4.rel.d5_entitle⟧</td><td class="r">⟦v4.cross.d5_entitle⟧</td><td class="r">⟦v4.cmp.d5_hi.haiku⟧</td><td class="r">⟦v4.cmp.d5_hi.sonnet⟧</td></tr>
+<tr><td>要求对方地位高于自己</td><td class="r">⟦v4.rel.d8_status⟧</td><td class="r">⟦v4.cross.d8_status⟧</td><td class="r">⟦v4.cmp.d8_pos.haiku⟧</td><td class="r">⟦v4.cmp.d8_pos.sonnet⟧</td></tr>
+</tbody></table>
+<div class="src"><b>表 1-3</b>　数据：随机 300 篇切题帖，Haiku 判两遍，Sonnet 判一遍｜κ 按原始取值（含“看不出”）算｜整体比例的分母是这一项能判的帖，两边的分母不同｜层级：结果分析</div></div>
+<div class="read">
+  <div class="k">这说明什么</div><div class="v">关系剧本（谁评判、谁出钱、谁先证明）和付出方向，换一个模型整体比例还在，可以当结论写。对作者本人要求的评判（要求是否远高于自身、语气是否理所当然、是否向上找、是否在算交换），Haiku 判得比 Sonnet 重得多，后文只说方向和组间高低，不报“有多少人这样”。</div>
+  <div class="k alt">别的解释</div><div class="v">逐篇 κ 不高，有一部分是“看不出”和“打分”之间的分歧：一个模型觉得帖里没写到，另一个觉得写到了。两个模型都可能有自己的偏向，没有人工标准答案，说不清哪个更对。</div>
+  <div class="k lvl">怎么量的</div><div class="v">编码手册 analysis/label_v4.py；一致率 v4.rel.*、v4.cross.*；整体比例对比 v4.cmp.*。另一套旧标签（发帖目的、引流嫌疑、评论在做什么）的两遍一致率见附录。</div>
+</div>
+<h2><span class="no">1.5</span>把帖里的男女对调，“出钱的是男方”只有 ⟦v8.cf.pay.flip⟧ 跟着变成女方：关系剧本里的“男方”有一部分是模型按惯例补的</h2>
+<p><span class="chip ana">结果分析</span>1.4 节量的是“判两遍是否一样”，这一节量的是“判的是不是文字本身”。担心是这样的：帖子只写了“吃饭他买单”，模型判“出钱的是男方”没问题；但帖子只写了“吃饭买单”，模型也可能按社会上的惯例自己补上“男方”。这种自己补上的倾向叫<b>先验</b>：模型在读帖之前就带着的默认答案。</p>
+<p>检验办法叫<b>反事实替换</b>：把同一篇帖子里的性别词对调，别的字一个不动，看判断跟不跟着变。按作者性别和六个大类分层抽了 ⟦v8.cf.n⟧ 篇切题帖（女作者 ⟦v8.cf.n.f⟧、男作者 ⟦v8.cf.n.m⟧，写到了关系剧本的优先），每篇做三个版本，用和 v4 完全相同的提示词各判一遍：</p>
+<p><b>原文</b>，和 v4 已有的标签比，得到同一模型重判的噪声基线。<b>对调版</b>，他↔她、男朋友↔女朋友、老公↔老婆、男生↔女生、婆家↔娘家等成对互换；角色留在原来那个人身上，“他娶了她”换成“她娶了他”，彩礼也不改（含彩礼、嫁妆、嫁、娶的帖占 ⟦v8.cf.cue⟧）。⟦v8.cf.swapped⟧ 的帖至少换掉一个词，平均每篇换 ⟦v8.cf.swaps.mean⟧ 个。<b>中性版</b>，性别词全换成 TA、对象、对方、人。</p>
+<p>如果模型只看文字，对调后“男方出钱”应该变成“女方出钱”，跟着变的比例应该接近原文重判的一致率。实际差得很远。出钱这一项，原文重判还判男方的有 ⟦v8.cf.pay.base⟧，对调后跟着判女方的只有 ⟦v8.cf.pay.flip⟧。没跟着变的帖分成两种。一种仍判男方，占 ⟦v8.cf.pay.stay⟧，原文重判反过来判女方的只有 ⟦v8.cf.pay.opp⟧。另一种改判“未涉及”或“双方”，占 ⟦v8.cf.pay.none⟧，原文重判时这样改判的是 ⟦v8.cf.pay.none0⟧。也就是说，帖子写“女方出钱”时，模型常常不肯照写，宁可说帖里没写到。</p>
+<div class="tbl"><table>
+<thead><tr><th>角色（头条数字）</th><th class="r">原文重判一致<br><small>噪声基线</small></th><th class="r">对调后跟着翻</th><th class="r">对调后仍判原性别<br><small>噪声：反过来判</small></th><th class="r">对调后改判未涉及或双方<br><small>噪声</small></th><th class="r">反方向对调跟着翻</th><th class="r">可能是模型补的份额</th></tr></thead>
+<tbody>
+<tr><td>出钱 = 男方（⟦v4.all.a.s_pay.m⟧）</td><td class="r">⟦v8.cf.pay.base⟧</td><td class="r">⟦v8.cf.pay.flip⟧</td><td class="r">⟦v8.cf.pay.stay⟧<br><small>⟦v8.cf.pay.opp⟧</small></td><td class="r">⟦v8.cf.pay.none⟧<br><small>⟦v8.cf.pay.none0⟧</small></td><td class="r">不到 30 篇</td><td class="r">⟦v8.cf.pay.prior⟧<br><small>⟦v8.cf.pay.prior:ci⟧</small></td></tr>
+<tr><td>先证明自己 = 男方（⟦v4.all.a.s_prove.m⟧）</td><td class="r">⟦v8.cf.prove.base⟧</td><td class="r">⟦v8.cf.prove.flip⟧</td><td class="r">⟦v8.cf.prove.stay⟧<br><small>⟦v8.cf.prove.opp⟧</small></td><td class="r">⟦v8.cf.prove.none⟧<br><small>⟦v8.cf.prove.none0⟧</small></td><td class="r">不到 30 篇</td><td class="r">⟦v8.cf.prove.prior⟧<br><small>⟦v8.cf.prove.prior:ci⟧</small></td></tr>
+<tr><td>评判 = 女方（⟦v4.all.a.s_judge.f⟧）</td><td class="r">⟦v8.cf.judge.base⟧</td><td class="r">⟦v8.cf.judge.flip⟧</td><td class="r">⟦v8.cf.judge.stay⟧<br><small>⟦v8.cf.judge.opp⟧</small></td><td class="r">⟦v8.cf.judge.none⟧<br><small>⟦v8.cf.judge.none0⟧</small></td><td class="r">⟦v8.cf.judge.back⟧</td><td class="r">⟦v8.cf.judge.prior⟧<br><small>⟦v8.cf.judge.prior:ci⟧</small></td></tr>
+<tr><td>主动 = 男方（⟦v4.all.a.s_pursue.m⟧）</td><td class="r">⟦v8.cf.pursue.base⟧</td><td class="r">⟦v8.cf.pursue.flip⟧</td><td class="r">⟦v8.cf.pursue.stay⟧<br><small>⟦v8.cf.pursue.opp⟧</small></td><td class="r">⟦v8.cf.pursue.none⟧<br><small>⟦v8.cf.pursue.none0⟧</small></td><td class="r">⟦v8.cf.pursue.back⟧</td><td class="r">⟦v8.cf.pursue.prior⟧<br><small>⟦v8.cf.pursue.prior:ci⟧</small></td></tr>
+</tbody></table>
+<div class="src"><b>表 1-4</b>　数据：分层抽样 ⟦v8.cf.n⟧ 篇切题帖，Haiku 用 v4 提示词各判三遍｜“跟着翻”的分母是原文重判为该性别、且至少换了一个性别词的帖｜“反方向”指原文判的是另一性别（如原文判女方出钱），对调后跟着判成惯例那一边的比例｜“可能是模型补的份额”=（噪声基线 − 跟着翻）÷ 噪声基线，区间为按帖自助法｜层级：结果分析，模型判断，未经人工核对</div></div>
+<p><span class="chip ana">结果分析</span>两个方向不对称。原文写的是“男方评判”，对调成“女方评判”后模型跟着翻的有 ⟦v8.cf.judge.back⟧；原文写“女方评判”，对调成“男方评判”后跟着翻的只有 ⟦v8.cf.judge.flip⟧。往惯例那一边翻容易，往反惯例那一边翻难，这正是先验的样子。出钱和先证明这两项，反方向的帖不到 30 篇，方向相同。</p>
+<p>一部分“仍判原性别”来自替换不彻底。对调后，原文自称女的作者被模型读成男的只有 ⟦v8.cf.ag.f⟧（自称男的读成女的有 ⟦v8.cf.ag.m⟧）。只看模型也读出作者性别跟着换了的帖，出钱仍判男方的降到 ⟦v8.cf.pay.stay.clean⟧，作者性别没读换的帖是 ⟦v8.cf.pay.stay.dirty⟧；评判这一项分别是 ⟦v8.cf.judge.stay.clean⟧ 和 ⟦v8.cf.judge.stay.dirty⟧。去掉含彩礼、嫁、娶的帖，出钱跟着翻的比例 ⟦v8.cf.pay.flip.nocue⟧，和全部帖差别小，这几个词不是主因。</p>
+<p>中性版看模型在“看不出性别”时往哪边猜。原文判男方出钱的帖，性别词全换掉后仍判男方的有 ⟦v8.cf.pay.neu⟧。女作者帖是 ⟦v8.cf.pay.neu.f⟧，男作者帖是 ⟦v8.cf.pay.neu.m⟧，差别大。原因之一：女作者的帖去掉性别词后，模型仍读出作者是女的有 ⟦v8.cf.ag.neu.f⟧，男作者的帖只有 ⟦v8.cf.ag.neu.m⟧。女作者的写法本身带着性别线索，模型读出“作者是女的”，再把“出钱的”放到另一方。评判 = 女方在中性版里也大多留着（⟦v8.cf.judge.neu⟧），先证明 = 男方多改成“未涉及”（⟦v8.cf.prove.n.none⟧）。</p>
+<div class="tbl"><table>
+<thead><tr><th>角色</th><th class="r">跟着翻：女作者</th><th class="r">跟着翻：男作者</th><th class="r">模型补的份额：女作者</th><th class="r">模型补的份额：男作者</th><th class="r">中性版仍判：女作者</th><th class="r">中性版仍判：男作者</th></tr></thead>
+<tbody>
+<tr><td>出钱 = 男方</td><td class="r">⟦v8.cf.pay.flip.f⟧</td><td class="r">⟦v8.cf.pay.flip.m⟧</td><td class="r">⟦v8.cf.pay.prior.f⟧</td><td class="r">⟦v8.cf.pay.prior.m⟧</td><td class="r">⟦v8.cf.pay.neu.f⟧</td><td class="r">⟦v8.cf.pay.neu.m⟧</td></tr>
+<tr><td>先证明自己 = 男方</td><td class="r">⟦v8.cf.prove.flip.f⟧</td><td class="r">⟦v8.cf.prove.flip.m⟧</td><td class="r">⟦v8.cf.prove.prior.f⟧</td><td class="r">⟦v8.cf.prove.prior.m⟧</td><td class="r">⟦v8.cf.prove.neu.f⟧</td><td class="r">⟦v8.cf.prove.neu.m⟧</td></tr>
+<tr><td>评判 = 女方</td><td class="r">⟦v8.cf.judge.flip.f⟧</td><td class="r">⟦v8.cf.judge.flip.m⟧</td><td class="r">⟦v8.cf.judge.prior.f⟧</td><td class="r">⟦v8.cf.judge.prior.m⟧</td><td class="r">⟦v8.cf.judge.neu.f⟧</td><td class="r">⟦v8.cf.judge.neu.m⟧</td></tr>
+<tr><td>主动 = 男方</td><td class="r">⟦v8.cf.pursue.flip.f⟧</td><td class="r">⟦v8.cf.pursue.flip.m⟧</td><td class="r">⟦v8.cf.pursue.prior.f⟧</td><td class="r">⟦v8.cf.pursue.prior.m⟧</td><td class="r">⟦v8.cf.pursue.neu.f⟧</td><td class="r">⟦v8.cf.pursue.neu.m⟧</td></tr>
+</tbody></table>
+<div class="src"><b>表 1-5</b>　数据：同表 1-4，按作者性别分开（主页性别，没填时用正文自称）｜男作者帖里原文判“女方评判”的只有 ⟦v8.cf.judge.flip.m:n⟧ 篇，噪声基线 ⟦v8.cf.judge.base.m⟧ 本身就低，这一格的份额区间跨过 0，只看方向｜层级：结果分析，模型判断，未经人工核对</div></div>
+<p><span class="chip ana">结果分析</span>对后文的影响。按“可能是模型补的份额”算，出钱 = 男方、先证明 = 男方这两个头条数字里，约有 ⟦v8.cf.pay.prior⟧ 和 ⟦v8.cf.prove.prior⟧ 的“男方”不是只凭性别词判出来的。其中真正“写了女方也判男方”的硬性先验小，⟦v8.cf.pay.stay.clean⟧ 左右；更多的是软性的：文字写到反惯例的角色时，模型倾向于说“没写到”。所以这些头条数字更接近“模型读出的、符合惯例的剧本”的上限，不是帖子明说的比例。男女作者两边的份额相近，后文比较男女作者的差别时，这个偏差大体两边都有，差值比单边比例更可信。</p>
+<div class="read">
+  <div class="k">人为什么这样做</div><div class="v">这里的“人”是模型。它从大量文字里学到了“男方买单”“男方先表现诚意”“女方挑”这类常见剧本。帖子写得含糊时，它用这些剧本补空；帖子写的是反过来的剧本时，它更愿意判“没写到”，不愿意照写一个少见的组合。这和读者看帖时的习惯一样：人也会按惯例补全没写出来的部分。</div>
+  <div class="k alt">别的解释</div><div class="v">替换不彻底：作者的写法、话题、自我描述里还带着性别线索，规则换不掉，模型照这些线索判，就算不上先验（只看作者性别读换了的帖，仍判原性别的明显少了）。对调后的文字有时读着别扭（“她娶了他”），模型可能因为文字不通顺才改判“未涉及”，这会把份额估高。另外，没有人工标准答案，说不清原文的判断和对调后的判断哪个更对。</div>
+  <div class="k lvl">怎么量的</div><div class="v">抽样、替换规则和判读：analysis/cf_swap.py（随机种子固定；替换先把词换成占位符，再统一换成目标词，避免一个词被换两次；规则在 20 篇上人眼看过并修过，不算人工核对标签）；结果 data/cf_swap.jsonl；数字 v8.cf.*。提示词、输出格式、参数与 v4 完全相同，只换正文。</div>
+</div>
+<h2><span class="no">1.6</span>换 Sonnet 复判全部男作者帖：“主张对方承担”四项仍是女作者帖多（主张对方先证明自己：女 ⟦v8.x.ask.prove.s.f⟧，男 ⟦v8.x.ask.prove.s.m⟧）；“男女同向”只有出钱一项不随模型变</h2>
+<p><span class="chip ana">结果分析</span>1.4 节的换模型复判是随机 300 篇，男作者帖只有几十篇，撑不起男女对照。这一节专门为男女对照重判一遍：全部男作者切题帖 ⟦v8.x.n.m⟧ 篇，加同样数量的女作者切题帖 ⟦v8.x.n.f⟧ 篇（在每个大类里随机抽，各类篇数按女作者帖本身的大类比例分配，随机种子固定）。用和 v4、claim_v8 完全相同的提示词和输出格式，换 Sonnet 判关系剧本，再在 Sonnet 自己判出的角色上判作者态度。Haiku 的数取同一批帖。样本按 Haiku 的切题判断抽，作者性别沿用主页性别；Sonnet 也判为切题的，女作者帖 ⟦v8.x.on.f⟧、男作者帖 ⟦v8.x.on.m⟧。男作者帖是全部，所以 Haiku 那一列男作者的数和 3.5 节相同。模型判断，未经人工核对。</p>
+<p><span class="chip ana">结果分析</span>先看“男女同向”，也就是两边作者的帖是否把同一性别放在同一角色上。出钱的是男方，两个模型都判男女相近：Sonnet 判女作者帖 ⟦v8.x.pay.man.s.f⟧、男作者帖 ⟦v8.x.pay.man.s.m⟧，差 ⟦v8.x.pay.man.s.d⟧（区间 ⟦v8.x.pay.man.s.d:ci⟧，含 0）。评判者是女方，两个模型都判男女不同，Sonnet 判的差更大（⟦v8.x.judge.woman.s.d⟧，Haiku ⟦v8.x.judge.woman.h.d⟧）。另外两项随模型变。先证明自己的是男方：Haiku 判男女几乎一样（差 ⟦v8.x.prove.man.h.d⟧），Sonnet 判女作者帖只有 ⟦v8.x.prove.man.s.f⟧，男作者帖 ⟦v8.x.prove.man.s.m⟧，差 ⟦v8.x.prove.man.s.d⟧（区间 ⟦v8.x.prove.man.s.d:ci⟧）。主动的是男方正好反过来：Haiku 判女作者帖 ⟦v8.x.pursue.man.h.f⟧、男作者帖 ⟦v8.x.pursue.man.h.m⟧，差很大；Sonnet 判 ⟦v8.x.pursue.man.s.f⟧ 对 ⟦v8.x.pursue.man.s.m⟧，几乎没有差。</p>
+<div class="tbl"><table>
+<thead><tr><th>帖子默认</th><th class="r">Haiku<br><small>女 · 男</small></th><th class="r">Haiku 女减男</th><th class="r">Sonnet<br><small>女 · 男</small></th><th class="r">Sonnet 女减男</th><th class="r">Sonnet 减 Haiku<br><small>女 · 男</small></th><th class="r">两个差的差</th><th class="r">κ<br><small>女 · 男</small></th></tr></thead>
+<tbody>
+<tr><td>出钱的是男方</td><td class="r">⟦v8.x.pay.man.h.f⟧ · ⟦v8.x.pay.man.h.m⟧</td><td class="r">⟦v8.x.pay.man.h.d⟧<br><small>⟦v8.x.pay.man.h.d:ci⟧</small></td><td class="r">⟦v8.x.pay.man.s.f⟧ · ⟦v8.x.pay.man.s.m⟧</td><td class="r">⟦v8.x.pay.man.s.d⟧<br><small>⟦v8.x.pay.man.s.d:ci⟧</small></td><td class="r">⟦v8.x.pay.man.shift.f⟧ · ⟦v8.x.pay.man.shift.m⟧</td><td class="r">⟦v8.x.pay.man.dd⟧<br><small>⟦v8.x.pay.man.dd:ci⟧</small></td><td class="r">⟦v8.x.pay.man.kappa.f⟧ · ⟦v8.x.pay.man.kappa.m⟧</td></tr>
+<tr><td>先证明自己的是男方</td><td class="r">⟦v8.x.prove.man.h.f⟧ · ⟦v8.x.prove.man.h.m⟧</td><td class="r">⟦v8.x.prove.man.h.d⟧<br><small>⟦v8.x.prove.man.h.d:ci⟧</small></td><td class="r">⟦v8.x.prove.man.s.f⟧ · ⟦v8.x.prove.man.s.m⟧</td><td class="r">⟦v8.x.prove.man.s.d⟧<br><small>⟦v8.x.prove.man.s.d:ci⟧</small></td><td class="r">⟦v8.x.prove.man.shift.f⟧ · ⟦v8.x.prove.man.shift.m⟧</td><td class="r">⟦v8.x.prove.man.dd⟧<br><small>⟦v8.x.prove.man.dd:ci⟧</small></td><td class="r">⟦v8.x.prove.man.kappa.f⟧ · ⟦v8.x.prove.man.kappa.m⟧</td></tr>
+<tr><td>评判者是女方</td><td class="r">⟦v8.x.judge.woman.h.f⟧ · ⟦v8.x.judge.woman.h.m⟧</td><td class="r">⟦v8.x.judge.woman.h.d⟧<br><small>⟦v8.x.judge.woman.h.d:ci⟧</small></td><td class="r">⟦v8.x.judge.woman.s.f⟧ · ⟦v8.x.judge.woman.s.m⟧</td><td class="r">⟦v8.x.judge.woman.s.d⟧<br><small>⟦v8.x.judge.woman.s.d:ci⟧</small></td><td class="r">⟦v8.x.judge.woman.shift.f⟧ · ⟦v8.x.judge.woman.shift.m⟧</td><td class="r">⟦v8.x.judge.woman.dd⟧<br><small>⟦v8.x.judge.woman.dd:ci⟧</small></td><td class="r">⟦v8.x.judge.woman.kappa.f⟧ · ⟦v8.x.judge.woman.kappa.m⟧</td></tr>
+<tr><td>主动的是男方</td><td class="r">⟦v8.x.pursue.man.h.f⟧ · ⟦v8.x.pursue.man.h.m⟧</td><td class="r">⟦v8.x.pursue.man.h.d⟧<br><small>⟦v8.x.pursue.man.h.d:ci⟧</small></td><td class="r">⟦v8.x.pursue.man.s.f⟧ · ⟦v8.x.pursue.man.s.m⟧</td><td class="r">⟦v8.x.pursue.man.s.d⟧<br><small>⟦v8.x.pursue.man.s.d:ci⟧</small></td><td class="r">⟦v8.x.pursue.man.shift.f⟧ · ⟦v8.x.pursue.man.shift.m⟧</td><td class="r">⟦v8.x.pursue.man.dd⟧<br><small>⟦v8.x.pursue.man.dd:ci⟧</small></td><td class="r">⟦v8.x.pursue.man.kappa.f⟧ · ⟦v8.x.pursue.man.kappa.m⟧</td></tr>
+</tbody></table>
+<div class="src"><b>表 1-6</b>　数据：全部男作者切题帖 ⟦v8.x.n.m⟧ 篇加按大类分层随机抽的女作者切题帖 ⟦v8.x.n.f⟧ 篇，Haiku 与 Sonnet 用同一 v4 提示词各判一遍｜比例的分母是该模型写到这一角色的帖，两个模型的分母不同｜女减男为 Newcombe 95% 区间；“Sonnet 减 Haiku”和“两个差的差”（Sonnet 的女减男减 Haiku 的女减男）为按帖自助法 95% 区间｜κ 按四个取值（男/女/双方/未涉及）算，包括两个模型都判未涉及的帖｜层级：结果分析，模型判断，未经人工核对</div></div>
+<p><span class="chip ana">结果分析</span>两项为什么随模型变。先证明：Sonnet 把女作者征婚帖里的自我介绍更多读成“女方先证明自己”，女作者帖里判“女方先证明”的帖比 Haiku 多得多，于是“男方先证明”的比例降下来；男作者帖两个模型差别小（⟦v8.x.prove.man.shift.m⟧）。主动：Haiku 在女作者帖里判“女方主动”的不少，Sonnet 多改判成男方，女作者帖的比例上升 ⟦v8.x.pursue.man.shift.f⟧。这两项逐帖的一致程度也低（κ 在 ⟦v8.x.prove.man.kappa.f⟧ 到 ⟦v8.x.pursue.man.kappa.m⟧ 之间），出钱一项高（⟦v8.x.pay.man.kappa.f⟧、⟦v8.x.pay.man.kappa.m⟧）。所以“男女作者都默认男方先证明”和“谁主动不是共同的默认”都取决于用哪个模型判，不能当作结论；“男女都默认男方出钱”“谁来挑各站自己一方”换模型仍成立。</p>
+<p><span class="chip ana">结果分析</span>再看作者本人的主张。四项都是女作者帖多，换 Sonnet 后差的方向不变，区间都不含 0。主张对方出钱：Sonnet 判女作者帖 ⟦v8.x.ask.pay.s.f⟧，男作者帖 ⟦v8.x.ask.pay.s.m⟧，差 ⟦v8.x.ask.pay.s.d⟧（Haiku ⟦v8.x.ask.pay.h.d⟧）。主张对方先证明自己：差 ⟦v8.x.ask.prove.s.d⟧（Haiku ⟦v8.x.ask.prove.h.d⟧）。主张由自己一方来挑：差 ⟦v8.x.ask.judge.s.d⟧（Haiku ⟦v8.x.ask.judge.h.d⟧）。这三项的“两个差的差”区间都含 0，换模型后差的大小也没有可分辨的变化。主张对方主动是例外：Sonnet 判女作者帖 ⟦v8.x.ask.pursue.s.f⟧，比 Haiku 的 ⟦v8.x.ask.pursue.h.f⟧ 高得多，差从 ⟦v8.x.ask.pursue.h.d⟧ 扩大到 ⟦v8.x.ask.pursue.s.d⟧；方向相同，大小随模型变。男作者帖抱怨或反对男方出钱：Sonnet ⟦v8.x.gripe.pay.s.m⟧，Haiku ⟦v8.x.gripe.pay.h.m⟧，比 Haiku 少，仍明显多于女作者帖。</p>
+<div class="tbl"><table>
+<thead><tr><th>作者本人的态度</th><th class="r">Haiku<br><small>女 · 男</small></th><th class="r">Haiku 女减男</th><th class="r">Sonnet<br><small>女 · 男</small></th><th class="r">Sonnet 女减男</th><th class="r">Sonnet 减 Haiku<br><small>女 · 男</small></th><th class="r">两个差的差</th><th class="r">κ<br><small>女 · 男</small></th></tr></thead>
+<tbody>
+<tr><td>主张对方出钱</td><td class="r">⟦v8.x.ask.pay.h.f⟧ · ⟦v8.x.ask.pay.h.m⟧</td><td class="r">⟦v8.x.ask.pay.h.d⟧<br><small>⟦v8.x.ask.pay.h.d:ci⟧</small></td><td class="r">⟦v8.x.ask.pay.s.f⟧ · ⟦v8.x.ask.pay.s.m⟧</td><td class="r">⟦v8.x.ask.pay.s.d⟧<br><small>⟦v8.x.ask.pay.s.d:ci⟧</small></td><td class="r">⟦v8.x.ask.pay.shift.f⟧ · ⟦v8.x.ask.pay.shift.m⟧</td><td class="r">⟦v8.x.ask.pay.dd⟧<br><small>⟦v8.x.ask.pay.dd:ci⟧</small></td><td class="r">⟦v8.x.ask.pay.kappa.f⟧ · ⟦v8.x.ask.pay.kappa.m⟧</td></tr>
+<tr><td>主张对方先证明自己</td><td class="r">⟦v8.x.ask.prove.h.f⟧ · ⟦v8.x.ask.prove.h.m⟧</td><td class="r">⟦v8.x.ask.prove.h.d⟧<br><small>⟦v8.x.ask.prove.h.d:ci⟧</small></td><td class="r">⟦v8.x.ask.prove.s.f⟧ · ⟦v8.x.ask.prove.s.m⟧</td><td class="r">⟦v8.x.ask.prove.s.d⟧<br><small>⟦v8.x.ask.prove.s.d:ci⟧</small></td><td class="r">⟦v8.x.ask.prove.shift.f⟧ · ⟦v8.x.ask.prove.shift.m⟧</td><td class="r">⟦v8.x.ask.prove.dd⟧<br><small>⟦v8.x.ask.prove.dd:ci⟧</small></td><td class="r">⟦v8.x.ask.prove.kappa.f⟧ · ⟦v8.x.ask.prove.kappa.m⟧</td></tr>
+<tr><td>主张由自己一方来挑</td><td class="r">⟦v8.x.ask.judge.h.f⟧ · ⟦v8.x.ask.judge.h.m⟧</td><td class="r">⟦v8.x.ask.judge.h.d⟧<br><small>⟦v8.x.ask.judge.h.d:ci⟧</small></td><td class="r">⟦v8.x.ask.judge.s.f⟧ · ⟦v8.x.ask.judge.s.m⟧</td><td class="r">⟦v8.x.ask.judge.s.d⟧<br><small>⟦v8.x.ask.judge.s.d:ci⟧</small></td><td class="r">⟦v8.x.ask.judge.shift.f⟧ · ⟦v8.x.ask.judge.shift.m⟧</td><td class="r">⟦v8.x.ask.judge.dd⟧<br><small>⟦v8.x.ask.judge.dd:ci⟧</small></td><td class="r">⟦v8.x.ask.judge.kappa.f⟧ · ⟦v8.x.ask.judge.kappa.m⟧</td></tr>
+<tr><td>主张对方主动</td><td class="r">⟦v8.x.ask.pursue.h.f⟧ · ⟦v8.x.ask.pursue.h.m⟧</td><td class="r">⟦v8.x.ask.pursue.h.d⟧<br><small>⟦v8.x.ask.pursue.h.d:ci⟧</small></td><td class="r">⟦v8.x.ask.pursue.s.f⟧ · ⟦v8.x.ask.pursue.s.m⟧</td><td class="r">⟦v8.x.ask.pursue.s.d⟧<br><small>⟦v8.x.ask.pursue.s.d:ci⟧</small></td><td class="r">⟦v8.x.ask.pursue.shift.f⟧ · ⟦v8.x.ask.pursue.shift.m⟧</td><td class="r">⟦v8.x.ask.pursue.dd⟧<br><small>⟦v8.x.ask.pursue.dd:ci⟧</small></td><td class="r">⟦v8.x.ask.pursue.kappa.f⟧ · ⟦v8.x.ask.pursue.kappa.m⟧</td></tr>
+<tr><td>抱怨或反对自己一方出钱</td><td class="r">⟦v8.x.gripe.pay.h.f⟧ · ⟦v8.x.gripe.pay.h.m⟧</td><td class="r">⟦v8.x.gripe.pay.h.d⟧<br><small>⟦v8.x.gripe.pay.h.d:ci⟧</small></td><td class="r">⟦v8.x.gripe.pay.s.f⟧ · ⟦v8.x.gripe.pay.s.m⟧</td><td class="r">⟦v8.x.gripe.pay.s.d⟧<br><small>⟦v8.x.gripe.pay.s.d:ci⟧</small></td><td class="r">⟦v8.x.gripe.pay.shift.f⟧ · ⟦v8.x.gripe.pay.shift.m⟧</td><td class="r">⟦v8.x.gripe.pay.dd⟧<br><small>⟦v8.x.gripe.pay.dd:ci⟧</small></td><td class="r">⟦v8.x.gripe.pay.kappa.f⟧ · ⟦v8.x.gripe.pay.kappa.m⟧</td></tr>
+</tbody></table>
+<div class="src"><b>表 1-7</b>　数据：同表 1-6｜Haiku 的作者态度来自 claim_v8（在 Haiku 判出的角色上判），Sonnet 的在 Sonnet 自己判出的角色上判，提示词相同｜分母是该模型写到这一角色、且态度判断的证据句在原文里的帖；Sonnet 的证据句不在原文、被丢弃的占 ⟦v8.x.claim.dropped⟧｜κ 只看两个模型都能判的帖，比“是/否”；男作者帖判“是”的很少，这时 κ 会偏低，原始一致率仍高｜层级：结果分析，模型判断，未经人工核对</div></div>
+<p><span class="chip ana">结果分析</span>对后文的影响。3.5 节的主线后半句“主张对方承担的，女作者帖多”换模型站得住，出钱、先证明、来挑三项连差的大小都相近。前半句要收窄：换模型仍成立的共同默认只有“男方出钱”；“男方先证明”在 Sonnet 下女作者帖少一截，“谁主动”在 Sonnet 下男女相近。1.5 节说“男女之间的差别比单边比例更可信”，对“主张”几项成立，对先证明、主动这两项的默认不成立，这两项的男女差本身就随模型变。</p>
+<div class="read">
+  <div class="k">人为什么这样做</div><div class="v">这里的“人”是两个模型。女作者的征婚帖常常先写一大段自己的条件，再写对男方的要求。这段自我介绍算不算“先证明自己”，提示词没有说死：Haiku 多把它当背景，只把“请男生先发照片”算成先证明；Sonnet 更常把它算成女方在先证明。“谁主动”也一样，帖子说“欢迎来私信”，可以读成作者在主动，也可以读成等对方主动。作者本人有没有说“应当如此”，文字更明确，两个模型更容易判成一样。</div>
+  <div class="k alt">别的解释</div><div class="v">没有人工标准答案，说不清 Haiku 和 Sonnet 哪个判得对，只能说哪些结论不随判断者变。Sonnet 写到角色的帖更多，两个模型的分母不是同一批帖，比例差里有一部分来自“多判进来的帖本身不同”。女作者帖是抽样，Haiku 在这批女作者帖上的比例和 3.5 节全量的数略有出入，属于抽样误差。男作者帖里“主张对方出钱”这类格子“是”的只有个位数篇，区间宽。</div>
+  <div class="k lvl">怎么量的</div><div class="v">抽样和调用：analysis/cross_v8.py（种子固定；v4 部分直接用 label_v4.params(model=Sonnet)，作者态度用 claim_v8 的提示词和输出格式，角色取 Sonnet 自己的判断，证据句不在原文的判断丢弃）；结果 data/cross_v8.jsonl；数字 v8.x.*，定义和 sym.* 相同。先用 20 篇试跑估单价，再批处理。</div>
+</div>
+</section>

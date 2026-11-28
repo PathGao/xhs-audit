@@ -1,0 +1,199 @@
+<style>
+/* ===== package A (cover, core findings, conclusions, ch01, ch04–05, appendix). Prefix fa-. Tokens from shell.html. ===== */
+/* FA01 / FA02 number tiles */
+.fa-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 0 0 5mm; }
+.fa-tile { background: var(--card); box-shadow: var(--shadow); border-radius: 3mm; padding: 3.5mm 4mm 3mm; break-inside: avoid; display: flex; flex-direction: column; }
+.fa-tile .v { font: 700 21pt/1.05 var(--num); color: var(--em); margin: 1.5mm 0 1mm; }
+.fa-tile .v small { font-size: 11pt; font-weight: 600; }
+.fa-tile .l { font: 500 8.4pt/1.5 var(--sans); }
+.fa-tile .s { font: 400 7.2pt/1.5 var(--sans); color: var(--ink2); margin-top: auto; padding-top: 1.5mm; display: flex; justify-content: space-between; gap: 2mm; }
+.fa-tile .s .go { color: var(--em); white-space: nowrap; }
+.fa-ev { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.5mm; margin: 1mm 0 3.5mm; }
+.fa-ev.three { grid-template-columns: repeat(3, 1fr); }
+.fa-ev > div { background: #FAF8F7; border-radius: 2.4mm; padding: 2.2mm 3mm 2mm; break-inside: avoid; }
+.fa-ev .v { font: 700 13pt/1.15 var(--num); color: var(--em); white-space: nowrap; }
+.fa-ev .v .c { font-size: 9pt; font-weight: 500; color: var(--ctl); margin-left: 1mm; }
+.fa-ev .v .c::before { content: "/ "; }
+.fa-ev .v .to { font-size: 9pt; font-weight: 500; color: var(--ink2); margin: 0 .8mm; }
+.fa-ev .l { font: 400 7.4pt/1.45 var(--sans); margin-top: .8mm; }
+.fa-ev .nn { font: 400 6.6pt/1.4 var(--sans); color: var(--ink2); margin-top: .5mm; display: block; }
+/* FA03 before | after */
+.fa-ba { display: grid; grid-template-columns: 1fr 9mm 1fr; align-items: stretch; margin: 2mm 0 3mm; font: 400 7.8pt/1.55 var(--sans); }
+.fa-ba > div { border-radius: 2.6mm; padding: 2.6mm 3.5mm; }
+.fa-ba .hid { border: .3mm dashed var(--ctl); color: var(--ink2); }
+.fa-ba .vis { background: #FFF3F3; border: .3mm solid var(--em-l); }
+.fa-ba .h { font-weight: 600; color: var(--ink); margin-bottom: .8mm; }
+.fa-ba .mid { display: flex; align-items: center; justify-content: center; color: var(--em); font: 600 12pt var(--num); padding: 0; }
+.fa-ba .note { grid-column: 1 / -1; font-size: 7.2pt; color: var(--ink2); padding: 1.5mm 0 0; }
+/* FA04 timeline (inline svg) */
+.fa-svg { display: block; width: 100%; height: auto; font-family: var(--sans); }
+/* FA05 sample flow */
+.fa-flow { display: grid; grid-template-columns: auto; gap: 2.4mm; margin: 1mm 0 1mm; }
+.fa-flow .row { display: flex; align-items: center; gap: 0; flex-wrap: nowrap; }
+.fa-flow .b { background: #FAF8F7; border-radius: 2.2mm; padding: 1.6mm 3mm; font: 400 7.6pt/1.35 var(--sans); white-space: nowrap; }
+.fa-flow .b .n, .fa-flow .b b { font: 700 10.5pt var(--num); color: var(--ink); margin-right: 1mm; }
+.fa-flow .b.em { background: #FFF0F0; } .fa-flow .b.em .n { color: var(--em); }
+.fa-flow .ar { color: var(--ctl); font: 400 10pt var(--num); padding: 0 2mm; }
+.fa-flow .tag { font: 500 7pt var(--sans); color: var(--ink2); width: 16mm; flex: none; }
+/* FA06 thin group-share bar */
+.fa-seg { display: flex; height: 2.6mm; gap: .5mm; border-radius: 1.3mm; overflow: hidden; margin: 0 0 2.5mm; }
+.fa-seg > i { display: block; background: var(--em-l); }
+.fa-seg > i.e { background: var(--em); } .fa-seg > i.c { background: var(--ctl); }
+/* FA07 principle cards */
+.fa-pr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 2mm 0 4mm; }
+.fa-pr > div { background: var(--card); box-shadow: var(--shadow); border-radius: 3mm; padding: 3.5mm 4mm; font: 400 8pt/1.6 var(--sans); break-inside: avoid; }
+.fa-pr .k { font: 700 9.4pt/1.4 var(--sans); margin-bottom: 1.2mm; }
+.fa-pr .k i { font: 700 8pt var(--num); color: var(--em); font-style: normal; margin-right: 1.5mm; }
+/* FA09 dumbbell */
+.fa-db { display: grid; grid-template-columns: 40mm 1fr; row-gap: 3.5mm; column-gap: 3mm; align-items: center; font: 400 7.8pt var(--sans); margin: 3mm 0 1mm; }
+.fa-db .track { position: relative; height: 6mm; border-bottom: .25mm solid var(--line); }
+.fa-db .line { position: absolute; top: 2.6mm; height: .7mm; background: var(--em-l); }
+.fa-db .dot { position: absolute; top: 1.4mm; width: 3.2mm; height: 3.2mm; border-radius: 50%; margin-left: -1.6mm; }
+.fa-db .dot.a { background: var(--ctl); } .fa-db .dot.b { background: var(--em); }
+.fa-db .lab { position: absolute; top: -2.6mm; font: 600 7.4pt var(--num); transform: translateX(-50%); white-space: nowrap; }
+.fa-db .lab.a { color: var(--ink2); } .fa-db .lab.b { color: var(--em-d); }
+.fa-db .ax { position: relative; height: 3mm; font: 400 6.6pt var(--num); color: var(--ink2); }
+.fa-db .ax span { position: absolute; transform: translateX(-50%); }
+.fa-key { font: 400 7.2pt var(--sans); color: var(--ink2); margin-top: 1mm; }
+.fa-key i { display: inline-block; width: 2.6mm; height: 2.6mm; border-radius: 50%; vertical-align: -.3mm; margin: 0 1mm 0 3mm; }
+/* FA12 record anatomy */
+.fa-rec { display: grid; grid-template-columns: 34mm 6mm 1fr; align-items: center; margin: 1mm 0; font: 400 7.6pt/1.5 var(--sans); }
+.fa-rec .root { background: #FFF0F0; border-radius: 2.6mm; padding: 3mm 3.5mm; }
+.fa-rec .root > .n, .fa-rec .lv .h .n { font: 700 11pt var(--num); color: var(--em); }
+.fa-rec .root .f, .fa-rec .lv .f { color: var(--ink2); font-size: 7pt; display: block; margin-top: .5mm; }
+.fa-rec .lnk { height: .3mm; background: var(--ctl); }
+.fa-rec .kids { border-left: .3mm solid var(--ctl); display: grid; gap: 1.8mm; padding: .5mm 0; }
+.fa-rec .lv { position: relative; margin-left: 4mm; background: #FAF8F7; border-radius: 2.2mm; padding: 1.8mm 3mm; display: grid; grid-template-columns: 34mm 1fr; column-gap: 3mm; align-items: baseline; }
+.fa-rec .lv .h { white-space: nowrap; }
+.fa-rec .lv::before { content: ""; position: absolute; left: -4mm; top: 50%; width: 4mm; height: .3mm; background: var(--ctl); }
+.fa-rec .lv .h { font-weight: 600; }
+.fa-rec .lv .h .n { margin-left: 1mm; font-size: 9.5pt; }
+.fa-rec .lv .f { margin: 0; }
+.fa-rec .lv.sub { margin-left: 12mm; } .fa-rec .lv.sub::before { left: -12mm; width: 12mm; }
+/* FA10 loop */
+.fa-loop { display: grid; grid-template-columns: 1fr 26mm 1fr 16mm 1fr 16mm 1fr; align-items: center; margin: 2mm 0 1mm; font: 400 7.6pt/1.45 var(--sans); }
+.fa-loop .st b { display: block; text-align: center; background: #fff; border: .3mm solid #CDBDF0; border-radius: 2.4mm; padding: 1.8mm 1.5mm; font-weight: 600; }
+.fa-loop .ar { font-size: 6.6pt; color: var(--ink2); text-align: center; padding: 0 1mm; }
+.fa-loop .ar.ok { color: var(--fact); }
+.fa-loop .back { grid-column: 3 / -1; text-align: center; color: var(--ink2); font-size: 6.6pt; border: .3mm dashed #CDBDF0; border-top: none; border-radius: 0 0 2.4mm 2.4mm; margin: 0 10mm; padding: 1.2mm 0 .8mm; }
+/* FA11 limits table */
+.fa-lim td:first-child { width: 66%; } .fa-lim td:nth-child(3) { white-space: nowrap; }
+.fa-lim td:nth-child(2) { color: var(--ink2); white-space: nowrap; }
+.fa-lim .up { color: var(--em-d); font-weight: 600; } .fa-lim .dn { color: var(--fact); font-weight: 600; } .fa-lim .pm { color: var(--ink2); font-weight: 600; }
+.fa-short { margin: 0 0 3mm; font-size: 9.2pt; }
+</style>
+<style>
+/* package B (chapter 02) figure classes. Positions come from the raw registry token (fractions for shares); --max is the axis end in the same unit. */
+figure img[src*="out/fb"] { max-height: none; }
+.fb-key { display: flex; flex-wrap: wrap; gap: 1mm 4mm; font: 400 7.4pt var(--sans); color: var(--dark); margin: 0 0 2mm 39mm; }
+.fb-key i { display: inline-block; width: 2.4mm; height: 2.4mm; border-radius: 50%; margin-right: 1.2mm; vertical-align: -.3mm; background: var(--em); }
+.fb-key i.hol { background: #fff; border: .45mm solid var(--em); } .fb-key i.ring { background: #fff; border: .45mm solid var(--ctl); } .fb-key i.ctl { background: var(--ctl); } .fb-key i.hctl { background: #fff; border: .45mm solid var(--ctl); }
+.fb-key i.bar { width: 5mm; height: 1mm; border-radius: .5mm; background: var(--em-l); vertical-align: .4mm; }
+.fb-db { display: grid; grid-template-columns: 36mm 1fr 38mm; column-gap: 3mm; row-gap: 1.2mm; align-items: center; font: 400 8pt/1.4 var(--sans); }
+.fb-db .lab { text-align: right; } .fb-db .lab.em { font-weight: 600; } .fb-db .lab small { display: block; font-size: 6.8pt; color: var(--dark); }
+.fb-db .trk { position: relative; height: 5.4mm; border-right: .2mm solid var(--line); }
+.fb-db .trk::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(to right, var(--line) 0 .2mm, transparent .2mm var(--gstep, 25%)); }
+.fb-db .ln { position: absolute; top: 50%; height: .9mm; margin-top: -.45mm; border-radius: .45mm; background: var(--em-l);
+  left: calc(var(--a) / var(--max) * 100%); width: calc((var(--b) - var(--a)) / var(--max) * 100%); }
+.fb-db .ln.ctl { background: var(--ctl-l); }
+.fb-db .pt { position: absolute; top: 50%; left: calc(var(--v) / var(--max) * 100%); width: 2.9mm; height: 2.9mm; margin: -1.45mm 0 0 -1.45mm;
+  border-radius: 50%; background: var(--em); box-shadow: 0 0 0 .5mm #fff; }
+.fb-db .pt.hol { background: #fff; border: .45mm solid var(--em); } .fb-db .pt.ring { background: none; border: .45mm solid var(--ctl); width: 4.6mm; height: 4.6mm; margin: -2.3mm 0 0 -2.3mm; box-shadow: none; } .fb-db .pt.ctl { background: var(--ctl); } .fb-db .pt.hctl { background: #fff; border: .45mm solid var(--ctl); }
+.fb-db .val { font: 400 7.8pt var(--num); white-space: nowrap; } .fb-db .val b { font-weight: 600; } .fb-db .val small { font: 400 7pt var(--sans); color: var(--dark); }
+.fb-db .ax { position: relative; height: 3.5mm; font: 400 6.8pt var(--num); color: var(--dark); }
+.fb-db .ax span { position: absolute; left: calc(var(--v) / var(--max) * 100%); transform: translateX(-50%); }
+.fb-seg { display: grid; grid-template-columns: 24mm 1fr; column-gap: 3mm; row-gap: 2.2mm; align-items: center; font: 400 8pt var(--sans); }
+.fb-seg .lab { text-align: right; }
+.fb-seg .bar { display: flex; gap: .5mm; height: 7mm; }
+.fb-seg .bar i { display: block; line-height: 7mm; padding: 0 1.6mm; border-radius: 1mm; font: normal 600 7.4pt var(--sans); color: #fff; white-space: nowrap; overflow: visible; min-width: 0; }
+.fb-seg .bar i.c1 { background: var(--em-d); } .fb-seg .bar i.c2 { background: var(--em); } .fb-seg .bar i.c3 { background: var(--em-l); color: var(--ink); }
+.fb-seg .bar i.c4 { background: repeating-linear-gradient(45deg, var(--em-d) 0 .6mm, var(--em-l) .6mm 1.2mm); padding: 0; }
+.fb-tiles { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 4mm; margin: 3mm 0 5mm; }
+.fb-tiles .card { padding: 3.5mm 4mm 3mm; } .fb-tiles .card .big { font-size: 24pt; } .fb-tiles .card .big small { font-size: 11pt; }
+.fb-tiles .card .cap { margin: 1mm 0 1mm; font-size: 7.8pt; }
+.fb-fun { display: grid; grid-template-columns: 1fr; row-gap: .6mm; font: 400 7.6pt/1.35 var(--sans); }
+.fb-fun .bar { margin-bottom: 2.4mm; height: 4.6mm; border-radius: .4mm 1mm 1mm .4mm; background: var(--ctl-l); width: calc(var(--v) / var(--max) * 100%); }
+.fb-fun .bar.em { background: var(--em); } .fb-fun .bar.mid { background: var(--em-l); }
+.fb-fun .lab b { font: 600 8pt var(--num); margin-right: 1.2mm; }
+.two > figure { margin-top: 0; }
+</style>
+<!-- ===================== 03 结果分析 ===================== -->
+<style>
+/* package C (chapter 03) figure classes. Shared tokens --em --em-d --em-l --ctl --ctl-l --ink2 come from shell.html. */
+figure img[src*="/fc_"] { max-height: none; width: auto; max-width: 100%; }
+figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { max-height: 46mm; } figure img[src*="lb_stance"] { max-height: 50mm; }
+.fc-tiles { display: grid; grid-template-columns: repeat(var(--c, 2), 1fr); gap: 3mm; }
+.fc-tile { background: #FBF8F7; border-radius: 2.6mm; padding: 2.2mm 3.5mm 2mm; }
+.fc-tile .l { font: 500 7.6pt/1.45 var(--sans); color: var(--dark); }
+.fc-tile .l i { display: inline-block; width: 2.2mm; height: 2.2mm; border-radius: .5mm; margin-right: 1.4mm; vertical-align: -.1mm; background: var(--em-l); }
+.fc-tile.em .l i { background: var(--em); } .fc-tile.ctl .l i { background: var(--ctl); }
+.fc-tile .v { font: 700 19pt/1.1 var(--num); color: var(--ink); margin: 1mm 0 .4mm; }
+.fc-tile.em .v { color: var(--em); }
+.fc-tile .v small { font-size: 11pt; font-weight: 600; margin-left: .3mm; }
+.fc-tile .s { font: 400 7pt/1.5 var(--sans); color: var(--dark); }
+.fc-note { font: 400 7.8pt/1.6 var(--sans); color: var(--ink); margin-top: 2.2mm; }
+/* dumbbell / dot rows: --max on the block, --a --b (or --x, --lo, --hi) on each track, all bare registry values */
+.fc-db { display: grid; grid-template-columns: var(--lw, 40mm) 1fr var(--vw, 27mm); column-gap: 3mm; align-items: center; font: 400 7.8pt/1.35 var(--sans); }
+.fc-db .lab { text-align: right; padding: 1mm 0; }
+.fc-db .tr { position: relative; height: 5.6mm; background-image: linear-gradient(90deg, #EEE8E6 .2mm, transparent .2mm); background-size: calc(100% / var(--nt, 3)) 100%; border-right: .2mm solid #EEE8E6; }
+.fc-db .val { font: 500 7.6pt var(--num); white-space: nowrap; }
+.fc-db .val .ar { color: var(--mid); margin: 0 .8mm; font-family: var(--sans); }
+.fc-db .ln { position: absolute; top: 50%; height: .7mm; margin-top: -.35mm; background: var(--em-l); border-radius: .35mm;
+  left: calc(min(var(--a), var(--b)) / var(--max) * 100%); width: calc((max(var(--a), var(--b)) - min(var(--a), var(--b))) / var(--max) * 100%); }
+.fc-db .d { position: absolute; top: 50%; width: 2.7mm; height: 2.7mm; margin: -1.35mm 0 0 -1.35mm; border-radius: 50%; box-shadow: 0 0 0 .5mm #fff; }
+.fc-db .d.a { left: calc(var(--a) / var(--max) * 100%); }
+.fc-db .d.b { left: calc(var(--b) / var(--max) * 100%); }
+.fc-db .d.x { left: calc(var(--x) / var(--max) * 100%); }
+.fc-db .d.ctl { background: var(--ctl); } .fc-db .d.em { background: var(--em); } .fc-db .d.eml { background: var(--em-l); }
+.fc-db .d.open { background: #fff; box-shadow: inset 0 0 0 .5mm var(--em-d), 0 0 0 .5mm #fff; }
+.fc-db .ci { position: absolute; top: 50%; height: .3mm; margin-top: -.15mm; background: var(--ink); opacity: .5;
+  left: calc(var(--lo) / var(--max) * 100%); width: calc((var(--hi) - var(--lo)) / var(--max) * 100%); }
+.fc-db .ref { position: absolute; top: 0; bottom: 0; width: 0; border-left: .35mm solid var(--ink2); left: calc(var(--r) / var(--max) * 100%); }
+.fc-db .ref.soft { border-left: .3mm solid var(--ctl); }
+.fc-db .ax { position: relative; height: 4mm; font: 400 6.8pt var(--num); color: var(--dark); }
+.fc-db .ax span { position: absolute; top: .6mm; transform: translateX(-50%); }
+.fc-db .ax.top span { top: auto; bottom: .4mm; white-space: nowrap; font-family: var(--sans); }
+.fc-db .row-gap { height: 0; }
+.fc-key { display: flex; gap: 5mm; justify-content: flex-end; font: 400 7.2pt var(--sans); color: var(--dark); margin: -.5mm 0 1.5mm; }
+.fc-key i { display: inline-block; width: 2.4mm; height: 2.4mm; border-radius: 50%; margin-right: 1.2mm; vertical-align: -.2mm; }
+.fc-key i.sq { border-radius: .5mm; }
+/* unit array and waffle */
+.fc-units { display: grid; grid-template-columns: repeat(var(--cols, 20), var(--u, 3.4mm)); gap: var(--g, .7mm); }
+.fc-units b { display: block; width: var(--u, 3.4mm); height: var(--u, 3.4mm); border-radius: .6mm; background: var(--em); }
+.fc-units b.o { background: #fff; box-shadow: inset 0 0 0 .3mm var(--ctl); }
+.fc-units b.g { background: var(--ctl-l); }
+.fc-units b.h { background: repeating-linear-gradient(45deg, var(--em-d) 0 .5mm, #F3B9BD .5mm 1mm); }
+.fc-unitrow { display: grid; grid-template-columns: auto 1fr; gap: 6mm; align-items: center; }
+.fc-legend { font: 400 7.8pt/1.6 var(--sans); }
+.fc-legend div { margin-bottom: 1.6mm; }
+.fc-legend i { display: inline-block; width: 3mm; height: 3mm; border-radius: .6mm; margin-right: 1.6mm; vertical-align: -.4mm; background: var(--em); }
+.fc-legend i.o { background: #fff; box-shadow: inset 0 0 0 .3mm var(--ctl); } .fc-legend i.g { background: var(--ctl-l); }
+.fc-legend i.h { background: repeating-linear-gradient(45deg, var(--em-d) 0 .5mm, #F3B9BD .5mm 1mm); }
+.fc-legend .n { font-weight: 600; }
+/* 100% segmented bar */
+.fc-seg { display: flex; height: 7mm; gap: .6mm; }
+.fc-seg div { border-radius: 1mm; display: flex; align-items: center; padding-left: 2mm; font: 600 7.6pt var(--num); color: #fff; white-space: nowrap; }
+.fc-seg .s1 { background: var(--em); } .fc-seg .s2 { background: var(--em-l); color: var(--ink); } .fc-seg .s3 { background: var(--ctl-l); color: var(--ink); font-family: var(--sans); font-weight: 400; }
+/* before / after strip for 3.18 */
+.fc-flow { display: grid; grid-template-columns: 1fr 7mm 1fr; align-items: stretch; margin: 2mm 0 3mm; font: 400 7.8pt/1.55 var(--sans); }
+.fc-flow > div { border-radius: 2.6mm; padding: 2.6mm 3.5mm; }
+.fc-flow .pre { background: #F4F2F1; color: var(--dark); border: .3mm dashed var(--ctl); }
+.fc-flow .post { background: var(--blush); }
+.fc-flow .arr { display: flex; align-items: center; justify-content: center; color: var(--mid); font-size: 12pt; padding: 0; }
+.fc-flow b { display: block; color: var(--ink); margin-bottom: .6mm; }
+/* verdict matrix: one grid per row (block rows split cleanly between pages) */
+.fc-vm { margin: 3mm 0 5mm; font: 400 7.3pt/1.3 var(--sans); }
+.fc-vm > .t { font: 600 9.8pt/1.45 var(--sans); margin-bottom: 2mm; break-after: avoid; }
+.fc-vm > .t::before { content: ""; display: inline-block; width: 1mm; height: 3.2mm; background: var(--red); border-radius: .5mm; margin-right: 2mm; vertical-align: -.4mm; }
+.fc-vm .fc-r { display: grid; grid-template-columns: 15mm 46mm repeat(5, 9.5mm) 1fr; column-gap: 1.5mm; align-items: center; padding: .55mm 0; border-bottom: .2mm solid var(--line); break-inside: avoid; }
+.fc-vm .fc-r > :first-child { color: var(--dark); white-space: nowrap; padding-left: 1mm; }
+.fc-vm .fc-r .k { color: var(--dark); }
+.fc-vm .fc-r .c { text-align: center; }
+.fc-vm .fc-r.h { font-weight: 600; color: var(--dark); border-bottom: .4mm solid var(--red-l); align-items: end; break-after: avoid; }
+.fc-vm .fc-r.h .c { font-weight: 500; font-size: 6.8pt; line-height: 1.2; }
+.fc-vm .fc-r.g { display: block; font-weight: 600; color: var(--red-d); background: #FAF8F7; padding: 1.2mm 1mm .8mm; break-after: avoid; }
+.fc-vm .c i { display: inline-block; width: 2.6mm; height: 2.6mm; border-radius: 50%; vertical-align: -.3mm; }
+.fc-vm .c.v-yes i { background: var(--fact); } .fc-vm .c.v-part i { background: #7FA6E6; }
+.fc-vm .c.v-no i { background: var(--em); } .fc-vm .c.v-rev i { background: var(--em-d); }
+.fc-vm .c.v-na i { background: #fff; box-shadow: inset 0 0 0 .35mm var(--ctl); }
+</style>

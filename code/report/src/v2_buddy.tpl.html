@@ -1,0 +1,92 @@
+<!-- ===================== 08 交友搭子 ===================== --><section class="part">
+<div class="opener"><div class="big">08</div><div class="path">PART 08 · BUDDY</div><h1>搭子帖多数只是找人做事，带上恋爱意图的那一小块才长出相亲的样子<span class="dot">.</span></h1>
+<div class="lead one"><div><b>主线：搭子不是整体软化的相亲。纯交友和活动搭子占 ⟦v5.buddy.act.share⟧，恋爱边缘交友只占 ⟦v5.buddy.edge.share⟧；可一旦帖里出现恋爱意图，“女方评判、男方先证明”的关系脚本、外形门槛和小号就一起出现。</b></div><div>搭子组共 ⟦v3.buddy.n⟧ 篇。涉及钱的切题帖里 ⟦v3.buddy.flow.aa⟧ 写的是 AA。评论区约一半在应征楼主（⟦v3.buddy.c.pitch⟧），跨帖复制评论只有 ⟦v3.buddy.copied⟧ 的帖出现，比相亲组的 ⟦v3.dating.copied⟧ 少得多。</div></div></div>
+
+<h2><span class="no">8.1</span>按用途分，搭子帖 ⟦v5.buddy.act.share⟧ 是纯交友和活动搭子，恋爱边缘只是少数</h2>
+<p><span class="chip ana">结果分析</span>每篇帖按“实际用途”归进一个小组：先剔跑题，再剔引流推广，剩下找人的帖里，模型判出有恋爱意图（明说或暗示）的归“恋爱边缘交友”，没有的归“纯交友和活动搭子”，其余是讨论帖。用途和恋爱意图都是模型读帖判的，未经人工核对。</p>
+<p><span class="chip ana">结果分析</span>在找人的帖里，恋爱意图明说的有 ⟦v3.buddy.romance.say⟧，暗示的有 ⟦v3.buddy.romance.hint⟧，只找同性的有 ⟦v3.buddy.same⟧。找异性的帖里，女找男 ⟦v3.buddy.f2m⟧，男找女 ⟦v3.buddy.m2f⟧。能看出性别的作者以女性为主，恋爱边缘组 ⟦v5.buddy.edge.female⟧，活动组 ⟦v5.buddy.act.female⟧，两组差别不大。男作者整体样本小，后文凡是按性别比的地方都会注明。</p>
+<div class="tbl"><table><thead><tr><th>小组</th><th>篇数</th><th>占搭子组</th><th>女作者占比</th><th>小号 4–5 分</th><th>引流嫌疑强或中</th></tr></thead><tbody>
+<tr><td>纯交友和活动搭子</td><td>⟦v5.buddy.act.n⟧</td><td>⟦v5.buddy.act.share⟧</td><td>⟦v5.buddy.act.female⟧</td><td>⟦v5.buddy.act.hidden⟧</td><td>⟦v5.buddy.act.ag⟧</td></tr>
+<tr><td>恋爱边缘交友</td><td>⟦v5.buddy.edge.n⟧</td><td>⟦v5.buddy.edge.share⟧</td><td>⟦v5.buddy.edge.female⟧</td><td>⟦v5.buddy.edge.hidden⟧</td><td>⟦v5.buddy.edge.ag⟧</td></tr>
+<tr><td>跑题</td><td>⟦v5.buddy.off.n⟧</td><td>⟦v5.buddy.off.share⟧</td><td>⟦v5.buddy.off.female⟧</td><td>⟦v5.buddy.off.hidden⟧</td><td>⟦v5.buddy.off.ag⟧</td></tr>
+<tr><td>引流推广</td><td>⟦v5.buddy.ad.n⟧</td><td>⟦v5.buddy.ad.share⟧</td><td>⟦v5.buddy.ad.female⟧</td><td>⟦v5.buddy.ad.hidden⟧</td><td>⟦v5.buddy.ad.ag⟧</td></tr>
+<tr><td>讨论异性友谊和交友经验</td><td>⟦v5.buddy.talk.n⟧</td><td>⟦v5.buddy.talk.share⟧</td><td>⟦v5.buddy.talk.female⟧</td><td>⟦v5.buddy.talk.hidden⟧</td><td>⟦v5.buddy.talk.ag⟧</td></tr>
+</tbody></table><div class="src"><b>表 8-1</b>　数据：本审计抓取｜搭子组 ⟦v3.buddy.n⟧ 篇，按 analysis/subtypes.py 第一条命中的规则归组｜女作者占比的分母是能看出性别的作者｜引流推广组按定义全部有引流嫌疑｜层级：结果分析</div></div>
+<p><span class="chip ana">结果分析</span>按搜索词看，搜“交朋友、同城交友、找朋友、找个人聊天”这组“恋爱边缘的词”得到 ⟦v3.kg.buddy.edge.n⟧ 篇，搜“饭搭子、健身搭子、旅游搭子”这类活动词得到 ⟦v3.kg.buddy.act.n⟧ 篇。这两组词没有单独统计恋爱意图，所以“哪组词更恋爱化”只能看间接信号（“晒对象或比差距”由模型判，小号评分是规则）：晒对象或强调双方差距的帖，恋爱边缘词 ⟦v3.kg.buddy.edge.showy⟧，活动词 ⟦v3.kg.buddy.act.showy⟧；小号 4–5 分，前者 ⟦v3.kg.buddy.edge.hidden⟧，后者 ⟦v3.kg.buddy.act.hidden⟧。方向一致：泛交友的词更靠近相亲。</p>
+<div class="read"><div class="k">人为什么这样做</div><div class="v">“搭子”本来就是按一件具体的事找人：吃饭、健身、旅游。事情定了，对方是谁就没那么重要，所以多数帖不谈恋爱，也有不少只找同性。只有在不说事、只说“认识个人”的帖里，才容易滑向找对象。</div><div class="k alt">别的解释</div><div class="v">有些人把恋爱意图藏得很深，模型读不出来，会被归进活动组。所以 ⟦v5.buddy.edge.share⟧ 更像下限。</div><div class="k lvl">怎么量的</div><div class="v">用途、恋爱意图、找谁都是模型判的标签；小号评分是规则数出来的五项账号特征。</div></div>
+
+<h2><span class="no">8.2</span>恋爱一进来，关系脚本就出现：恋爱边缘帖里 ⟦v5.buddy.edge.s_judge.f⟧ 由女方当评判者</h2>
+<p><span class="chip ana">结果分析</span>“关系脚本”指帖子默认谁来评判挑选、谁要先证明自己、谁出钱、谁主动。活动组 ⟦v5.buddy.act.n⟧ 篇里，写到“谁来评判”的只有 ⟦v5.buddy.act.s_judge.n⟧ 篇，写到“谁先证明”的只有 ⟦v5.buddy.act.s_prove.n⟧ 篇，太少，只能看方向。恋爱边缘组 ⟦v5.buddy.edge.n⟧ 篇里，这两项分别有 ⟦v5.buddy.edge.s_judge.n⟧ 篇和 ⟦v5.buddy.edge.s_prove.n⟧ 篇。也就是说，脚本主要长在带恋爱意图的帖里。这几个脚本槽位换 Sonnet 重判，结果和 Haiku 接近（谁评判=女：⟦v4.cmp.judge_f.haiku⟧ 对 ⟦v4.cmp.judge_f.sonnet⟧），换模型仍成立。</p>
+<div class="tbl"><table><thead><tr><th>项目</th><th>恋爱边缘交友</th><th>纯交友和活动搭子</th></tr></thead><tbody>
+<tr><td>谁评判 = 女（写到的帖数）</td><td>⟦v5.buddy.edge.s_judge.f⟧（⟦v5.buddy.edge.s_judge.n⟧ 篇）</td><td>方向同（⟦v5.buddy.act.s_judge.n⟧ 篇）</td></tr>
+<tr><td>谁先证明 = 男</td><td>⟦v5.buddy.edge.s_prove.m⟧（⟦v5.buddy.edge.s_prove.n⟧ 篇）</td><td>方向同（⟦v5.buddy.act.s_prove.n⟧ 篇）</td></tr>
+<tr><td>谁主动 = 男</td><td>⟦v5.buddy.edge.s_pursue.m⟧（⟦v5.buddy.edge.s_pursue.n⟧ 篇）</td><td>少于一半（⟦v5.buddy.act.s_pursue.n⟧ 篇）</td></tr>
+<tr><td>谁出钱 = 男</td><td>少于一半（⟦v5.buddy.edge.s_pay.n⟧ 篇）</td><td>少于一半（⟦v5.buddy.act.s_pay.n⟧ 篇）</td></tr>
+<tr><td>“交换框架”能打分</td><td>⟦v5.buddy.edge.d3_exchange.rated⟧</td><td>⟦v5.buddy.act.d3_exchange.rated⟧</td></tr>
+<tr><td>“要求与自身落差”能打分</td><td>⟦v5.buddy.edge.d4_gap.rated⟧</td><td>⟦v5.buddy.act.d4_gap.rated⟧</td></tr>
+<tr><td>“索取语气”能打分</td><td>⟦v5.buddy.edge.d5_entitle.rated⟧</td><td>⟦v5.buddy.act.d5_entitle.rated⟧</td></tr>
+<tr><td>“付出方向”能打分</td><td>⟦v5.buddy.edge.d1_pay.rated⟧</td><td>⟦v5.buddy.act.d1_pay.rated⟧</td></tr>
+</tbody></table><div class="src"><b>表 8-2</b>　数据：本审计抓取｜脚本项分母是写到这一项的帖，不足 30 篇的只写方向｜“能打分”= 帖子涉及这个维度的比例｜层级：结果分析，模型判断，未经人工核对</div></div>
+<p><span class="chip ana">结果分析</span>潜台词类型（帖子默认了什么）也跟着变。恋爱边缘帖里最常见的是“默认男方身高外貌须达标”（⟦v5.buddy.edge.pt06⟧），其次是“默认男方须有房车收入养家”（⟦v5.buddy.edge.pt05⟧）、“默认伴侣可按条件量化筛选”（⟦v5.buddy.edge.pt09⟧）、“默认男方学历职业户籍达标”（⟦v5.buddy.edge.pt08⟧）。活动组能判出潜台词的帖只有 ⟦v5.buddy.act.pt01:n⟧ 篇，说不出结构。</p>
+<p><span class="chip ana">结果分析</span>男女对称看（整个搭子组，按作者性别）：女作者帖里“谁先证明 = 男” ⟦v4.buddy.f.s_prove.m⟧，男作者 ⟦v4.buddy.m.s_prove.m⟧，但男作者只有 ⟦v4.buddy.m.s_prove.m:n⟧ 篇写到，只能看方向。“身高外貌须达标”女作者 ⟦v4.pt06.buddy.f⟧，男作者 ⟦v4.pt06.buddy.m⟧；“伴侣可按条件筛选”两边接近（⟦v4.pt09.buddy.f⟧ 对 ⟦v4.pt09.buddy.m⟧）。“谁主动”这一项有一个不同于相亲的地方：女作者帖里写“女方主动”的 ⟦v4.buddy.f.s_pursue.f⟧，比写“男方主动”的 ⟦v4.buddy.f.s_pursue.m⟧ 还多；男作者帖里多写男方主动（⟦v4.buddy.m.s_pursue.m⟧，样本 ⟦v4.buddy.m.s_pursue.m:n⟧ 篇，小）。两边都倾向把自己写成发起人。</p>
+<p><span class="chip ana">结果分析</span>“交换框架”“要求与自身落差”“索取语气”三个维度只能说方向，强弱取决于模型：同一批帖，“要求与自身落差高”Haiku 判 ⟦v4.cmp.d4_hi.haiku⟧，Sonnet 只判 ⟦v4.cmp.d4_hi.sonnet⟧。可以说的是：这三项在恋爱边缘帖里常被涉及，在活动帖里很少涉及；女作者帖的交换框架偏高的比例看上去高于男作者（⟦v4.buddy.f.d3_exchange.hi⟧ 对 ⟦v4.buddy.m.d3_exchange.hi⟧，男作者 ⟦v4.buddy.m.d3_exchange.hi:n⟧ 篇，小）。</p>
+<div class="read"><div class="k">人为什么这样做</div><div class="v">约饭、约健身只需要对方守时、合得来，不需要比条件。一旦目标变成“可能发展成对象”，作者就要在帖里先筛人，于是身高、收入、学历这些相亲帖里的条件被搬了进来，评判和证明的分工也跟着出现。</div><div class="k alt">别的解释</div><div class="v">恋爱边缘帖写得更长、更像征婚，模型有更多文字可以判，脚本项自然更常出现；活动帖短，可能只是“没写”，不是“没有”。</div><div class="k lvl">怎么量的</div><div class="v">脚本四槽和 d1–d9 由模型读帖判，每个分数要附原文证据，拿不准判 NA；换模型的一致程度见 v4.cmp。</div></div>
+
+<h2><span class="no">8.3</span>约线下的钱怎么出：涉及钱的搭子帖 ⟦v3.buddy.flow.aa⟧ 写的是 AA</h2>
+<p><span class="chip ana">结果分析</span>搭子帖的主要动作是约线下：吃饭、旅游、运动。切题帖里涉及钱的只有 ⟦v3.buddy.money⟧。涉及钱的帖里，钱流方向是 AA 或按比例的 ⟦v3.buddy.flow.aa⟧，男给女 ⟦v3.buddy.flow.m2f⟧，女给男 ⟦v3.buddy.flow.f2m⟧。只看找人的帖、且提到花费的，写 AA 的是 ⟦v3.buddy.pay.aa⟧。</p>
+<p><span class="chip ana">结果分析</span>恋爱边缘帖里“谁出钱 = 男”写到的只有 ⟦v5.buddy.edge.s_pay.n⟧ 篇，方向是少于一半。也就是说，评判和证明的分工进来了，出钱的分工没有跟着进来。按关键词组看，涉及钱的帖里“男给女”恋爱边缘词 ⟦v3.kg.buddy.edge.flow.m2f⟧（分母只有 ⟦v3.kg.buddy.edge.flow.m2f:n⟧ 篇），活动词 ⟦v3.kg.buddy.act.flow.m2f⟧，样本都小，只能说都是少数。</p>
+<p><span class="chip ana">结果分析</span>研究者的经验是“带钱的帖一般默认男生多付出”（V9）。在搭子组里数据方向相反：写到钱的帖绝大多数写 AA。<span class="chip guess">个人臆测</span>可能的原因是搭子帖要和陌生人见面，先把 AA 写清楚能降低对方的顾虑，也能过滤掉想占便宜的人。</p>
+<div class="read"><div class="k">人为什么这样做</div><div class="v">搭子的前提是“各自出钱一起做事”。写明 AA，是在告诉对方这不是约会，不用请客，也不欠人情。</div><div class="k alt">别的解释</div><div class="v">默认 AA 的人可能根本不写钱，写出来的只是少数；没写钱的帖里，默认谁出钱看不出来。</div><div class="k lvl">怎么量的</div><div class="v">钱流方向是模型判的标签，分母是涉及钱的切题帖；AA 比例另用“找人帖里提到花费的”做分母核对，两者方向一致。</div></div>
+
+<h2><span class="no">8.4</span>谁在发：小号集中在恋爱边缘组，⟦v5.buddy.edge.hidden⟧ 的作者打到 4–5 分</h2>
+<p><span class="chip fact">事实数据</span>小号评分是研究者的经验模型：粉丝和关注都少、没旧帖、不回评论、不填性别、只发两性题材，五项中占四项以上算 4–5 分。搭子组整体 ⟦v3.buddy.hidden⟧，低于相亲组的 ⟦v3.dating.hidden⟧。分小组看，恋爱边缘组 ⟦v5.buddy.edge.hidden⟧，活动组 ⟦v5.buddy.act.hidden⟧，前者明显更高，和相亲章“女找男征婚”的 ⟦v5.dating.f2m.hidden⟧ 接近。</p>
+<p><span class="chip ana">结果分析</span>引流推广组的账号反而不像小号：⟦v5.buddy.ad.hidden⟧。这一组多是公开经营的号，例如组局、俱乐部、交友平台，发帖的号被判为专业服务、推广带货或中介的占全组 ⟦v3.buddy.poster.biz⟧。按搜索词看，活动词搜到的帖引流嫌疑强或中的有 ⟦v3.kg.buddy.act.ag.any⟧，高于恋爱边缘词的 ⟦v3.kg.buddy.edge.ag.any⟧。所以搭子组里有两种“不是普通个人”的号：恋爱边缘那边是看不清身份的小号，活动那边是明着做生意的号。</p>
+<p><span class="chip fact">事实数据</span>研究者的经验是“三天热度，帖发完很快自己删”（V12）。数据同向：搭子组发帖 14 天内复查已不见的有 ⟦del14.buddy⟧，是对照组的 ⟦del14.ratio.buddy⟧ 倍。主页第一篇就是相亲交友类标题的作者有 ⟦v3.buddy.traj.first⟧，先发几条生活帖再转发的只有 ⟦v3.buddy.traj.warm⟧。研究者的另一条经验“中介先发两三条生活帖再发相亲帖”（V2）在搭子组里很少见到。</p>
+<div class="read"><div class="k">人为什么这样做</div><div class="v">带恋爱意图的人更怕被熟人看到，和相亲一样会换小号；只找饭搭子的人没有这层顾虑，用主号也无妨。做组局生意的号要长期接单，没有理由藏身份。</div><div class="k alt">别的解释</div><div class="v">小号评分里有“只发两性题材”一项，恋爱边缘帖本身就是两性题材，评分会被内容推高一点。删帖也可能是找到人了，不一定是没兴趣。</div><div class="k lvl">怎么量的</div><div class="v">小号评分、轨迹、删帖是规则数出来的；“发帖的号是什么”和引流嫌疑是模型判的，引流嫌疑叠加了评论区挂群的规则命中。</div></div>
+
+<h2><span class="no">8.5</span>评论区在应征：⟦v3.buddy.c.pitch⟧ 的首屏评论是在报名，复制评论比相亲帖少</h2>
+<p><span class="chip ana">结果分析</span>搭子帖下的评论主要在回应楼主：“应征楼主”占 ⟦v3.buddy.c.pitch⟧，高于相亲组的 ⟦v3.dating.c.pitch⟧。“借楼广播”（不回楼主，在别人帖下发自己的条件）搭子组 ⟦v3.buddy.c.broadcast⟧，低于相亲组的 ⟦v3.dating.c.broadcast⟧。分小组看，广播集中在恋爱边缘帖（⟦v5.buddy.edge.c.broadcast⟧ 对活动帖 ⟦v5.buddy.act.c.broadcast⟧），引流集中在引流推广帖（⟦v5.buddy.ad.c.lure⟧）。</p>
+<figure><div class="t">应征多在找人的帖下，引流多在推广帖下</div><div class="m">首屏评论里三类动作各占的比例，按小组</div>
+<div class="fb-key"><span><i></i>应征楼主</span><span><i class="hol"></i>借楼广播</span><span><i class="ctl"></i>引流</span></div>
+<div class="fb-db" style="--max:.6">
+<div class="lab">纯交友和活动搭子</div><div class="trk"><i class="pt ctl" style="--v:⟦v5.buddy.act.c.lure:raw⟧"></i><i class="pt hol" style="--v:⟦v5.buddy.act.c.broadcast:raw⟧"></i><i class="pt" style="--v:⟦v5.buddy.act.c.pitch:raw⟧"></i></div><div class="val"><b>⟦v5.buddy.act.c.pitch⟧</b>　<small>⟦v5.buddy.act.c.broadcast⟧ · ⟦v5.buddy.act.c.lure⟧</small></div>
+<div class="lab">恋爱边缘交友</div><div class="trk"><i class="pt ctl" style="--v:⟦v5.buddy.edge.c.lure:raw⟧"></i><i class="pt hol" style="--v:⟦v5.buddy.edge.c.broadcast:raw⟧"></i><i class="pt" style="--v:⟦v5.buddy.edge.c.pitch:raw⟧"></i></div><div class="val"><b>⟦v5.buddy.edge.c.pitch⟧</b>　<small>⟦v5.buddy.edge.c.broadcast⟧ · ⟦v5.buddy.edge.c.lure⟧</small></div>
+<div class="lab">引流推广</div><div class="trk"><i class="pt ctl" style="--v:⟦v5.buddy.ad.c.lure:raw⟧"></i><i class="pt hol" style="--v:⟦v5.buddy.ad.c.broadcast:raw⟧"></i><i class="pt" style="--v:⟦v5.buddy.ad.c.pitch:raw⟧"></i></div><div class="val"><b>⟦v5.buddy.ad.c.pitch⟧</b>　<small>⟦v5.buddy.ad.c.broadcast⟧ · ⟦v5.buddy.ad.c.lure⟧</small></div>
+<div class="lab">讨论异性友谊</div><div class="trk"><i class="pt ctl" style="--v:⟦v5.buddy.talk.c.lure:raw⟧"></i><i class="pt hol" style="--v:⟦v5.buddy.talk.c.broadcast:raw⟧"></i><i class="pt" style="--v:⟦v5.buddy.talk.c.pitch:raw⟧"></i></div><div class="val"><b>⟦v5.buddy.talk.c.pitch⟧</b>　<small>⟦v5.buddy.talk.c.broadcast⟧ · ⟦v5.buddy.talk.c.lure⟧</small></div>
+<div></div><div class="ax"><span style="--v:0">0%</span><span style="--v:.2">20%</span><span style="--v:.4">40%</span><span style="--v:.6">60%</span></div><div></div>
+</div>
+<figcaption><b>图 8-1</b>　数据：本审计抓取｜评论条数：活动 ⟦v5.buddy.act.c.n⟧，恋爱边缘 ⟦v5.buddy.edge.c.n⟧，推广 ⟦v5.buddy.ad.c.n⟧，讨论 ⟦v5.buddy.talk.c.n⟧｜右列：应征　广播 · 引流｜层级：结果分析，模型判断，未经人工核对</figcaption></figure>
+<p><span class="chip fact">事实数据</span>同一段 10 字以上的话出现在 3 篇以上帖下，算“跨帖复制评论”。搭子组有这种评论的帖占 ⟦v3.buddy.copied⟧，相亲组是 ⟦v3.dating.copied⟧。首屏能直接看到进群口令、群名或拆字暗号的帖，搭子组 ⟦v3.buddy.lead⟧，相亲组 ⟦v3.dating.lead⟧，两组接近；作者本人在评论区挂群的，两组都是 ⟦v3.buddy.ownlead⟧ 上下。研究者认为评论区的口令大多是引流（V4），在搭子组里这类显性入口存在，但只占少数帖。</p>
+<p><span class="chip ana">结果分析</span>评论区很少吵架：嘲讽 ⟦v3.buddy.c.mock⟧，男女对骂 ⟦v3.buddy.c.fight⟧。研究者的经验“相亲帖下男生多在自荐”（V15）在搭子帖下同样看得到，而且应征的比例更高；评论者的性别没有可靠数据，“男生”这一半核不了。首屏有他人敌意评论的帖只占 ⟦host.buddy⟧。“女作者对只发你好的男生不客气”发生在私信里，评论区看不到，这里没法检验。</p>
+<div class="read"><div class="k">人为什么这样做</div><div class="v">搭子帖有明确的时间、地点和事情，读者回一句“我也在北京，周末可以”就能报名，门槛低，所以应征多。复制评论少，说明在这里批量刷同一句话的人比相亲帖少。</div><div class="k alt">别的解释</div><div class="v">“应征”和“借楼广播”的界线由模型判，一条“我也想找饭搭子”既可以算应征，也可以算广播。</div><div class="k lvl">怎么量的</div><div class="v">评论动作是模型按条判的；复制评论、挂群口令是规则在全部抓到的评论里匹配出来的。</div></div>
+
+<h2><span class="no">8.6</span>和相亲章对照：相亲帖里的“交友搭子式”只占 ⟦v5.dating.buddy.share⟧，样子更像这里的恋爱边缘组</h2>
+<p><span class="chip ana">结果分析</span>第 4 章相亲组里（第 4.7 节），发帖目的是“找朋友或搭子”的帖单独成组，共 ⟦v5.dating.buddy.n⟧ 篇。它和本章的恋爱边缘组几乎是同一种帖：女作者占 ⟦v5.dating.buddy.female⟧（本章恋爱边缘组 ⟦v5.buddy.edge.female⟧），小号 4–5 分 ⟦v5.dating.buddy.hidden⟧（本章 ⟦v5.buddy.edge.hidden⟧），评论里应征楼主 ⟦v5.dating.buddy.c.pitch⟧（本章 ⟦v5.buddy.edge.c.pitch⟧），借楼广播 ⟦v5.dating.buddy.c.broadcast⟧（本章 ⟦v5.buddy.edge.c.broadcast⟧）。评判者是女方的方向也相同，但它写到这一项的只有 ⟦v5.dating.buddy.s_judge.n⟧ 篇，只能看方向。一个不同点：相亲组的这一块没有一篇被判为有引流嫌疑（⟦v5.dating.buddy.ag⟧），本章引流集中在单独的推广组。合起来看，从“相亲”词搜进来的搭子帖和从“搭子”词搜进来的恋爱边缘帖，是两条入口进到同一个地方：用交友的名义找对象。</p>
+<div class="read"><div class="k">人为什么这样做</div><div class="v">直接写“征婚”压力大，写“交个朋友”“找个搭子”更轻松，被拒也不尴尬。这是从两边搜词都会碰到同一类帖的原因。</div><div class="k alt">别的解释</div><div class="v">相亲组这一块只有 ⟦v5.dating.buddy.n⟧ 篇，比例的区间很宽，“接近”只是方向上一致。</div><div class="k lvl">怎么量的</div><div class="v">两章的小组都用 analysis/subtypes.py 的同一套标签和规则划分，评论动作的口径相同。</div></div>
+<h2><span class="no">8.7</span>男女对照：女作者帖主张由自己一方来挑的 ⟦sym.buddy.ask.judge.f⟧；男作者帖很少，只看方向</h2>
+<p><span class="chip ana">结果分析</span>搭子帖男作者很少，各项男作者一侧都不到 30 篇，只看方向。帖子默认评判者是女方：女作者帖 ⟦sym.buddy.judge.woman.f⟧；默认先证明自己的是男方：女作者帖 ⟦sym.buddy.prove.man.f⟧。写到“谁出钱”的帖很少，这一行不用看。模型判断，未经人工核对。</p>
+<p><span class="chip ana">结果分析</span>看作者自己的态度：女作者帖主张由自己一方来挑的 ⟦sym.buddy.ask.judge.f⟧，主张对方先证明自己的 ⟦sym.buddy.ask.prove.f⟧；男作者帖同两项是 ⟦sym.buddy.ask.judge.m⟧（⟦sym.buddy.ask.judge.m:n⟧ 篇里）和 ⟦sym.buddy.ask.prove.m⟧（⟦sym.buddy.ask.prove.m:n⟧ 篇里）。方向和相亲、门槛两类一致。</p>
+<figure><div class="t">搭子类：女作者帖主张由自己来挑，男作者帖少，只看方向</div><div class="m">上段：作者是否主张对方承担；中段：作者是否抱怨自己一方承担；下段：帖子默认由谁承担</div>
+<div class="fb-key"><span><i></i>女作者帖</span><span><i class="ctl"></i>男作者帖</span><span style="margin-left:auto">右列：女 · 男</span></div>
+<div class="fb-db" style="--max:1">
+<div class="lab em">作者主张对方承担（基于作者态度）</div><div></div><div></div>
+<div class="lab">主张由自己一方来挑<small>女 ⟦sym.buddy.ask.judge.f:n⟧ · 男 ⟦sym.buddy.ask.judge.m:n⟧ 篇</small></div><div class="trk"><i class="ln" style="--a:⟦sym.buddy.ask.judge.m:raw⟧;--b:⟦sym.buddy.ask.judge.f:raw⟧"></i><i class="pt ctl" style="--v:⟦sym.buddy.ask.judge.m:raw⟧"></i><i class="pt" style="--v:⟦sym.buddy.ask.judge.f:raw⟧"></i></div><div class="val"><b>⟦sym.buddy.ask.judge.f⟧</b>　<small>⟦sym.buddy.ask.judge.m⟧</small></div>
+<div class="lab">主张对方出钱<small>女 ⟦sym.buddy.ask.pay.f:n⟧ · 男 ⟦sym.buddy.ask.pay.m:n⟧ 篇</small></div><div class="trk"><i class="ln" style="--a:⟦sym.buddy.ask.pay.m:raw⟧;--b:⟦sym.buddy.ask.pay.f:raw⟧"></i><i class="pt ctl" style="--v:⟦sym.buddy.ask.pay.m:raw⟧"></i><i class="pt" style="--v:⟦sym.buddy.ask.pay.f:raw⟧"></i></div><div class="val"><b>⟦sym.buddy.ask.pay.f⟧</b>　<small>⟦sym.buddy.ask.pay.m⟧</small></div>
+<div class="lab">主张对方先证明自己<small>女 ⟦sym.buddy.ask.prove.f:n⟧ · 男 ⟦sym.buddy.ask.prove.m:n⟧ 篇</small></div><div class="trk"><i class="ln" style="--a:⟦sym.buddy.ask.prove.m:raw⟧;--b:⟦sym.buddy.ask.prove.f:raw⟧"></i><i class="pt ctl" style="--v:⟦sym.buddy.ask.prove.m:raw⟧"></i><i class="pt" style="--v:⟦sym.buddy.ask.prove.f:raw⟧"></i></div><div class="val"><b>⟦sym.buddy.ask.prove.f⟧</b>　<small>⟦sym.buddy.ask.prove.m⟧</small></div>
+<div class="lab">主张对方主动<small>女 ⟦sym.buddy.ask.pursue.f:n⟧ · 男 ⟦sym.buddy.ask.pursue.m:n⟧ 篇</small></div><div class="trk"><i class="ln" style="--a:⟦sym.buddy.ask.pursue.m:raw⟧;--b:⟦sym.buddy.ask.pursue.f:raw⟧"></i><i class="pt ctl" style="--v:⟦sym.buddy.ask.pursue.m:raw⟧"></i><i class="pt" style="--v:⟦sym.buddy.ask.pursue.f:raw⟧"></i></div><div class="val"><b>⟦sym.buddy.ask.pursue.f⟧</b>　<small>⟦sym.buddy.ask.pursue.m⟧</small></div>
+<div class="lab em">作者抱怨自己一方承担</div><div></div><div></div>
+<div class="lab">抱怨或反对自己一方出钱<small>女 ⟦sym.buddy.gripe.pay.f:n⟧ · 男 ⟦sym.buddy.gripe.pay.m:n⟧ 篇</small></div><div class="trk"><i class="ln" style="--a:⟦sym.buddy.gripe.pay.m:raw⟧;--b:⟦sym.buddy.gripe.pay.f:raw⟧"></i><i class="pt ctl" style="--v:⟦sym.buddy.gripe.pay.m:raw⟧"></i><i class="pt" style="--v:⟦sym.buddy.gripe.pay.f:raw⟧"></i></div><div class="val"><b>⟦sym.buddy.gripe.pay.f⟧</b>　<small>⟦sym.buddy.gripe.pay.m⟧</small></div>
+<div class="lab em">帖子默认由谁承担（同向）</div><div></div><div></div>
+<div class="lab">出钱的是男方<small>女 ⟦sym.buddy.pay.man.f:n⟧ · 男 ⟦sym.buddy.pay.man.m:n⟧ 篇</small></div><div class="trk"><i class="ln" style="--a:⟦sym.buddy.pay.man.m:raw⟧;--b:⟦sym.buddy.pay.man.f:raw⟧"></i><i class="pt ctl" style="--v:⟦sym.buddy.pay.man.m:raw⟧"></i><i class="pt" style="--v:⟦sym.buddy.pay.man.f:raw⟧"></i></div><div class="val"><b>⟦sym.buddy.pay.man.f⟧</b>　<small>⟦sym.buddy.pay.man.m⟧</small></div>
+<div class="lab">先证明自己的是男方<small>女 ⟦sym.buddy.prove.man.f:n⟧ · 男 ⟦sym.buddy.prove.man.m:n⟧ 篇</small></div><div class="trk"><i class="ln" style="--a:⟦sym.buddy.prove.man.m:raw⟧;--b:⟦sym.buddy.prove.man.f:raw⟧"></i><i class="pt ctl" style="--v:⟦sym.buddy.prove.man.m:raw⟧"></i><i class="pt" style="--v:⟦sym.buddy.prove.man.f:raw⟧"></i></div><div class="val"><b>⟦sym.buddy.prove.man.f⟧</b>　<small>⟦sym.buddy.prove.man.m⟧</small></div>
+<div class="lab">评判者是女方<small>女 ⟦sym.buddy.judge.woman.f:n⟧ · 男 ⟦sym.buddy.judge.woman.m:n⟧ 篇</small></div><div class="trk"><i class="ln" style="--a:⟦sym.buddy.judge.woman.m:raw⟧;--b:⟦sym.buddy.judge.woman.f:raw⟧"></i><i class="pt ctl" style="--v:⟦sym.buddy.judge.woman.m:raw⟧"></i><i class="pt" style="--v:⟦sym.buddy.judge.woman.f:raw⟧"></i></div><div class="val"><b>⟦sym.buddy.judge.woman.f⟧</b>　<small>⟦sym.buddy.judge.woman.m⟧</small></div>
+<div class="lab">主动的是男方<small>女 ⟦sym.buddy.pursue.man.f:n⟧ · 男 ⟦sym.buddy.pursue.man.m:n⟧ 篇</small></div><div class="trk"><i class="ln" style="--a:⟦sym.buddy.pursue.man.m:raw⟧;--b:⟦sym.buddy.pursue.man.f:raw⟧"></i><i class="pt ctl" style="--v:⟦sym.buddy.pursue.man.m:raw⟧"></i><i class="pt" style="--v:⟦sym.buddy.pursue.man.f:raw⟧"></i></div><div class="val"><b>⟦sym.buddy.pursue.man.f⟧</b>　<small>⟦sym.buddy.pursue.man.m⟧</small></div>
+<div></div><div class="ax"><span style="--v:0">0%</span><span style="--v:0.25">25%</span><span style="--v:0.5">50%</span><span style="--v:0.75">75%</span><span style="--v:1">100%</span></div><div></div>
+</div>
+<figcaption><b>图 8-2</b>　数据：本审计抓取 + 模型读帖｜搭子，切题帖，性别看不出的作者不计入｜分母：写到这个角色的帖（上两段再去掉证据句不在原文的判断）｜上段：作者认为对方应当承担（女作者帖的对方是男方，男作者帖的对方是女方），评判一行是作者主张由自己一方来挑；中段：作者对自己一方承担表示不满或反对；下段：帖子默认由哪一性别承担，两点重合 = 男女共有同一个默认｜男作者某行不到 30 篇时只看方向｜层级：结果分析，模型判断，未经人工核对</figcaption></figure>
+<div class="read">
+  <div class="k">人为什么这样做</div><div class="v">搭子帖的钱多半是各付各的。女作者招搭子也照“女方挑、男方先证明”的默认写，要求对方带照片、先介绍自己；男作者帖太少，看不出他们是否反过来这样要。</div>
+  <div class="k alt">别的解释</div><div class="v">男女作者发帖的目的相近（六类合计找对象：女 ⟦sym.all.pur.seek.f⟧、男 ⟦sym.all.pur.seek.m⟧），按女作者的用途和大类结构给男作者帖加权后，六类合计的差距基本不变（第 3.5 节表 3-2），所以差别不是“男作者帖多在吐槽”造成的。作者态度是模型判的，证据句核对只保证句子在原文里，不保证态度判对。</div>
+  <div class="k lvl">怎么量的</div><div class="v">同向：关系剧本 s_pay、s_prove、s_judge、s_pursue（v4 标签）。主张与抱怨：analysis/claim_v8.py 让 Haiku 对每个写到的角色判作者态度并摘原文，证据不在原文的判断丢弃。差值和区间见 sym.buddy.*（numbers.md 家族 17）。</div>
+</div>
+</section>
