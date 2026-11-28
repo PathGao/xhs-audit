@@ -197,3 +197,34 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 .fc-vm .c.v-no i { background: var(--em); } .fc-vm .c.v-rev i { background: var(--em-d); }
 .fc-vm .c.v-na i { background: #fff; box-shadow: inset 0 0 0 .35mm var(--ctl); }
 </style>
+<style>
+/* ===== v2.4 print layout pass (pages 2+; cover rules untouched). Later in the document than shell.html, so these win at equal specificity. ===== */
+/* chapters 02–15 continue on the current page; only chapter 01 (after the front matter) and the appendices start a new page */
+section.part:has(> .opener) { break-before: auto; margin-top: 12mm; }
+section.part:not(:has(> .opener)) + section.part:has(> .opener) { break-before: page; margin-top: 0; }
+.opener { break-after: avoid; }
+.opener + h2 { margin-top: 0; }
+/* short tables move whole; tables with 8+ body rows may split between rows (thead repeats), never leaving 1–2 rows stranded */
+.tbl { break-inside: avoid; }
+.tbl:has(tbody tr:nth-child(8)), .tbl.verdicts { break-inside: auto; }
+thead, tbody tr:nth-child(-n+2) { break-after: avoid; }
+tbody tr:nth-last-child(-n+2) { break-before: avoid; }
+/* wide tables: let header cells wrap instead of running past the margin */
+.tbl th { white-space: normal; }
+/* headings and the block they introduce stay together */
+h2, h3, .tbl > .t, figure .t { break-after: avoid; }
+p { orphans: 2; widows: 2; }
+/* slightly tighter body rhythm */
+body { line-height: 1.78; }
+p { margin-bottom: 2.8mm; }
+.read { margin: 2mm 0 5mm; }
+/* tables wider than the 172mm text block made Chrome shrink the whole PDF (~0.67x): wide tables wrap number cells and use a smaller face */
+.tbl.wide { padding-left: 3.5mm; padding-right: 3.5mm; }
+.tbl.wide table { font-size: 7.2pt; line-height: 1.4; }
+.tbl.wide th, .tbl.wide td.r { white-space: normal; }
+.tbl.wide th, .tbl.wide td { padding-left: 1.2mm; padding-right: 1.2mm; }
+.tbl.wide td:first-child, .tbl.wide th:first-child { min-width: 22mm; }
+/* row labels never squeeze to one or two characters a line */
+.tbl td:first-child { min-width: 16mm; }
+.tbl.wide small { font-size: 6.4pt; color: var(--dark); }
+</style>

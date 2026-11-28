@@ -79,6 +79,9 @@ def fill(t):
     t = re.sub(r"⟦([^⟧|]+)\|big⟧", lambda m: big(m.group(1)), t)
     t = re.sub(r"⟦([^⟧]+)⟧", lambda m: span(m.group(1)), t)
     assert "⟦" not in t
+    # anchors for the cover table of contents: the opener number names the chapter (附 -> appx)
+    t = re.sub(r'<div class="opener"><div class="big">(\w+)</div>',
+               lambda m: f'<div class="opener" id="part-{"appx" if m.group(1) == "附" else m.group(1)}"><div class="big">{m.group(1)}</div>', t)
     return t
 
 

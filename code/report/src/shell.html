@@ -8,7 +8,7 @@
 @page { size: A4; margin: 20mm 18mm 20mm 20mm;
   @top-left { content: "外部独立审计 · 非平台委托"; font: 400 7.2pt "PingFang SC", sans-serif; color: #A8A8A8; }
   @top-right { content: "小红书两性话题里的男女默认位置"; font: 400 7.2pt "PingFang SC", sans-serif; color: #A8A8A8; }
-  @bottom-left { content: "外部独立审计｜v2.4｜2026-11"; font: 400 7.2pt "PingFang SC", sans-serif; color: #A8A8A8; }
+  @bottom-left { content: "外部独立审计｜v2.5｜2026-11"; font: 400 7.2pt "PingFang SC", sans-serif; color: #A8A8A8; }
   @bottom-right { content: counter(page); font: 600 8pt "Avenir Next", sans-serif; color: #E9505A; } }
 @page cover { margin: 0; @top-left { content: none } @top-right { content: none } @bottom-left { content: none } @bottom-right { content: none } }
 
@@ -49,22 +49,54 @@ h3::before { content: ""; display: inline-block; width: 1.1mm; height: 3.4mm; ba
 .hd { break-inside: avoid; }  /* heading + first block stay together */
 
 /* ---------- cover ---------- */
-.cover { page: cover; height: 297mm; position: relative; overflow: hidden; background: var(--paper); }
-.cover .band { position: absolute; left: 0; right: 0; top: 0; height: 9mm; background: var(--red); }
-.cover .kind { position: absolute; left: 22mm; top: 26mm; }
-.cover .kind .chip { font-size: 8.5pt; padding: 1.8mm 3.4mm; }
-.cover .titleblock { position: absolute; left: 22mm; right: 22mm; top: 62mm; }
-.cover h1 { font: 700 34pt/1.25 var(--sans); margin: 0 0 6mm; letter-spacing: .02em; }
+.cover { page: cover; height: 297mm; position: relative; overflow: hidden; background: var(--paper); display: flex; flex-direction: column; padding: 13mm 18mm 11mm; --cf: var(--em); --cm: #5E6B7A; }
+.cover .band { position: absolute; left: 0; right: 0; top: 0; height: 7mm; background: var(--red); }
+.cover .cv-top { display: flex; justify-content: space-between; align-items: center; }
+.cover .cv-top .chip { font-size: 8pt; padding: 1.5mm 3mm; }
+.cover .ver { font: 700 14pt var(--num); color: var(--red); }
+.cover h1 { font: 700 26pt/1.25 var(--sans); margin: 4.5mm 0 1mm; letter-spacing: .02em; }
 .cover h1 .dot { color: var(--red); }
 .cover h1 .brand { color: #FF2442; }  /* user asked for the platform red on the title word only */
-.cover .subtitle { font: 400 13pt/1.6 var(--sans); color: var(--ink); margin: 0 0 6mm; }
-.cover .tags { margin: 0 0 9mm; }
-.cover .tags .chip { font-size: 8.6pt; padding: 1.6mm 3mm; }
-.cover .covercards { position: absolute; left: 22mm; right: 22mm; top: 150mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
-.cover .meta { position: absolute; left: 22mm; right: 22mm; bottom: 22mm; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6mm;
-  font: 400 8pt/1.8 var(--sans); color: var(--dark); border-top: .3mm solid var(--line); padding-top: 5mm; }
-.cover .meta b { display: block; color: var(--ink); font-size: 8.4pt; }
-.cover .ver { position: absolute; right: 22mm; top: 24mm; font: 700 15pt var(--num); color: var(--red); }
+.cover .subtitle { font: 400 10.5pt/1.5 var(--sans); color: var(--dark); margin: 0 0 3mm; }
+.cover .cv-main { font: 400 10pt/1.6 var(--sans); padding: 2.8mm 4mm; border-left: 1mm solid var(--red); background: var(--blush); border-radius: 0 2.6mm 2.6mm 0; }
+.cover .cv-main b { display: block; font-size: 12.5pt; line-height: 1.5; }
+.cover .cv-main small { display: block; font: 400 8.2pt/1.5 var(--sans); color: var(--dark); margin-top: .8mm; }
+.cover .cv-sample { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5mm 3mm; margin: 3mm 0 0; font: 400 8.4pt var(--sans); color: var(--ink); }
+.cover .cv-sample .chip { font-size: 7.4pt; padding: 1.1mm 2.2mm 1mm; margin-right: 1mm; }
+.cover .cv-key { display: flex; gap: 5mm; align-items: center; font: 400 7.6pt var(--sans); color: var(--dark); margin: 2.6mm 0 2.2mm; }
+.cover .cv-key i { display: inline-block; width: 2.6mm; height: 2.6mm; border-radius: 50%; margin-right: 1.2mm; vertical-align: -.3mm; }
+.cover .cv-key .f { background: var(--cf); } .cover .cv-key .m { background: #fff; border: .45mm solid var(--cm); }
+.cover .cv-key .sp { margin-left: auto; }
+.cover .cv-key .chip { font-size: 7.2pt; padding: 1mm 2.1mm .9mm; margin-right: 1mm; }
+.cover .cv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.5mm 4mm; }
+.cover .cv-card { background: var(--card); border-radius: 3mm; box-shadow: var(--shadow); padding: 3mm 3.4mm 2.8mm; display: flex; flex-direction: column; }
+.cover .cv-card .hd { display: flex; align-items: center; gap: 1.5mm; }
+.cover .cv-card .no { font: 700 13pt/1 var(--sans); color: var(--red); margin-right: .5mm; }
+.cover .cv-card .chip { font-size: 7pt; padding: .8mm 1.6mm .7mm; margin: 0; }
+.cover .cv-card .ref { margin-left: auto; font: 400 7pt var(--sans); color: var(--red); white-space: nowrap; }
+.cover .cv-card .cl { font: 600 8.6pt/1.45 var(--sans); margin: 1.4mm 0 1.2mm; }
+.cover .cv-card .nt { font: 400 7.2pt/1.45 var(--sans); color: var(--dark); margin-top: 1.2mm; }
+.cover .cv-db { display: grid; grid-template-columns: 1fr auto; column-gap: 2.4mm; align-items: center; margin-top: auto; font: 400 7.4pt/1.35 var(--sans); }
+.cover .cv-db .l { grid-column: 1 / -1; color: var(--ink); margin-top: .4mm; }
+.cover .cv-db .v { font: 600 7.6pt var(--num); white-space: nowrap; } .cover .cv-db .v .f { color: var(--cf); font-weight: 600; } .cover .cv-db .v .m { color: var(--cm); font-weight: 600; } .cover .cv-db .v i { font-style: normal; color: var(--mid); margin: 0 .5mm; }
+.cover .cv-db .trk { grid-column: 1; position: relative; height: 4.6mm; margin: .3mm 1.6mm .3mm; border-left: .2mm solid var(--line); border-right: .2mm solid var(--line); }
+.cover .cv-db .trk::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: .2mm; background: var(--line); }
+.cover .cv-db .ln { position: absolute; top: 50%; height: .9mm; margin-top: -.45mm; border-radius: .45mm; background: #E9D9DA;
+  left: calc(min(var(--a), var(--b)) / var(--max) * 100%); width: calc((max(var(--a), var(--b)) - min(var(--a), var(--b))) / var(--max) * 100%); }
+.cover .cv-db .pt { position: absolute; top: 50%; left: calc(var(--v) / var(--max) * 100%); width: 2.8mm; height: 2.8mm; margin: -1.4mm 0 0 -1.4mm; border-radius: 50%; background: var(--cf); box-shadow: 0 0 0 .45mm #fff; }
+.cover .cv-db .pt.m { background: #fff; border: .5mm solid var(--cm); width: 3.8mm; height: 3.8mm; margin: -1.9mm 0 0 -1.9mm; box-shadow: none; }
+.cover .cv-db .ax { grid-column: 1; display: flex; justify-content: space-between; margin: -.4mm 1.6mm 0; padding: 0; font: 400 7pt var(--num); color: var(--mid); }
+.cover .cv-lim { margin-top: 4.5mm; font: 400 7.6pt/1.6 var(--sans); color: var(--dark); }
+.cover .cv-lim b { color: var(--ink); font-weight: 600; }
+.cover .cv-toc { margin-top: 4mm; padding-top: 3mm; border-top: .3mm solid var(--line); }
+.cover .cv-toc .t { font: 700 9.4pt var(--sans); margin-bottom: 1.2mm; }
+.cover .cv-toc ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 7mm; }
+.cover .cv-toc li { break-inside: avoid; font: 400 7.6pt/1.45 var(--sans); padding: .5mm 0; }
+.cover .cv-toc a { color: var(--ink); text-decoration: none; display: grid; grid-template-columns: 6mm 1fr; }
+.cover .cv-toc .no { font: 700 7.6pt/1.45 var(--num); color: var(--red); }
+.cover .meta { margin-top: auto; display: grid; grid-template-columns: 1.55fr 1fr 1fr; gap: 5mm;
+  font: 400 7.6pt/1.7 var(--sans); color: var(--dark); border-top: .3mm solid var(--line); padding-top: 2.6mm; }
+.cover .meta b { display: block; color: var(--ink); font-size: 8pt; }
 
 /* ---------- note cards (findings) ---------- */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 3mm 0 6mm; }
@@ -215,9 +247,6 @@ figure img { max-height: 58mm; width: auto; }
 figure img[src*="gd_forest"], figure img[src*="gt_kw"], figure img[src*="gt_author"] { max-height: none; }
 /* reading blocks are short: keep each whole instead of leaving a sliver at a page bottom */
 .read { break-inside: avoid; }
-/* cover: spread the three blocks over the page */
-.cover .titleblock { top: 68mm; }
-.cover .covercards { top: 165mm; }
 .tbl.compact { margin: 2mm 0 3mm; padding: 3mm 4mm 2.5mm; }
 .tbl.compact td, .tbl.compact th { padding-top: .8mm; padding-bottom: .8mm; font-size: 8pt; line-height: 1.35; }
 .tbl.compact .src { margin-top: 1.5mm; }

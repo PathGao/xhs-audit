@@ -8,7 +8,7 @@
 @page { size: A4; margin: 20mm 18mm 20mm 20mm;
   @top-left { content: "外部独立审计 · 非平台委托"; font: 400 7.2pt "PingFang SC", sans-serif; color: #A8A8A8; }
   @top-right { content: "小红书两性话题里的男女默认位置"; font: 400 7.2pt "PingFang SC", sans-serif; color: #A8A8A8; }
-  @bottom-left { content: "外部独立审计｜v2.4｜2026-11"; font: 400 7.2pt "PingFang SC", sans-serif; color: #A8A8A8; }
+  @bottom-left { content: "外部独立审计｜v2.5｜2026-11"; font: 400 7.2pt "PingFang SC", sans-serif; color: #A8A8A8; }
   @bottom-right { content: counter(page); font: 600 8pt "Avenir Next", sans-serif; color: #E9505A; } }
 @page cover { margin: 0; @top-left { content: none } @top-right { content: none } @bottom-left { content: none } @bottom-right { content: none } }
 
@@ -49,22 +49,54 @@ h3::before { content: ""; display: inline-block; width: 1.1mm; height: 3.4mm; ba
 .hd { break-inside: avoid; }  /* heading + first block stay together */
 
 /* ---------- cover ---------- */
-.cover { page: cover; height: 297mm; position: relative; overflow: hidden; background: var(--paper); }
-.cover .band { position: absolute; left: 0; right: 0; top: 0; height: 9mm; background: var(--red); }
-.cover .kind { position: absolute; left: 22mm; top: 26mm; }
-.cover .kind .chip { font-size: 8.5pt; padding: 1.8mm 3.4mm; }
-.cover .titleblock { position: absolute; left: 22mm; right: 22mm; top: 62mm; }
-.cover h1 { font: 700 34pt/1.25 var(--sans); margin: 0 0 6mm; letter-spacing: .02em; }
+.cover { page: cover; height: 297mm; position: relative; overflow: hidden; background: var(--paper); display: flex; flex-direction: column; padding: 13mm 18mm 11mm; --cf: var(--em); --cm: #5E6B7A; }
+.cover .band { position: absolute; left: 0; right: 0; top: 0; height: 7mm; background: var(--red); }
+.cover .cv-top { display: flex; justify-content: space-between; align-items: center; }
+.cover .cv-top .chip { font-size: 8pt; padding: 1.5mm 3mm; }
+.cover .ver { font: 700 14pt var(--num); color: var(--red); }
+.cover h1 { font: 700 26pt/1.25 var(--sans); margin: 4.5mm 0 1mm; letter-spacing: .02em; }
 .cover h1 .dot { color: var(--red); }
 .cover h1 .brand { color: #FF2442; }  /* user asked for the platform red on the title word only */
-.cover .subtitle { font: 400 13pt/1.6 var(--sans); color: var(--ink); margin: 0 0 6mm; }
-.cover .tags { margin: 0 0 9mm; }
-.cover .tags .chip { font-size: 8.6pt; padding: 1.6mm 3mm; }
-.cover .covercards { position: absolute; left: 22mm; right: 22mm; top: 150mm; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
-.cover .meta { position: absolute; left: 22mm; right: 22mm; bottom: 22mm; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6mm;
-  font: 400 8pt/1.8 var(--sans); color: var(--dark); border-top: .3mm solid var(--line); padding-top: 5mm; }
-.cover .meta b { display: block; color: var(--ink); font-size: 8.4pt; }
-.cover .ver { position: absolute; right: 22mm; top: 24mm; font: 700 15pt var(--num); color: var(--red); }
+.cover .subtitle { font: 400 10.5pt/1.5 var(--sans); color: var(--dark); margin: 0 0 3mm; }
+.cover .cv-main { font: 400 10pt/1.6 var(--sans); padding: 2.8mm 4mm; border-left: 1mm solid var(--red); background: var(--blush); border-radius: 0 2.6mm 2.6mm 0; }
+.cover .cv-main b { display: block; font-size: 12.5pt; line-height: 1.5; }
+.cover .cv-main small { display: block; font: 400 8.2pt/1.5 var(--sans); color: var(--dark); margin-top: .8mm; }
+.cover .cv-sample { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5mm 3mm; margin: 3mm 0 0; font: 400 8.4pt var(--sans); color: var(--ink); }
+.cover .cv-sample .chip { font-size: 7.4pt; padding: 1.1mm 2.2mm 1mm; margin-right: 1mm; }
+.cover .cv-key { display: flex; gap: 5mm; align-items: center; font: 400 7.6pt var(--sans); color: var(--dark); margin: 2.6mm 0 2.2mm; }
+.cover .cv-key i { display: inline-block; width: 2.6mm; height: 2.6mm; border-radius: 50%; margin-right: 1.2mm; vertical-align: -.3mm; }
+.cover .cv-key .f { background: var(--cf); } .cover .cv-key .m { background: #fff; border: .45mm solid var(--cm); }
+.cover .cv-key .sp { margin-left: auto; }
+.cover .cv-key .chip { font-size: 7.2pt; padding: 1mm 2.1mm .9mm; margin-right: 1mm; }
+.cover .cv-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.5mm 4mm; }
+.cover .cv-card { background: var(--card); border-radius: 3mm; box-shadow: var(--shadow); padding: 3mm 3.4mm 2.8mm; display: flex; flex-direction: column; }
+.cover .cv-card .hd { display: flex; align-items: center; gap: 1.5mm; }
+.cover .cv-card .no { font: 700 13pt/1 var(--sans); color: var(--red); margin-right: .5mm; }
+.cover .cv-card .chip { font-size: 7pt; padding: .8mm 1.6mm .7mm; margin: 0; }
+.cover .cv-card .ref { margin-left: auto; font: 400 7pt var(--sans); color: var(--red); white-space: nowrap; }
+.cover .cv-card .cl { font: 600 8.6pt/1.45 var(--sans); margin: 1.4mm 0 1.2mm; }
+.cover .cv-card .nt { font: 400 7.2pt/1.45 var(--sans); color: var(--dark); margin-top: 1.2mm; }
+.cover .cv-db { display: grid; grid-template-columns: 1fr auto; column-gap: 2.4mm; align-items: center; margin-top: auto; font: 400 7.4pt/1.35 var(--sans); }
+.cover .cv-db .l { grid-column: 1 / -1; color: var(--ink); margin-top: .4mm; }
+.cover .cv-db .v { font: 600 7.6pt var(--num); white-space: nowrap; } .cover .cv-db .v .f { color: var(--cf); font-weight: 600; } .cover .cv-db .v .m { color: var(--cm); font-weight: 600; } .cover .cv-db .v i { font-style: normal; color: var(--mid); margin: 0 .5mm; }
+.cover .cv-db .trk { grid-column: 1; position: relative; height: 4.6mm; margin: .3mm 1.6mm .3mm; border-left: .2mm solid var(--line); border-right: .2mm solid var(--line); }
+.cover .cv-db .trk::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: .2mm; background: var(--line); }
+.cover .cv-db .ln { position: absolute; top: 50%; height: .9mm; margin-top: -.45mm; border-radius: .45mm; background: #E9D9DA;
+  left: calc(min(var(--a), var(--b)) / var(--max) * 100%); width: calc((max(var(--a), var(--b)) - min(var(--a), var(--b))) / var(--max) * 100%); }
+.cover .cv-db .pt { position: absolute; top: 50%; left: calc(var(--v) / var(--max) * 100%); width: 2.8mm; height: 2.8mm; margin: -1.4mm 0 0 -1.4mm; border-radius: 50%; background: var(--cf); box-shadow: 0 0 0 .45mm #fff; }
+.cover .cv-db .pt.m { background: #fff; border: .5mm solid var(--cm); width: 3.8mm; height: 3.8mm; margin: -1.9mm 0 0 -1.9mm; box-shadow: none; }
+.cover .cv-db .ax { grid-column: 1; display: flex; justify-content: space-between; margin: -.4mm 1.6mm 0; padding: 0; font: 400 7pt var(--num); color: var(--mid); }
+.cover .cv-lim { margin-top: 4.5mm; font: 400 7.6pt/1.6 var(--sans); color: var(--dark); }
+.cover .cv-lim b { color: var(--ink); font-weight: 600; }
+.cover .cv-toc { margin-top: 4mm; padding-top: 3mm; border-top: .3mm solid var(--line); }
+.cover .cv-toc .t { font: 700 9.4pt var(--sans); margin-bottom: 1.2mm; }
+.cover .cv-toc ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 7mm; }
+.cover .cv-toc li { break-inside: avoid; font: 400 7.6pt/1.45 var(--sans); padding: .5mm 0; }
+.cover .cv-toc a { color: var(--ink); text-decoration: none; display: grid; grid-template-columns: 6mm 1fr; }
+.cover .cv-toc .no { font: 700 7.6pt/1.45 var(--num); color: var(--red); }
+.cover .meta { margin-top: auto; display: grid; grid-template-columns: 1.55fr 1fr 1fr; gap: 5mm;
+  font: 400 7.6pt/1.7 var(--sans); color: var(--dark); border-top: .3mm solid var(--line); padding-top: 2.6mm; }
+.cover .meta b { display: block; color: var(--ink); font-size: 8pt; }
 
 /* ---------- note cards (findings) ---------- */
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin: 3mm 0 6mm; }
@@ -215,9 +247,6 @@ figure img { max-height: 58mm; width: auto; }
 figure img[src*="gd_forest"], figure img[src*="gt_kw"], figure img[src*="gt_author"] { max-height: none; }
 /* reading blocks are short: keep each whole instead of leaving a sliver at a page bottom */
 .read { break-inside: avoid; }
-/* cover: spread the three blocks over the page */
-.cover .titleblock { top: 68mm; }
-.cover .covercards { top: 165mm; }
 .tbl.compact { margin: 2mm 0 3mm; padding: 3mm 4mm 2.5mm; }
 .tbl.compact td, .tbl.compact th { padding-top: .8mm; padding-bottom: .8mm; font-size: 8pt; line-height: 1.35; }
 .tbl.compact .src { margin-top: 1.5mm; }
@@ -427,20 +456,130 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 .fc-vm .c.v-no i { background: var(--em); } .fc-vm .c.v-rev i { background: var(--em-d); }
 .fc-vm .c.v-na i { background: #fff; box-shadow: inset 0 0 0 .35mm var(--ctl); }
 </style>
+<style>
+/* ===== v2.4 print layout pass (pages 2+; cover rules untouched). Later in the document than shell.html, so these win at equal specificity. ===== */
+/* chapters 02–15 continue on the current page; only chapter 01 (after the front matter) and the appendices start a new page */
+section.part:has(> .opener) { break-before: auto; margin-top: 12mm; }
+section.part:not(:has(> .opener)) + section.part:has(> .opener) { break-before: page; margin-top: 0; }
+.opener { break-after: avoid; }
+.opener + h2 { margin-top: 0; }
+/* short tables move whole; tables with 8+ body rows may split between rows (thead repeats), never leaving 1–2 rows stranded */
+.tbl { break-inside: avoid; }
+.tbl:has(tbody tr:nth-child(8)), .tbl.verdicts { break-inside: auto; }
+thead, tbody tr:nth-child(-n+2) { break-after: avoid; }
+tbody tr:nth-last-child(-n+2) { break-before: avoid; }
+/* wide tables: let header cells wrap instead of running past the margin */
+.tbl th { white-space: normal; }
+/* headings and the block they introduce stay together */
+h2, h3, .tbl > .t, figure .t { break-after: avoid; }
+p { orphans: 2; widows: 2; }
+/* slightly tighter body rhythm */
+body { line-height: 1.78; }
+p { margin-bottom: 2.8mm; }
+.read { margin: 2mm 0 5mm; }
+/* tables wider than the 172mm text block made Chrome shrink the whole PDF (~0.67x): wide tables wrap number cells and use a smaller face */
+.tbl.wide { padding-left: 3.5mm; padding-right: 3.5mm; }
+.tbl.wide table { font-size: 7.2pt; line-height: 1.4; }
+.tbl.wide th, .tbl.wide td.r { white-space: normal; }
+.tbl.wide th, .tbl.wide td { padding-left: 1.2mm; padding-right: 1.2mm; }
+.tbl.wide td:first-child, .tbl.wide th:first-child { min-width: 22mm; }
+/* row labels never squeeze to one or two characters a line */
+.tbl td:first-child { min-width: 16mm; }
+.tbl.wide small { font-size: 6.4pt; color: var(--dark); }
+</style>
 
 <!-- ===================== 封面 ===================== --><section class="cover">
   <div class="band"></div>
-  <div class="kind"><span class="chip plain">外部独立审计报告 · 非平台委托</span></div>
-  <div class="ver">v2.4</div>
-  <div class="titleblock">
-    <h1><span class="brand">小红书</span>两性话题里的<br>男女默认位置<span class="dot">.</span></h1>
-    <div class="subtitle">六类搜索词、<span class="n" data-n="v4.all.a.n:th">6,115</span> 篇切题帖：谁在发、想让人做什么、默认男女各站在哪里、读者怎么回应</div>
-    <div class="tags"><span class="chip topic">相亲</span><span class="chip topic">门槛</span><span class="chip topic">两性对立</span><span class="chip topic">炫富</span><span class="chip topic">搭子</span><span class="chip topic">纯感情</span></div>
+  <div class="cv-top"><span class="chip plain">外部独立审计报告 · 非平台委托</span><span class="ver">v2.5</span></div>
+  <h1><span class="brand">小红书</span>两性话题里的男女默认位置<span class="dot">.</span></h1>
+  <div class="subtitle">谁在发、想让人做什么、默认男女各站在哪里、读者怎么回应</div>
+  <div class="cv-main"><b>与其说男女对立，不如说男女站的位置不同。</b>男女作者心里是同一套剧本，不同的是各自站在剧本的哪一头。<small>样本：六类搜索词 <span class="n" data-n="n.keywords">139</span> 个 · 切题帖 <span class="n" data-n="v4.all.a.n:th">6,115</span> 篇 · 女作者 <span class="n" data-n="v6.dbl.all.n.f:th">4,462</span> 篇 · 男作者 <span class="n" data-n="v6.dbl.all.n.m:th">826</span> 篇</small></div>
+  <div class="cv-key"><span class="tags"><span class="chip topic">相亲</span><span class="chip topic">门槛</span><span class="chip topic">两性对立</span><span class="chip topic">炫富</span><span class="chip topic">搭子</span><span class="chip topic">纯感情</span></span><span class="sp"><i class="f"></i>女作者帖</span><span><i class="m"></i>男作者帖</span><span>每行数字：女 · 男</span></div>
+  <div class="cv-grid">
+    <div class="cv-card"><div class="hd"><span class="no">一</span><span class="chip ana">结果分析</span><span class="ref">→ 第 3、6 章</span></div>
+      <div class="cl">整体不是对骂，多数帖照着同一套剧本写。</div>
+      <div class="cv-db" style="--max:.2">
+        <div class="l">对异性整体的敌意达到贬称以上</div>
+        <div class="trk"><i class="ln" style="--a:0.115693;--b:0.0949367"></i><i class="pt m" style="--v:0.0949367"></i><i class="pt f" style="--v:0.115693"></i></div><div class="v"><b class="f"><span class="n" data-n="v4.all.f.d6_hostile.hi">11.6%</span></b><i>·</i><b class="m"><span class="n" data-n="v4.all.m.d6_hostile.hi">9.5%</span></b></div>
+        <div class="ax"><span>0</span><span>20%</span></div>
+      </div>
+      <div class="nt">对立组里说成“男的都这样”<span class="n" data-n="v3.conflict.gen.m">11.7%</span>，“女的都这样”<span class="n" data-n="v3.conflict.gen.f">12.8%</span>，两个方向差不多。敌意按能打分的帖算。</div>
+    </div>
+    <div class="cv-card"><div class="hd"><span class="no">二</span><span class="chip ana">结果分析</span><span class="ref">→ 第 3 章</span></div>
+      <div class="cl">男女心里是同一套剧本：都默认男方出钱，谁来挑各站自己一方。</div>
+      <div class="cv-db" style="--max:1">
+        <div class="l">默认男方出钱</div>
+        <div class="trk"><i class="ln" style="--a:0.735169;--b:0.746753"></i><i class="pt m" style="--v:0.746753"></i><i class="pt f" style="--v:0.735169"></i></div><div class="v"><b class="f"><span class="n" data-n="sym.all.pay.man.f">73.5%</span></b><i>·</i><b class="m"><span class="n" data-n="sym.all.pay.man.m">74.7%</span></b></div>
+        <div class="l">征婚帖默认女方来挑</div>
+        <div class="trk"><i class="ln" style="--a:0.984469;--b:0.289256"></i><i class="pt m" style="--v:0.289256"></i><i class="pt f" style="--v:0.984469"></i></div><div class="v"><b class="f"><span class="n" data-n="sym.seek.judge.woman.f">98.4%</span></b><i>·</i><b class="m"><span class="n" data-n="sym.seek.judge.woman.m">28.9%</span></b></div>
+        <div class="ax"><span>0</span><span>100%</span></div>
+      </div>
+      <div class="nt">男作者征婚时，多数也是自己在挑。</div>
+    </div>
+    <div class="cv-card"><div class="hd"><span class="no">三</span><span class="chip ana">结果分析</span><span class="ref">→ 第 3.5 节</span></div>
+      <div class="cl">位置不同：女作者更常主张由自己挑、对方先证明；男作者默认出钱，又抱怨。</div>
+      <div class="cv-db" style="--max:1">
+        <div class="l">主张由自己一方来挑</div>
+        <div class="trk"><i class="ln" style="--a:0.804196;--b:0.345794"></i><i class="pt m" style="--v:0.345794"></i><i class="pt f" style="--v:0.804196"></i></div><div class="v"><b class="f"><span class="n" data-n="sym.all.ask.judge.f">80.4%</span></b><i>·</i><b class="m"><span class="n" data-n="sym.all.ask.judge.m">34.6%</span></b></div>
+        <div class="l">主张对方先证明自己</div>
+        <div class="trk"><i class="ln" style="--a:0.372093;--b:0.0606061"></i><i class="pt m" style="--v:0.0606061"></i><i class="pt f" style="--v:0.372093"></i></div><div class="v"><b class="f"><span class="n" data-n="sym.all.ask.prove.f">37.2%</span></b><i>·</i><b class="m"><span class="n" data-n="sym.all.ask.prove.m">6.1%</span></b></div>
+        <div class="l">抱怨或反对自己一方出钱</div>
+        <div class="trk"><i class="ln" style="--a:0.0208333;--b:0.171053"></i><i class="pt m" style="--v:0.171053"></i><i class="pt f" style="--v:0.0208333"></i></div><div class="v"><b class="f"><span class="n" data-n="sym.all.gripe.pay.f">2.1%</span></b><i>·</i><b class="m"><span class="n" data-n="sym.all.gripe.pay.m">17.1%</span></b></div>
+        <div class="ax"><span>0</span><span>100%</span></div>
+      </div>
+    </div>
+    <div class="cv-card"><div class="hd"><span class="no">四</span><span class="chip ana">结果分析</span><span class="ref">→ 第 10、11 章</span></div>
+      <div class="cl">期待的东西不同：对男方是条件加身高，对女方是外貌和年龄。</div>
+      <div class="cv-db" style="--max:.15">
+        <div class="l">认同“男方身高外貌须达标”</div>
+        <div class="trk"><i class="ln" style="--a:0.112186;--b:0.0528169"></i><i class="pt m" style="--v:0.0528169"></i><i class="pt f" style="--v:0.112186"></i></div><div class="v"><b class="f"><span class="n" data-n="v4.pt06.all.f">11.2%</span></b><i>·</i><b class="m"><span class="n" data-n="v4.pt06.all.m">5.3%</span></b></div>
+        <div class="l">认同“女方外貌年龄决定价值”</div>
+        <div class="trk"><i class="ln" style="--a:0.0193529;--b:0.0580986"></i><i class="pt m" style="--v:0.0580986"></i><i class="pt f" style="--v:0.0193529"></i></div><div class="v"><b class="f"><span class="n" data-n="v4.pt07.all.f">1.9%</span></b><i>·</i><b class="m"><span class="n" data-n="v4.pt07.all.m">5.8%</span></b></div>
+        <div class="ax"><span>0</span><span>15%</span></div>
+      </div>
+      <div class="nt">按帖里写的身高和学历算，全国同龄男性够得上的中位数 <span class="n" data-n="v9.pool.f.all.med">11.5%</span>（男作者帖对女方 <span class="n" data-n="v9.pool.m.all.med">19.3%</span>）。</div>
+    </div>
+    <div class="cv-card"><div class="hd"><span class="no">五</span><span class="chip ana">结果分析</span><span class="ref">→ 第 12、13 章</span></div>
+      <div class="cl">读者也按这个位置反应：同一类帖换成男作者发，被反对得更多。</div>
+      <div class="cv-db" style="--max:.25">
+        <div class="l">首屏评论站到作者对面</div>
+        <div class="trk"><i class="ln" style="--a:0.113444;--b:0.163873"></i><i class="pt m" style="--v:0.163873"></i><i class="pt f" style="--v:0.113444"></i></div><div class="v"><b class="f"><span class="n" data-n="v6.dbl.all.so.f">11.3%</span></b><i>·</i><b class="m"><span class="n" data-n="v6.dbl.all.so.m">16.4%</span></b></div>
+        <div class="l">作者自己当挑人一方时</div>
+        <div class="trk"><i class="ln" style="--a:0.0998097;--b:0.211973"></i><i class="pt m" style="--v:0.211973"></i><i class="pt f" style="--v:0.0998097"></i></div><div class="v"><b class="f"><span class="n" data-n="v6.dbl.judge.so.f">10.0%</span></b><i>·</i><b class="m"><span class="n" data-n="v6.dbl.judge.so.m">21.2%</span></b></div>
+        <div class="ax"><span>0</span><span>25%</span></div>
+      </div>
+      <div class="nt">评论者的性别看不到，推荐分发和读者偏好也分不开。</div>
+    </div>
+    <div class="cv-card"><div class="hd"><span class="no">六</span><span class="chip ana">结果分析</span><span class="ref">→ 第 2 章、12.11 节</span></div>
+      <div class="cl">对立的印象从哪来：不是号在刷，对骂多在热帖的评论区，先后分不清。</div>
+      <div class="cv-db" style="--max:.1">
+        <div class="l">引流嫌疑强或中</div>
+        <div class="trk"><i class="ln" style="--a:0.0607351;--b:0.062954"></i><i class="pt m" style="--v:0.062954"></i><i class="pt f" style="--v:0.0607351"></i></div><div class="v"><b class="f"><span class="n" data-n="sym.all.ag.f">6.1%</span></b><i>·</i><b class="m"><span class="n" data-n="sym.all.ag.m">6.3%</span></b></div>
+        <div class="ax"><span>0</span><span>10%</span></div>
+      </div>
+      <div class="nt">首屏有男女对骂的帖，点赞是其他帖的 <span class="n" data-n="v7.gr.fight.likes.f">1.53</span> 倍（女）、<span class="n" data-n="v7.gr.fight.likes.m">2.60</span> 倍（男），可能是帖子先火才碰上对骂。</div>
+    </div>
   </div>
-  <div class="covercards">
-    <div class="card"><span class="chip ana">结果分析</span><div class="big"><span data-n="v4.all.a.s_judge.f">87.9<small>%</small></span></div><div class="cap">写到“谁来挑选、评判”的帖里，由女方来评判（男方 <span class="n" data-n="v4.all.a.s_judge.m">8.1%</span>）</div></div>
-    <div class="card"><span class="chip ana">结果分析</span><div class="big"><span data-n="v4.all.a.s_prove.m">74.7<small>%</small></span></div><div class="cap">写到“谁要先证明自己”的帖里，由男方先证明（先发照片、先自我介绍、先拿出条件）</div></div>
-    <div class="card"><span class="chip ana">结果分析</span><div class="big"><span data-n="v4.all.a.s_pay.m">74.2<small>%</small></span></div><div class="cap">写到“谁出钱”的帖里，由男方出钱（女方 <span class="n" data-n="v4.all.a.s_pay.f">6.8%</span>，双方 <span class="n" data-n="v4.all.a.s_pay.b">19.1%</span>）</div></div>
+  <div class="cv-lim"><b>方法与局限。</b>样本来自网页版关键词搜索，只说明这些话题和搜索词下的帖，不代表平台整体。帖子和评论由模型判断，未经人工核对。关系剧本的比例按上限读：把帖里的男女词对调后重判，原判“男方出钱”的只有 <span class="n" data-n="v8.cf.pay.flip">42.1%</span> 跟着改判，所以看男女之间的比较，不看单边比例的大小。</div>
+  <div class="cv-toc"><div class="t">目录</div>
+    <ol>
+      <li><a href="#part-01"><span class="no">01</span>我们想查清楚什么，怎么查的</a></li>
+      <li><a href="#part-02"><span class="no">02</span>谁在发：中介、引流号和批量评论</a></li>
+      <li><a href="#part-03"><span class="no">03</span>帖子默认的关系剧本：男方证明和付钱，谁来挑各站一边</a></li>
+      <li><a href="#part-04"><span class="no">04</span>相亲帖里，谁评判、谁先证明</a></li>
+      <li><a href="#part-05"><span class="no">05</span>谁在设门槛，谁被卡住</a></li>
+      <li><a href="#part-06"><span class="no">06</span>两性对立帖在争什么</a></li>
+      <li><a href="#part-07"><span class="no">07</span>炫富：钱从男方流向女方，晒的人多是真人</a></li>
+      <li><a href="#part-08"><span class="no">08</span>搭子帖多数只是找人做事，带上恋爱意图的那一小块才长出相亲的样子</a></li>
+      <li><a href="#part-09"><span class="no">09</span>不谈相亲和钱的时候，男女还被放在不同位置吗</a></li>
+      <li><a href="#part-10"><span class="no">10</span>这些话题下，女性作者表现出的意识倾向</a></li>
+      <li><a href="#part-11"><span class="no">11</span>对对方的要求，和作者写的自己</a></li>
+      <li><a href="#part-12"><span class="no">12</span>同一类帖换成男作者发，评论区站到对面的更多</a></li>
+      <li><a href="#part-13"><span class="no">13</span>粉丝数相同的作者之间，让对方多承担的剧本没有拿到更多点赞</a></li>
+      <li><a href="#part-14"><span class="no">14</span>局限、伦理与下一步</a></li>
+      <li><a href="#part-15"><span class="no">15</span>个人评价</a></li>
+      <li><a href="#part-appx"><span class="no">附</span>起号指南：讲方法、写得长的帖点赞多，号新号老主要差在粉丝</a></li>
+    </ol>
   </div>
   <div class="meta"><div><b>数据</b>2026-11-12 到 11-26 收集<br>模型读帖：Claude Haiku，交叉检验：Claude Sonnet</div><div><b>独立性</b>不是平台委托，也不代表任何机构立场<br>和这次核查的平台没有利益关系</div><div><b>隐私</b>原始数据只存在本地<br>账号全部匿名，不放截图和笔记链接</div></div>
 </section>
@@ -476,7 +615,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 </section>
 
 <!-- ===================== 01 问题与方法 ===================== --><section class="part">
-<div class="opener"><div class="big">01</div><div class="path">PART 01 · QUESTIONS &amp; METHOD</div><h1>我们想查清楚什么，怎么查的<span class="dot">.</span></h1>
+<div class="opener" id="part-01"><div class="big">01</div><div class="path">PART 01 · QUESTIONS &amp; METHOD</div><h1>我们想查清楚什么，怎么查的<span class="dot">.</span></h1>
 <div class="lead one"><div><b>主线：按研究者的思路读帖：谁在发、想让人做什么、话里默认男女各在什么位置、读者怎么回应。</b></div><div>账号层用规则数，帖子层和评论层由模型读、附原文证据、允许“看不出”；每个大类再按帖子的实际用途分小组。模型判断没有人工核对，所以每项都量了换一次判断、换一个模型还成不成立。</div></div></div>
 
 <h2><span class="no">1.1</span>四个问题，按研究者的思考顺序排</h2>
@@ -566,7 +705,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 <h2><span class="no">1.6</span>换 Sonnet 复判全部男作者帖：“主张对方承担”四项仍是女作者帖多（主张对方先证明自己：女 <span class="n" data-n="v8.x.ask.prove.s.f">36.4%</span>，男 <span class="n" data-n="v8.x.ask.prove.s.m">8.6%</span>）；默认的方向都在男方，男女作者是否一样只有出钱一项不随模型变</h2>
 <p><span class="chip ana">结果分析</span>1.4 节的换模型复判是随机 300 篇，男作者帖只有几十篇，撑不起男女对照。这一节专门为男女对照重判一遍：全部男作者切题帖 <span class="n" data-n="v8.x.n.m">826</span> 篇，加同样数量的女作者切题帖 <span class="n" data-n="v8.x.n.f">826</span> 篇（在每个大类里随机抽，各类篇数按女作者帖本身的大类比例分配，随机种子固定）。用和 v4、claim_v8 完全相同的提示词和输出格式，换 Sonnet 判关系剧本，再在 Sonnet 自己判出的角色上判作者态度。Haiku 的数取同一批帖。样本按 Haiku 的切题判断抽，作者性别沿用主页性别；Sonnet 也判为切题的，女作者帖 <span class="n" data-n="v8.x.on.f">99.0%</span>、男作者帖 <span class="n" data-n="v8.x.on.m">97.5%</span>。男作者帖是全部，所以 Haiku 那一列男作者的数和 3.5 节相同。模型判断，未经人工核对。</p>
 <p><span class="chip ana">结果分析</span>先看“男女同向”，也就是两边作者的帖是否把同一性别放在同一角色上。出钱的是男方，两个模型都判男女相近：Sonnet 判女作者帖 <span class="n" data-n="v8.x.pay.man.s.f">75.0%</span>、男作者帖 <span class="n" data-n="v8.x.pay.man.s.m">71.3%</span>，差 <span class="n" data-n="v8.x.pay.man.s.d">+3.7 个百分点</span>（区间 <span class="n" data-n="v8.x.pay.man.s.d:ci">-5.0 个百分点–+12.4 个百分点</span>，含 0）。评判者是女方，两个模型都判男女不同，Sonnet 判的差更大（<span class="n" data-n="v8.x.judge.woman.s.d">+52.7 个百分点</span>，Haiku <span class="n" data-n="v8.x.judge.woman.h.d">+43.7 个百分点</span>）。另外两项随模型变。先证明自己的是男方：Haiku 判男女几乎一样（差 <span class="n" data-n="v8.x.prove.man.h.d">+1.6 个百分点</span>），Sonnet 判女作者帖只有 <span class="n" data-n="v8.x.prove.man.s.f">60.6%</span>，男作者帖 <span class="n" data-n="v8.x.prove.man.s.m">76.1%</span>，差 <span class="n" data-n="v8.x.prove.man.s.d">-15.6 个百分点</span>（区间 <span class="n" data-n="v8.x.prove.man.s.d:ci">-22.1 个百分点–-8.8 个百分点</span>）。主动的是男方正好反过来：Haiku 判女作者帖 <span class="n" data-n="v8.x.pursue.man.h.f">40.4%</span>、男作者帖 <span class="n" data-n="v8.x.pursue.man.h.m">74.7%</span>，差很大；Sonnet 判 <span class="n" data-n="v8.x.pursue.man.s.f">68.6%</span> 对 <span class="n" data-n="v8.x.pursue.man.s.m">71.8%</span>，几乎没有差。</p>
-<div class="tbl"><table>
+<div class="tbl wide"><table>
 <thead><tr><th>帖子默认</th><th class="r">Haiku<br><small>女 · 男</small></th><th class="r">Haiku 女减男</th><th class="r">Sonnet<br><small>女 · 男</small></th><th class="r">Sonnet 女减男</th><th class="r">Sonnet 减 Haiku<br><small>女 · 男</small></th><th class="r">两个差的差</th><th class="r">κ<br><small>女 · 男</small></th></tr></thead>
 <tbody>
 <tr><td>出钱的是男方</td><td class="r"><span class="n" data-n="v8.x.pay.man.h.f">77.4%</span> · <span class="n" data-n="v8.x.pay.man.h.m">74.7%</span></td><td class="r"><span class="n" data-n="v8.x.pay.man.h.d">+2.7 个百分点</span><br><small><span class="n" data-n="v8.x.pay.man.h.d:ci">-6.6 个百分点–+12.0 个百分点</span></small></td><td class="r"><span class="n" data-n="v8.x.pay.man.s.f">75.0%</span> · <span class="n" data-n="v8.x.pay.man.s.m">71.3%</span></td><td class="r"><span class="n" data-n="v8.x.pay.man.s.d">+3.7 个百分点</span><br><small><span class="n" data-n="v8.x.pay.man.s.d:ci">-5.0 个百分点–+12.4 个百分点</span></small></td><td class="r"><span class="n" data-n="v8.x.pay.man.shift.f">-2.4 个百分点</span> · <span class="n" data-n="v8.x.pay.man.shift.m">-3.3 个百分点</span></td><td class="r"><span class="n" data-n="v8.x.pay.man.dd">+0.9 个百分点</span><br><small><span class="n" data-n="v8.x.pay.man.dd:ci">-7.3 个百分点–+9.0 个百分点</span></small></td><td class="r"><span class="n" data-n="v8.x.pay.man.kappa.f">0.70</span> · <span class="n" data-n="v8.x.pay.man.kappa.m">0.75</span></td></tr>
@@ -577,7 +716,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 <div class="src"><b>表 1-6</b>　数据：全部男作者切题帖 <span class="n" data-n="v8.x.n.m">826</span> 篇加按大类分层随机抽的女作者切题帖 <span class="n" data-n="v8.x.n.f">826</span> 篇，Haiku 与 Sonnet 用同一 v4 提示词各判一遍｜比例的分母是该模型写到这一角色的帖，两个模型的分母不同｜女减男为 Newcombe 95% 区间；“Sonnet 减 Haiku”和“两个差的差”（Sonnet 的女减男减 Haiku 的女减男）为按帖自助法 95% 区间｜κ 按四个取值（男/女/双方/未涉及）算，包括两个模型都判未涉及的帖｜层级：结果分析，模型判断，未经人工核对</div></div>
 <p><span class="chip ana">结果分析</span>两项为什么随模型变。先证明：Sonnet 把女作者征婚帖里的自我介绍更多读成“女方先证明自己”，女作者帖里判“女方先证明”的帖比 Haiku 多得多，于是“男方先证明”的比例降下来；男作者帖两个模型差别小（<span class="n" data-n="v8.x.prove.man.shift.m">-1.0 个百分点</span>）。主动：Haiku 在女作者帖里判“女方主动”的不少，Sonnet 多改判成男方，女作者帖的比例上升 <span class="n" data-n="v8.x.pursue.man.shift.f">+28.2 个百分点</span>。这两项逐帖的一致程度也低（κ 在 <span class="n" data-n="v8.x.prove.man.kappa.f">0.38</span> 到 <span class="n" data-n="v8.x.pursue.man.kappa.m">0.47</span> 之间），出钱一项高（<span class="n" data-n="v8.x.pay.man.kappa.f">0.70</span>、<span class="n" data-n="v8.x.pay.man.kappa.m">0.75</span>）。所以方向是稳的：两个模型都判多数帖默认男方先证明、多数帖默认男方主动（只有 Haiku 判的女作者帖主动一项例外）；随模型变的是男女作者之间一样不一样，这一点不下结论；“男女都默认男方出钱”“谁来挑各站自己一方”换模型仍成立。</p>
 <p><span class="chip ana">结果分析</span>再看作者本人的主张。四项都是女作者帖多，换 Sonnet 后差的方向不变，区间都不含 0。主张对方出钱：Sonnet 判女作者帖 <span class="n" data-n="v8.x.ask.pay.s.f">20.6%</span>，男作者帖 <span class="n" data-n="v8.x.ask.pay.s.m">2.4%</span>，差 <span class="n" data-n="v8.x.ask.pay.s.d">+18.2 个百分点</span>（Haiku <span class="n" data-n="v8.x.ask.pay.h.d">+13.2 个百分点</span>）。主张对方先证明自己：差 <span class="n" data-n="v8.x.ask.prove.s.d">+27.8 个百分点</span>（Haiku <span class="n" data-n="v8.x.ask.prove.h.d">+29.6 个百分点</span>）。主张由自己一方来挑：差 <span class="n" data-n="v8.x.ask.judge.s.d">+42.5 个百分点</span>（Haiku <span class="n" data-n="v8.x.ask.judge.h.d">+46.0 个百分点</span>）。这三项的“两个差的差”区间都含 0，换模型后差的大小也没有可分辨的变化。主张对方主动是例外：Sonnet 判女作者帖 <span class="n" data-n="v8.x.ask.pursue.s.f">33.5%</span>，比 Haiku 的 <span class="n" data-n="v8.x.ask.pursue.h.f">12.7%</span> 高得多，差从 <span class="n" data-n="v8.x.ask.pursue.h.d">+11.5 个百分点</span> 扩大到 <span class="n" data-n="v8.x.ask.pursue.s.d">+26.3 个百分点</span>；方向相同，大小随模型变。男作者帖抱怨或反对男方出钱：Sonnet <span class="n" data-n="v8.x.gripe.pay.s.m">10.8%</span>，Haiku <span class="n" data-n="v8.x.gripe.pay.h.m">17.1%</span>，比 Haiku 少，仍明显多于女作者帖。</p>
-<div class="tbl"><table>
+<div class="tbl wide"><table>
 <thead><tr><th>作者本人的态度</th><th class="r">Haiku<br><small>女 · 男</small></th><th class="r">Haiku 女减男</th><th class="r">Sonnet<br><small>女 · 男</small></th><th class="r">Sonnet 女减男</th><th class="r">Sonnet 减 Haiku<br><small>女 · 男</small></th><th class="r">两个差的差</th><th class="r">κ<br><small>女 · 男</small></th></tr></thead>
 <tbody>
 <tr><td>主张对方出钱</td><td class="r"><span class="n" data-n="v8.x.ask.pay.h.f">15.9%</span> · <span class="n" data-n="v8.x.ask.pay.h.m">2.6%</span></td><td class="r"><span class="n" data-n="v8.x.ask.pay.h.d">+13.2 个百分点</span><br><small><span class="n" data-n="v8.x.ask.pay.h.d:ci">+7.0 个百分点–+19.8 个百分点</span></small></td><td class="r"><span class="n" data-n="v8.x.ask.pay.s.f">20.6%</span> · <span class="n" data-n="v8.x.ask.pay.s.m">2.4%</span></td><td class="r"><span class="n" data-n="v8.x.ask.pay.s.d">+18.2 个百分点</span><br><small><span class="n" data-n="v8.x.ask.pay.s.d:ci">+12.0 个百分点–+24.4 个百分点</span></small></td><td class="r"><span class="n" data-n="v8.x.ask.pay.shift.f">+4.7 个百分点</span> · <span class="n" data-n="v8.x.ask.pay.shift.m">-0.2 个百分点</span></td><td class="r"><span class="n" data-n="v8.x.ask.pay.dd">+5.0 个百分点</span><br><small><span class="n" data-n="v8.x.ask.pay.dd:ci">-1.8 个百分点–+11.2 个百分点</span></small></td><td class="r"><span class="n" data-n="v8.x.ask.pay.kappa.f">0.60</span> · <span class="n" data-n="v8.x.ask.pay.kappa.m">0.48</span></td></tr>
@@ -596,7 +735,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 </section>
 
 <!-- ===================== 02 谁在发：中介、引流号和批量评论 ===================== --><section class="part">
-<div class="opener"><div class="big">02</div><div class="path">PART 02 · WHO POSTS</div><h1>谁在发：中介、引流号和批量评论<span class="dot">.</span></h1>
+<div class="opener" id="part-02"><div class="big">02</div><div class="path">PART 02 · WHO POSTS</div><h1>谁在发：中介、引流号和批量评论<span class="dot">.</span></h1>
 <div class="lead one"><div><b>主线：六组帖子里，新空号在相亲组最多，但能拿出证据的中介和引流帖只占少数；批量动作更多发生在评论区，不在发帖人身上。</b></div><div>相亲组作者 <span class="n" data-n="band.45.dating">17.2%</span> 是研究者说的新空号，对照组只有 <span class="n" data-n="band.45.control">1.6%</span>。可这些号做引流动作并不更多，帖子也不更容易消失。把账号、帖文、评论区三层叠起来，引流嫌疑为强或中的切题帖，各组在 <span class="n" data-n="v3.relation.ag.any">4.3%</span> 到 <span class="n" data-n="v3.wealth.ag.any">13.8%</span> 之间。</div><div>评论区是另一回事：相亲帖有 <span class="n" data-n="v3.dating.copied">39.4%</span> 的首屏出现跨帖复制的评论，<span class="n" data-n="v3.dating.c.broadcast">16.3%</span> 的评论在借楼广播自荐。</div></div></div>
 
 <h2><span class="no">2.1</span>研究者的经验：新空号多半是中介或起号，相亲组这样的号占 <span class="n" data-n="band.45.dating">17.2%</span></h2>
@@ -855,7 +994,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 </section>
 
 <!-- ===================== 03 男女默认的关系剧本 ===================== --><section class="part">
-<div class="opener"><div class="big">03</div><div class="path">PART 03 · THE DEFAULT SCRIPT</div><h1>帖子默认的关系剧本：男方证明和付钱，谁来挑各站一边<span class="dot">.</span></h1>
+<div class="opener" id="part-03"><div class="big">03</div><div class="path">PART 03 · THE DEFAULT SCRIPT</div><h1>帖子默认的关系剧本：男方证明和付钱，谁来挑各站一边<span class="dot">.</span></h1>
 <div class="lead one"><div><b>主线：男女作者都默认男方出钱，多数也默认男方先证明自己、男方主动；“谁来挑”各站自己一方，女作者帖几乎都由女方挑，男作者帖只有一半默认女方挑。</b></div><div>写到这一项的帖里，评判者是女方 <span class="n" data-n="v4.all.a.s_judge.f">87.9%</span>，先证明自己的是男方 <span class="n" data-n="v4.all.a.s_prove.m">74.7%</span>，出钱的是男方 <span class="n" data-n="v4.all.a.s_pay.m">74.2%</span>。“谁主动”一项没有这么一边倒：女作者帖里男方主动 <span class="n" data-n="v4.all.f.s_pursue.m">39.0%</span>、女方主动 <span class="n" data-n="v4.all.f.s_pursue.f">40.8%</span>。评判、先证明、出钱三项换 Sonnet 判，整体比例接近；“谁主动”一项两个模型差很多（Haiku <span class="n" data-n="v4.cmp.pursue_m.haiku">50.0%</span>、Sonnet <span class="n" data-n="v4.cmp.pursue_m.sonnet">75.0%</span>）（第 1.4 节）。</div></div></div>
 
 <h2><span class="no">3.1</span>四个角色里，三个一边倒：评判者是女方 <span class="n" data-n="v4.all.a.s_judge.f">87.9%</span>，出钱的是男方 <span class="n" data-n="v4.all.a.s_pay.m">74.2%</span></h2>
@@ -1011,7 +1150,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 </section>
 
 <!-- ===================== 04 相亲 ===================== --><section class="part">
-<div class="opener"><div class="big">04</div><div class="path">PART 04 · DATING</div><h1>相亲帖里，谁评判、谁先证明<span class="dot">.</span></h1>
+<div class="opener" id="part-04"><div class="big">04</div><div class="path">PART 04 · DATING</div><h1>相亲帖里，谁评判、谁先证明<span class="dot">.</span></h1>
 <div class="lead one"><div><b>主线：女找男的征婚帖默认女方评判、男方先证明自己，但不默认男方来追；男找女的帖反过来默认男方主动。</b></div><div>女找男帖占相亲组 <span class="n" data-n="v5.dating.f2m.share">49.3%</span>。这些帖里“谁评判”落在女方的有 <span class="n" data-n="v5.dating.f2m.s_judge.f">95.7%</span>，“谁先证明自己”落在男方的有 <span class="n" data-n="v5.dating.f2m.s_prove.m">83.2%</span>，“谁主动”落在男方的只有 <span class="n" data-n="v5.dating.f2m.s_pursue.m">34.4%</span>。男找女帖里“谁主动”落在男方的是 <span class="n" data-n="v5.dating.m2f.s_pursue.m">87.3%</span>。评论区多数在应征，很少有人劝作者降标准。</div></div></div>
 
 <h2><span class="no">4.1</span>相亲组里一半是女找男的征婚帖，男找女只有 <span class="n" data-n="v5.dating.m2f.share">8.5%</span></h2>
@@ -1132,7 +1271,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 </section>
 
 <!-- ===================== 05 门槛 ===================== --><section class="part">
-<div class="opener"><div class="big">05</div><div class="path">PART 05 · THRESHOLD</div><h1>谁在设门槛，谁被卡住<span class="dot">.</span></h1>
+<div class="opener" id="part-05"><div class="big">05</div><div class="path">PART 05 · THRESHOLD</div><h1>谁在设门槛，谁被卡住<span class="dot">.</span></h1>
 <div class="lead one"><div><b>主线：设门槛的帖几乎都由女性发出，帖子默认女方来评判、男方先证明自己；但“不客气”“要人追”只是少数，最常见的门槛是身高，相亲组女作者写出的身高门槛中位数是 175。</b></div><div>门槛组 <span class="n" data-n="v3.threshold.n">1240</span> 篇里，真在设门槛的占 <span class="n" data-n="v5.threshold.set.share">36.0%</span>，能看出性别的作者里女性占 <span class="n" data-n="v5.threshold.set.female">86.5%</span>。这些帖里谁评判写成女方的占 <span class="n" data-n="v5.threshold.set.s_judge.f">89.8%</span>，谁先证明写成男方的占 <span class="n" data-n="v5.threshold.set.s_prove.m">80.1%</span>，换一个模型判，方向不变。</div><div>要先发照片或条件的占 <span class="n" data-n="v3.threshold.set.photo">29.0%</span>，语气不客气的占 <span class="n" data-n="v3.threshold.set.rude">14.3%</span>，要求对方主动来追的只有 <span class="n" data-n="v3.threshold.set.pursue">6.5%</span>。</div></div></div>
 
 <h2><span class="no">5.1</span>门槛组里只有 <span class="n" data-n="v5.threshold.set.share">36.0%</span> 的帖真在给另一半设门槛</h2>
@@ -1251,7 +1390,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 </section>
 
 <!-- ===================== 06 两性对立 ===================== --><section class="part">
-<div class="opener"><div class="big">06</div><div class="path">PART 06 · CONFLICT</div><h1>两性对立帖在争什么<span class="dot">.</span></h1>
+<div class="opener" id="part-06"><div class="big">06</div><div class="path">PART 06 · CONFLICT</div><h1>两性对立帖在争什么<span class="dot">.</span></h1>
 <div class="lead one"><div><b>主线：对立帖争的主要是钱。不论晒还是骂，帖子都默认钱该从男方流向女方，男女作者在这点上差别不大。</b></div><div>涉及钱的切题帖里，<span class="n" data-n="v3.conflict.flow.m2f">60.7%</span> 的钱是男给女，女给男只有 <span class="n" data-n="v3.conflict.flow.f2m">13.1%</span>。“晒男友转账”和“吐槽男友抠”是同一个默认的两面。</div><div>把个人的事说成“男的都这样”（<span class="n" data-n="v3.conflict.gen.m">11.7%</span>）和“女的都这样”（<span class="n" data-n="v3.conflict.gen.f">12.8%</span>）一样多。研究者 V14 说晒对象求评价的多是引流小号，数据不支持。</div></div></div>
 
 <h2><span class="no">6.1</span>搜到的对立帖有 <span class="n" data-n="v5.conflict.off.share">38.6%</span> 跑题，切题的帖里最多的是“吐槽钱”</h2>
@@ -1428,7 +1567,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 </section>
 
 <!-- ===================== 07 炫富 ===================== --><section class="part">
-<div class="opener"><div class="big">07</div><div class="path">PART 07 · WEALTH</div><h1>炫富：钱从男方流向女方，晒的人多是真人<span class="dot">.</span></h1>
+<div class="opener" id="part-07"><div class="big">07</div><div class="path">PART 07 · WEALTH</div><h1>炫富：钱从男方流向女方，晒的人多是真人<span class="dot">.</span></h1>
 <div class="lead one"><div><b>主线：炫富帖谈到钱时，多数默认钱由男方出，晒的人多是用主号的女作者；把“女方该往上嫁”写成道理的，主要是谈嫁有钱人的帖和广告号，不是晒礼物的人。</b></div><div>涉及钱的切题帖里，钱流方向是“男给女”的占 <span class="n" data-n="v3.wealth.flow.m2f">75.9%</span>（<span class="n" data-n="v3.wealth.flow.m2f:kn">202/266</span>）。小号评分 4–5 的作者只有 <span class="n" data-n="v3.wealth.hidden">3.9%</span>，在六组里偏低。写了金额的帖，模型判有 <span class="n" data-n="v3.wealth.claim.off">47.4%</span> 和描述的生活对不上。</div></div></div>
 
 <h2><span class="no">7.1</span>炫富组多是真人在晒，商业号占 <span class="n" data-n="v3.wealth.poster.biz">12.4%</span>，比相亲组多</h2>
@@ -1520,7 +1659,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 </section>
 
 <!-- ===================== 08 交友搭子 ===================== --><section class="part">
-<div class="opener"><div class="big">08</div><div class="path">PART 08 · BUDDY</div><h1>搭子帖多数只是找人做事，带上恋爱意图的那一小块才长出相亲的样子<span class="dot">.</span></h1>
+<div class="opener" id="part-08"><div class="big">08</div><div class="path">PART 08 · BUDDY</div><h1>搭子帖多数只是找人做事，带上恋爱意图的那一小块才长出相亲的样子<span class="dot">.</span></h1>
 <div class="lead one"><div><b>主线：搭子不是整体软化的相亲。纯交友和活动搭子占 <span class="n" data-n="v5.buddy.act.share">61.4%</span>，恋爱边缘交友只占 <span class="n" data-n="v5.buddy.edge.share">16.8%</span>；可一旦帖里出现恋爱意图，“女方评判、男方先证明”的关系脚本、外形门槛和小号就一起出现。</b></div><div>搭子组共 <span class="n" data-n="v3.buddy.n">1324</span> 篇。涉及钱的切题帖里 <span class="n" data-n="v3.buddy.flow.aa">80.1%</span> 写的是 AA。评论区约一半在应征楼主（<span class="n" data-n="v3.buddy.c.pitch">45.1%</span>），跨帖复制评论只有 <span class="n" data-n="v3.buddy.copied">13.3%</span> 的帖出现，比相亲组的 <span class="n" data-n="v3.dating.copied">39.4%</span> 少得多。</div></div></div>
 
 <h2><span class="no">8.1</span>按用途分，搭子帖 <span class="n" data-n="v5.buddy.act.share">61.4%</span> 是纯交友和活动搭子，恋爱边缘只是少数</h2>
@@ -1613,7 +1752,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 </section>
 
 <!-- ===================== 09 纯感情 ===================== --><section class="part">
-<div class="opener"><div class="big">09</div><div class="path">PART 09 · RELATIONSHIP</div><h1>不谈相亲和钱的时候，男女还被放在不同位置吗<span class="dot">.</span></h1>
+<div class="opener" id="part-09"><div class="big">09</div><div class="path">PART 09 · RELATIONSHIP</div><h1>不谈相亲和钱的时候，男女还被放在不同位置吗<span class="dot">.</span></h1>
 <div class="lead one"><div><b>主线：纯感情帖的关系脚本比相亲帖平衡，最常见的默认是双方对等；不平等的默认量很小，主要以“男方给安全感”这类情绪分工出现。</b></div><div>谁主动追，男方 <span class="n" data-n="v4.relation.a.s_pursue.m">39.5%</span>、女方 <span class="n" data-n="v4.relation.a.s_pursue.f">39.5%</span>；谁先证明自己，男方占 <span class="n" data-n="v4.relation.a.s_prove.m">55.4%</span>，相亲组是 <span class="n" data-n="v4.dating.a.s_prove.m">78.9%</span>。这一组近一半是情感说教（<span class="n" data-n="v5.relation.teach.share">44.2%</span>），付费挽回和引流另占 <span class="n" data-n="v5.relation.paid.share">6.1%</span>。求助帖下面，评论以安慰和建议为主。</div></div></div>
 
 <h2><span class="no">9.1</span>纯感情组的主角是情感博主：说教帖占 <span class="n" data-n="v5.relation.teach.share">44.2%</span></h2>
@@ -1719,7 +1858,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 </section>
 
 <!-- ===================== 10 女性作者的意识倾向 ===================== --><section class="part">
-<div class="opener"><div class="big">10</div><div class="path">PART 10 · WOMEN AUTHORS</div><h1>这些话题下，女性作者表现出的意识倾向<span class="dot">.</span></h1>
+<div class="opener" id="part-10"><div class="big">10</div><div class="path">PART 10 · WOMEN AUTHORS</div><h1>这些话题下，女性作者表现出的意识倾向<span class="dot">.</span></h1>
 <div class="lead one"><div><b>主线：女性作者的主流写法，是站在挑选和审核的位置，把择偶写成对男方条件的筛选，重点是身高外貌和物质条件，并默认男方付出和先证明；骂整个异性的很少，讲对等和独立的是少数。</b></div><div>这里的“主流”只指本样本：我们挑的六类搜索词下、能看出作者是女性的 <span class="n" data-n="v4.all.f.n">4462</span> 篇切题帖。每一条都和男性作者（<span class="n" data-n="v4.all.m.n">826</span> 篇）的同一项并列；对模型敏感的项只说方向。</div></div></div>
 
 <h2><span class="no">10.1</span>女作者帖里评判者是女方 <span class="n" data-n="v4.all.f.s_judge.f">94.6%</span>，男作者帖里也有 <span class="n" data-n="v4.all.m.s_judge.f">50.9%</span> 是女方</h2>
@@ -1858,7 +1997,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 </section>
 
 <!-- ===================== 11 要求与自身 ===================== --><section class="part">
-<div class="opener"><div class="big">11</div><div class="path">PART 11 · ASKED VS OFFERED</div><h1>对对方的要求，和作者写的自己<span class="dot">.</span></h1>
+<div class="opener" id="part-11"><div class="big">11</div><div class="path">PART 11 · ASKED VS OFFERED</div><h1>对对方的要求，和作者写的自己<span class="dot">.</span></h1>
 <div class="lead one"><div><b>主线：把帖子里作者写的自身条件和对对方的要求逐项摆在一起比，学历、收入、房、车、户口这几项上，“要求高于自身”只占少数；差距集中在身高，而身高差多半在男女平均差附近。</b></div><div>能两边对上的帖里，女作者要求整体高于自身的占 <span class="n" data-n="v6.gap.f.hi.major">11.8%</span>，男作者 <span class="n" data-n="v6.gap.m.hi.major">3.0%</span>；要求至少有一项低于自身的反而更常见（女 <span class="n" data-n="v6.gap.f.lo.any">49.3%</span>）。</div><div>女作者要求对方比自己高的中位数是 <span class="n" data-n="v6.gap.f.dh.med">10</span> 厘米，男作者要求对方比自己矮的中位数是 <span class="n" data-n="v6.gap.m.dh.med">-16</span> 厘米。前面几章模型打分说“要求远高于自身”，规则逐项对数后撑不住这个说法。</div></div></div>
 
 <h2><span class="no">11.1</span>抽取范围 <span class="n" data-n="v6.gap.n.scope">2193</span> 篇，其中 <span class="n" data-n="v6.gap.own">71.5%</span> 的帖写的是作者本人或被介绍的人的条件</h2>
@@ -2087,7 +2226,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 </section>
 
 <!-- ===================== A2 同样的帖，男女作者收到的评论 ===================== --><section class="part">
-<div class="opener"><div class="big">12</div><div class="path">PART 12 · SAME POST, DIFFERENT AUTHOR</div><h1>同一类帖换成男作者发，评论区站到对面的更多<span class="dot">.</span></h1>
+<div class="opener" id="part-12"><div class="big">12</div><div class="path">PART 12 · SAME POST, DIFFERENT AUTHOR</div><h1>同一类帖换成男作者发，评论区站到对面的更多<span class="dot">.</span></h1>
 <div class="lead one"><div><b>主线：把帖按“作者在帖里做了什么”配成同类，男作者帖的首屏评论里站对方、嘲讽、质疑真假、带敌意的都比女作者帖多，站作者的更少；“给作者撑腰”男女都很少，看不出差别。</b></div><div>全部切题帖里，站对方的评论在男作者帖占 <span class="n" data-n="v6.dbl.all.so.m">16.4%</span>，女作者帖占 <span class="n" data-n="v6.dbl.all.so.f">11.3%</span>，男减女 <span class="n" data-n="v6.dbl.all.so.d">+5.0 个百分点</span>（区间 <span class="n" data-n="v6.dbl.all.so.d:ci">+3.4 个百分点–+6.7 个百分点</span>）。差别在作者自己当评判方的帖里更大（比其余帖多出 <span class="n" data-n="v6.dbl.judge.so.did">+7.5 个百分点</span>）。女作者把男性说成一类人时，评论站她的 <span class="n" data-n="v6.dbl.gen.sa.f">37.4%</span>；男作者把女性说成一类人，站他的 <span class="n" data-n="v6.dbl.gen.sa.m">23.0%</span>。评论标签由模型判断，未经人工核对。</div></div></div>
 
 <h2><span class="no">12.1</span>配对口径：按作者在帖里的角色配同类，“对方”随作者性别翻转，男作者 <span class="n" data-n="v6.dbl.all.n.m">826</span> 篇、女作者 <span class="n" data-n="v6.dbl.all.n.f">4462</span> 篇</h2>
@@ -2267,7 +2406,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 <p><span class="chip ana">结果分析</span>这一节问：作者在帖里写了高条件，评论区是不是更常有人说“编的吧”“假的”，男女作者谁更常这样。范围是本人或代他人征婚的帖（同第 11 章的抽取范围），作者性别能看出、有已打标签首屏评论的：女作者 <span class="n" data-n="v9.doubt.n.f">1209</span> 篇（<span class="n" data-n="v9.doubt.c.f">13198</span> 条评论），男作者 <span class="n" data-n="v9.doubt.n.m">182</span> 篇（<span class="n" data-n="v9.doubt.c.m">1676</span> 条）。“质疑真假”是模型给每条评论判的一项（模型判断，未经人工核对）。每篇先算质疑真假占该帖评论的比例，再按篇平均。</p>
 <p><span class="chip ana">结果分析</span>“写了高条件”按规则认，四项任一。收入：自报年收入高于所在城市城镇私营单位平均工资，所在城市没有这个口径时用全国的（写了收入的帖里按城市比的，女作者 <span class="n" data-n="v9.doubt.inc.city.f">66.7%</span>，男作者 <span class="n" data-n="v9.doubt.inc.city.m">77.4%</span>）。学历：硕士及以上。房：写了有房。身高：达到全国 18–44 岁同性别平均身高加 5 厘米（女 <span class="n" data-n="v9.doubt.th.h.f">163.00</span> 厘米，男 <span class="n" data-n="v9.doubt.th.h.m">174.70</span> 厘米）。自身条件是模型从原文抽的、附原文摘录核对过（结果分析），高不高是规则判的。</p>
 <p><span class="chip ana">结果分析</span>先看底数。这些帖里，男作者帖的质疑真假比例是 <span class="n" data-n="v9.doubt.base.m">5.9%</span>，女作者帖 <span class="n" data-n="v9.doubt.base.f">3.8%</span>，男减女 <span class="n" data-n="v9.doubt.base.d">+2.1 个百分点</span>（<span class="n" data-n="v9.doubt.base.d:ci">+0.5 个百分点–+3.9 个百分点</span>），大类内相减后 <span class="n" data-n="v9.doubt.base.ds">+2.1 个百分点</span>。这个差多半来自分母：女作者征婚帖下应征和自荐评论多，把其他比例摊薄了。分母去掉应征、借楼自荐、引流后，女作者帖 <span class="n" data-n="v9.doubt.base.x.f">10.5%</span>，男作者帖 <span class="n" data-n="v9.doubt.base.x.m">11.1%</span>，差不多。</p>
-<div class="tbl"><table><thead><tr><th>“高条件”的定义</th><th class="r">女作者：高 · 对照篇数</th><th class="r">女作者：质疑真假 高 · 对照</th><th class="r">女作者：高 − 对照</th><th class="r">男作者：高 · 对照篇数</th><th class="r">男作者：质疑真假 高 · 对照</th><th class="r">男作者：高 − 对照</th></tr></thead><tbody>
+<div class="tbl wide"><table><thead><tr><th>“高条件”的定义</th><th class="r">女作者：高 · 对照篇数</th><th class="r">女作者：质疑真假 高 · 对照</th><th class="r">女作者：高 − 对照</th><th class="r">男作者：高 · 对照篇数</th><th class="r">男作者：质疑真假 高 · 对照</th><th class="r">男作者：高 − 对照</th></tr></thead><tbody>
 <tr><td>年收入高于所在城市私营单位平均工资</td><td class="r"><span class="n" data-n="v9.doubt.inc.nhi.f">71</span> · <span class="n" data-n="v9.doubt.inc.nlo.f">1138</span></td><td class="r"><span class="n" data-n="v9.doubt.inc.hi.f">5.8%</span> · <span class="n" data-n="v9.doubt.inc.lo.f">3.7%</span></td><td class="r"><span class="n" data-n="v9.doubt.inc.d.f">+2.1 个百分点</span>（<span class="n" data-n="v9.doubt.inc.d.f:ci">+0.3 个百分点–+4.1 个百分点</span>）</td><td class="r"><span class="n" data-n="v9.doubt.inc.nhi.m">26</span> · <span class="n" data-n="v9.doubt.inc.nlo.m">156</span></td><td class="r"><span class="n" data-n="v9.doubt.inc.hi.m">4.5%</span> · <span class="n" data-n="v9.doubt.inc.lo.m">6.1%</span></td><td class="r"><span class="n" data-n="v9.doubt.inc.d.m">-1.6 个百分点</span>（<span class="n" data-n="v9.doubt.inc.d.m:ci">-5.1 个百分点–+2.0 个百分点</span>）</td></tr>
 <tr><td>有房</td><td class="r"><span class="n" data-n="v9.doubt.house.nhi.f">84</span> · <span class="n" data-n="v9.doubt.house.nlo.f">1125</span></td><td class="r"><span class="n" data-n="v9.doubt.house.hi.f">5.4%</span> · <span class="n" data-n="v9.doubt.house.lo.f">3.7%</span></td><td class="r"><span class="n" data-n="v9.doubt.house.d.f">+1.7 个百分点</span>（<span class="n" data-n="v9.doubt.house.d.f:ci">+0.2 个百分点–+3.3 个百分点</span>）</td><td class="r"><span class="n" data-n="v9.doubt.house.nhi.m">48</span> · <span class="n" data-n="v9.doubt.house.nlo.m">134</span></td><td class="r"><span class="n" data-n="v9.doubt.house.hi.m">8.2%</span> · <span class="n" data-n="v9.doubt.house.lo.m">5.1%</span></td><td class="r"><span class="n" data-n="v9.doubt.house.d.m">+3.1 个百分点</span>（<span class="n" data-n="v9.doubt.house.d.m:ci">-1.2 个百分点–+8.6 个百分点</span>）</td></tr>
 <tr><td>硕士及以上</td><td class="r"><span class="n" data-n="v9.doubt.edu.nhi.f">235</span> · <span class="n" data-n="v9.doubt.edu.nlo.f">974</span></td><td class="r"><span class="n" data-n="v9.doubt.edu.hi.f">4.5%</span> · <span class="n" data-n="v9.doubt.edu.lo.f">3.6%</span></td><td class="r"><span class="n" data-n="v9.doubt.edu.d.f">+0.9 个百分点</span>（<span class="n" data-n="v9.doubt.edu.d.f:ci">-0.1 个百分点–+1.9 个百分点</span>）</td><td class="r"><span class="n" data-n="v9.doubt.edu.nhi.m">36</span> · <span class="n" data-n="v9.doubt.edu.nlo.m">146</span></td><td class="r"><span class="n" data-n="v9.doubt.edu.hi.m">6.0%</span> · <span class="n" data-n="v9.doubt.edu.lo.m">5.9%</span></td><td class="r"><span class="n" data-n="v9.doubt.edu.d.m">+0.1 个百分点</span>（<span class="n" data-n="v9.doubt.edu.d.m:ci">-3.1 个百分点–+3.2 个百分点</span>）</td></tr>
@@ -2281,7 +2420,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 <div class="read"><div class="k">人为什么这样做</div><div class="v">收入和房是钱的事，读者最没法核对，也最常被拿来“包装”，所以写了高收入、有房的帖更容易招来“真的假的”。学历和身高是征婚帖的常规项，达到这条身高线的女作者帖就有 <span class="n" data-n="v9.doubt.height.nhi.f">604</span> 篇，在读者眼里不稀奇。男作者帖整体质疑多，主要是女作者帖下应征评论多、把比例摊薄了，不一定是读者更不信男作者。</div><div class="k alt">别的解释</div><div class="v">写高收入、有房的帖可能本身更像广告或更夸张，质疑针对的是写法，不是条件本身；去掉引流嫌疑帖后差还在，但模型判的引流嫌疑也可能漏掉。质疑真假可能针对帖里别的内容（照片、经历），不一定针对条件。首屏评论按热度排，质疑评论可能更容易被顶上来，绝对比例偏高。男作者写收入的帖太少，男女对比的区间很宽，“没差别”也可能只是看不出来。</div><div class="k lvl">怎么量的</div><div class="v">自身条件来自第 11 章的抽取（Haiku 抽值并附原文摘录，摘录不在原文里的值丢弃），高不高由规则判，城市工资见 city_benchmarks。“质疑真假”是 v3 评论标签 act 一项，含楼中楼。每篇先算质疑真假的比例再按篇平均；评论按帖成团，区间按帖重抽（bootstrap，2000 次，固定种子）。“大类内相减”= 在相亲、门槛、纯感情征婚外溢各自内部算高条件减对照，再按高条件帖的大类构成加权。男女对比 = 男作者（高 − 对照）减女作者（高 − 对照）。</div></div>
 <h2><span class="no">12.10</span>读者的赞投给表了态的评论：站作者和站对方的评论拿到的赞都多于它们的条数，女作者帖站作者多 <span class="n" data-n="v9.likew.all.sa.gap.f">+3.6 个百分点</span>，男作者帖 <span class="n" data-n="v9.likew.all.sa.gap.m">+1.8 个百分点</span></h2>
 <p><span class="chip ana">结果分析</span>第 12.2 节看了点赞第一的那条评论站哪边。这一节看首屏全部一级评论的赞怎么分：每篇帖算一类立场的评论拿到的赞占全帖总赞的比例（赞占比），和它占评论条数的比例（条数占比），两者相减。差是正的，说明这类评论平均每条拿的赞比同帖其他评论多。立场是模型给每条评论判的（模型判断，未经人工核对），“各打五十”并进不站队。只算至少两条评论、且有人点过赞的帖：女作者 <span class="n" data-n="v9.likew.all.n.f">3459</span> 篇（<span class="n" data-n="v9.likew.all.c.f">30497</span> 条评论），男作者 <span class="n" data-n="v9.likew.all.n.m">593</span> 篇（<span class="n" data-n="v9.likew.all.c.m">5126</span> 条）。</p>
-<div class="tbl"><table><thead><tr><th>评论立场</th><th class="r">女作者帖：赞占比</th><th class="r">女作者帖：条数占比</th><th class="r">女作者帖：差</th><th class="r">男作者帖：赞占比</th><th class="r">男作者帖：条数占比</th><th class="r">男作者帖：差</th><th class="r">差：男 − 女（大类内）</th></tr></thead><tbody>
+<div class="tbl wide"><table><thead><tr><th>评论立场</th><th class="r">女作者帖：赞占比</th><th class="r">女作者帖：条数占比</th><th class="r">女作者帖：差</th><th class="r">男作者帖：赞占比</th><th class="r">男作者帖：条数占比</th><th class="r">男作者帖：差</th><th class="r">差：男 − 女（大类内）</th></tr></thead><tbody>
 <tr><td>站作者</td><td class="r"><span class="n" data-n="v9.likew.all.sa.like.f">31.3%</span></td><td class="r"><span class="n" data-n="v9.likew.all.sa.cnt.f">27.7%</span></td><td class="r"><span class="n" data-n="v9.likew.all.sa.gap.f">+3.6 个百分点</span>（<span class="n" data-n="v9.likew.all.sa.gap.f:ci">+2.9 个百分点–+4.3 个百分点</span>）</td><td class="r"><span class="n" data-n="v9.likew.all.sa.like.m">26.7%</span></td><td class="r"><span class="n" data-n="v9.likew.all.sa.cnt.m">24.9%</span></td><td class="r"><span class="n" data-n="v9.likew.all.sa.gap.m">+1.8 个百分点</span>（<span class="n" data-n="v9.likew.all.sa.gap.m:ci">+0.1 个百分点–+3.6 个百分点</span>）</td><td class="r"><span class="n" data-n="v9.likew.all.sa.gap.ds">-1.9 个百分点</span>（<span class="n" data-n="v9.likew.all.sa.gap.ds:ci">-3.8 个百分点–-0.1 个百分点</span>）</td></tr>
 <tr><td>站对方</td><td class="r"><span class="n" data-n="v9.likew.all.so.like.f">15.4%</span></td><td class="r"><span class="n" data-n="v9.likew.all.so.cnt.f">12.1%</span></td><td class="r"><span class="n" data-n="v9.likew.all.so.gap.f">+3.4 个百分点</span>（<span class="n" data-n="v9.likew.all.so.gap.f:ci">+2.8 个百分点–+4.0 个百分点</span>）</td><td class="r"><span class="n" data-n="v9.likew.all.so.like.m">22.5%</span></td><td class="r"><span class="n" data-n="v9.likew.all.so.cnt.m">19.0%</span></td><td class="r"><span class="n" data-n="v9.likew.all.so.gap.m">+3.5 个百分点</span>（<span class="n" data-n="v9.likew.all.so.gap.m:ci">+1.9 个百分点–+5.1 个百分点</span>）</td><td class="r"><span class="n" data-n="v9.likew.all.so.gap.ds">+0.2 个百分点</span>（<span class="n" data-n="v9.likew.all.so.gap.ds:ci">-1.6 个百分点–+1.9 个百分点</span>）</td></tr>
 <tr><td>不站队（含各打五十）</td><td class="r"><span class="n" data-n="v9.likew.all.ns.like.f">53.3%</span></td><td class="r"><span class="n" data-n="v9.likew.all.ns.cnt.f">60.3%</span></td><td class="r"><span class="n" data-n="v9.likew.all.ns.gap.f">-7.0 个百分点</span>（<span class="n" data-n="v9.likew.all.ns.gap.f:ci">-7.7 个百分点–-6.2 个百分点</span>）</td><td class="r"><span class="n" data-n="v9.likew.all.ns.like.m">50.8%</span></td><td class="r"><span class="n" data-n="v9.likew.all.ns.cnt.m">56.1%</span></td><td class="r"><span class="n" data-n="v9.likew.all.ns.gap.m">-5.3 个百分点</span>（<span class="n" data-n="v9.likew.all.ns.gap.m:ci">-7.4 个百分点–-3.3 个百分点</span>）</td><td class="r"><span class="n" data-n="v9.likew.all.ns.gap.ds">+1.7 个百分点</span>（<span class="n" data-n="v9.likew.all.ns.gap.ds:ci">-0.5 个百分点–+3.9 个百分点</span>）</td></tr>
@@ -2289,7 +2428,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 <p><span class="chip ana">结果分析</span>男女作者帖下是同一个样子：表了态的评论，不管站哪边，拿到的赞都比它的条数多；不站队的评论拿得少。女作者帖下站作者和站对方多出来的差不多（<span class="n" data-n="v9.likew.all.sa.gap.f">+3.6 个百分点</span>、<span class="n" data-n="v9.likew.all.so.gap.f">+3.4 个百分点</span>）。男作者帖下站对方多出来的 <span class="n" data-n="v9.likew.all.so.gap.m">+3.5 个百分点</span>，站作者 <span class="n" data-n="v9.likew.all.sa.gap.m">+1.8 个百分点</span>。</p>
 <p><span class="chip ana">结果分析</span>男女差只在站作者这一行露头：站作者多拿的赞，男作者帖减女作者帖为 <span class="n" data-n="v9.likew.all.sa.gap.ds">-1.9 个百分点</span>（大类内相减），区间刚好不含 0；不分大类直接相减是 <span class="n" data-n="v9.likew.all.sa.gap.d">-1.8 个百分点</span>（<span class="n" data-n="v9.likew.all.sa.gap.d:ci">-3.7 个百分点–+0.0 个百分点</span>），区间碰到 0。分母去掉应征、借楼自荐、引流评论后重算，这个差是 <span class="n" data-n="v9.likew.dx.sa.gap.ds">-1.6 个百分点</span>（<span class="n" data-n="v9.likew.dx.sa.gap.ds:ci">-3.7 个百分点–+0.6 个百分点</span>），区间跨 0。所以“女作者帖下读者更愿意给撑作者的评论点赞”只能说方向，站不稳。更大的男女差在条数：男作者帖下站对方的评论本来就多（条数占比 <span class="n" data-n="v9.likew.all.so.cnt.m">19.0%</span>，女作者帖 <span class="n" data-n="v9.likew.all.so.cnt.f">12.1%</span>，同第 12.2 节），赞跟着条数走，没有被放大也没有被压下去。</p>
 <p><span class="chip ana">结果分析</span>如果把所有帖的赞合在一起算，女作者帖下站作者的评论拿走 <span class="n" data-n="v9.likew.all.sa.pool.like.f">47.4%</span> 的赞，条数只占 <span class="n" data-n="v9.likew.all.sa.pool.cnt.f">26.8%</span>；男作者帖 <span class="n" data-n="v9.likew.all.sa.pool.like.m">37.3%</span> 对 <span class="n" data-n="v9.likew.all.sa.pool.cnt.m">25.2%</span>。合在一起算由少数几万赞的热帖决定，区间很宽（女作者帖 <span class="n" data-n="v9.likew.all.sa.pool.like.f:ci">39.3%–53.7%</span>），只作参考；正文用按篇平均的数。</p>
-<div class="tbl"><table><thead><tr><th>大类（女作者帖 · 男作者帖篇数）</th><th class="r">女作者帖：站作者 赞 − 条数</th><th class="r">女作者帖：站对方 赞 − 条数</th><th class="r">男作者帖：站作者 赞 − 条数</th><th class="r">男作者帖：站对方 赞 − 条数</th><th class="r">站作者的差 男 − 女</th></tr></thead><tbody>
+<div class="tbl wide"><table><thead><tr><th>大类（女作者帖 · 男作者帖篇数）</th><th class="r">女作者帖：站作者 赞 − 条数</th><th class="r">女作者帖：站对方 赞 − 条数</th><th class="r">男作者帖：站作者 赞 − 条数</th><th class="r">男作者帖：站对方 赞 − 条数</th><th class="r">站作者的差 男 − 女</th></tr></thead><tbody>
 <tr><td><b>全部切题帖</b>（<span class="n" data-n="v9.likew.all.n.f">3459</span> · <span class="n" data-n="v9.likew.all.n.m">593</span>）</td><td class="r"><span class="n" data-n="v9.likew.all.sa.gap.f">+3.6 个百分点</span></td><td class="r"><span class="n" data-n="v9.likew.all.so.gap.f">+3.4 个百分点</span></td><td class="r"><span class="n" data-n="v9.likew.all.sa.gap.m">+1.8 个百分点</span></td><td class="r"><span class="n" data-n="v9.likew.all.so.gap.m">+3.5 个百分点</span></td><td class="r"><span class="n" data-n="v9.likew.all.sa.gap.d">-1.8 个百分点</span>（<span class="n" data-n="v9.likew.all.sa.gap.d:ci">-3.7 个百分点–+0.0 个百分点</span>）</td></tr>
 <tr><td>相亲（<span class="n" data-n="v9.likew.dating.n.f">792</span> · <span class="n" data-n="v9.likew.dating.n.m">94</span>）</td><td class="r"><span class="n" data-n="v9.likew.dating.sa.gap.f">+1.5 个百分点</span></td><td class="r"><span class="n" data-n="v9.likew.dating.so.gap.f">+3.5 个百分点</span></td><td class="r"><span class="n" data-n="v9.likew.dating.sa.gap.m">-0.7 个百分点</span></td><td class="r"><span class="n" data-n="v9.likew.dating.so.gap.m">+1.1 个百分点</span></td><td class="r"><span class="n" data-n="v9.likew.dating.sa.gap.d">-2.2 个百分点</span>（<span class="n" data-n="v9.likew.dating.sa.gap.d:ci">-6.3 个百分点–+2.1 个百分点</span>）</td></tr>
 <tr><td>两性对立（<span class="n" data-n="v9.likew.conflict.n.f">893</span> · <span class="n" data-n="v9.likew.conflict.n.m">143</span>）</td><td class="r"><span class="n" data-n="v9.likew.conflict.sa.gap.f">+3.9 个百分点</span></td><td class="r"><span class="n" data-n="v9.likew.conflict.so.gap.f">+3.8 个百分点</span></td><td class="r"><span class="n" data-n="v9.likew.conflict.sa.gap.m">+4.0 个百分点</span></td><td class="r"><span class="n" data-n="v9.likew.conflict.so.gap.m">+4.1 个百分点</span></td><td class="r"><span class="n" data-n="v9.likew.conflict.sa.gap.d">+0.1 个百分点</span>（<span class="n" data-n="v9.likew.conflict.sa.gap.d:ci">-3.6 个百分点–+3.8 个百分点</span>）</td></tr>
@@ -2323,7 +2462,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 </section>
 
 <!-- ===================== A3 哪种关系剧本拿到更多互动 ===================== --><section class="part">
-<div class="opener"><div class="big">13</div><div class="path">PART 13 · WHICH SCRIPT GETS ENGAGEMENT</div><h1>粉丝数相同的作者之间，让对方多承担的剧本没有拿到更多点赞<span class="dot">.</span></h1>
+<div class="opener" id="part-13"><div class="big">13</div><div class="path">PART 13 · WHICH SCRIPT GETS ENGAGEMENT</div><h1>粉丝数相同的作者之间，让对方多承担的剧本没有拿到更多点赞<span class="dot">.</span></h1>
 <div class="lead one"><div><b>主线：把粉丝数、帖龄、视频和大类拉平后，剧本里“要对方承担”的角色多一个，点赞看不出差别；男作者把剧本反过来写，也看不出差别。</b></div><div>女作者每多一个要对方承担的角色，点赞是原来的 <span class="n" data-n="v6.rw.likes.asym.f">0.95</span> 倍（95% 区间 <span class="n" data-n="v6.rw.likes.asym.f:ci">0.86–1.05</span>），男作者是 <span class="n" data-n="v6.rw.likes.asym.m">0.95</span> 倍（<span class="n" data-n="v6.rw.likes.asym.m:ci">0.74–1.22</span>）。和点赞有关的是“剧本写得多不多”，不是“写给谁承担”：女作者每多写一个角色，点赞是 <span class="n" data-n="v6.rw.likes.nfill.f">1.12</span> 倍（<span class="n" data-n="v6.rw.likes.nfill.f:ci">1.02–1.22</span>）。这些都是相关，不能推出推荐算法偏袒哪种写法。</div></div></div>
 
 <h2><span class="no">13.1</span>女作者帖里 <span class="n" data-n="v6.rw.asym1.f">48.7%</span> 至少让对方承担一个角色，男作者帖里是 <span class="n" data-n="v6.rw.asym1.m">16.3%</span></h2>
@@ -2403,7 +2542,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 </section>
 
 <!-- ===================== 11 局限 ===================== --><section class="part">
-<div class="opener"><div class="big">14</div><div class="path">PART 14 · LIMITS</div><h1>局限、伦理与下一步<span class="dot">.</span></h1>
+<div class="opener" id="part-14"><div class="big">14</div><div class="path">PART 14 · LIMITS</div><h1>局限、伦理与下一步<span class="dot">.</span></h1>
 <div class="lead one"><div><b>主线：这是一份描述性的审计，只说“这些话题下的帖子默认了什么”，不能外推到平台全体，也不能推断任何人的动机。</b></div></div></div>
 <h2><span class="no">14.1</span>局限</h2>
 <div class="tbl"><table>
@@ -2425,7 +2564,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 </section>
 
 <!-- ===================== 15 个人评价 ===================== --><section class="part">
-<div class="opener"><div class="big">15</div><div class="path">PART 15 · PERSONAL VIEW</div><h1>个人评价<span class="dot">.</span></h1>
+<div class="opener" id="part-15"><div class="big">15</div><div class="path">PART 15 · PERSONAL VIEW</div><h1>个人评价<span class="dot">.</span></h1>
 <div class="lead one"><div>下面是研究者自己的话，原文照录，不属于审计结论</div></div></div>
 <h2><span class="no">15.1</span>研究者的个人评价（原文）</h2>
 <div class="z-guess">
@@ -2480,6 +2619,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 <tr><td>v0.8</td><td>2026-11-27：2.4 改成先讲结论，补算了谈钱帖说的是什么钱、金额多大、互动多不多，并把原 3.14 并进来。原 3.7 并入 3.13，原 3.15 挪到附录 A.7，第 3 章节号和图号随之重排。2.6、3.8 的标题改成只说结果。</td></tr>
 <tr><td>v0.9</td><td>2026-11-27：全文按研究问题重排。第 1 章先列研究前的五个问题，第 2 到第 6 章各回答一个，每章依次是答案、事实、分析、臆测；第 7 章逐条对账原来的猜想。比较原则和模型打标的说明挪到附录 A.8、A.9。节号、图号、表号随之重排。</td></tr>
 <tr><td>v1.0</td><td>2026-11-28：每章开头先给一句主线。方法和小号评分的五项特征挪到第 1 章 1.2；新增 2.1，完整写出研究者的经验模型和核对结果。各章只留回答问题的小节，其余挪到附录 D。和对照组比只说多还是少；组内比例写明只在这套搜索词下成立；删掉表示各组篇数占比的细条。多个审读并行核对了引用、主线和口径。封面后加一页摘要（背景、问题、方法、结果、局限）。</td></tr>
+<tr><td>v2.5</td><td>2026-11-28：重做封面（主线、六个支撑点的男女对比、可点击目录）；PDF 加章节书签；修正几张超宽的表，此前整份 PDF 被打印程序缩小到约 0.67 倍，现在按原设计字号打印，页数随之增加；排版上减少章末空白和被切开的表。文字和数字不变。</td></tr>
 <tr><td>v2.4</td><td>2026-11-28：摘要和核心发现按一条主线、六个支撑点重排（与其说男女对立，不如说男女站的位置不同），每点一句“所以”；新增 12.11 节“对立的印象从哪来”，把引流、对立写法、评论区对骂三方面的证据串起来；在第 12 章加入研究者的三条推测（标个人臆测）；第 14 章加入研究者的后续计划。数字不变。</td></tr>
 <tr><td>v2.3.1</td><td>2026-11-28：改写“先证明”“谁主动”两项的说法：两个模型都判多数帖默认男方先证明、男方主动（只有 Haiku 判的女作者帖主动一项例外），随模型变的只是男女作者之间是否一样；V8 判定改为“支持方向”。数字不变。</td></tr>
 <tr><td>v2.3</td><td>2026-11-28：全部男作者帖和同样多的女作者帖换 Sonnet 复判（第 1.6 节）：出钱、评判和作者本人的主张几项男女差不变，先证明、主动两项的默认随模型变，主线随之收窄。新增年龄段（3.6）、反复发征婚帖（2.10）、V14 换口径（2.11）、晒自己这一对时写的差距（6.8）、按要求合格的异性占比（11.12）、自报高条件被质疑（12.9）、评论点赞投给了谁（12.10）；V12、V14 判定更新；修正第 12 章评论点赞把“1.4万”记成 0 的错误；新增一页图解。</td></tr>
@@ -2490,7 +2630,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 </section>
 
 <!-- ===================== 附加 小红书两性话题起号指南 ===================== --><section class="part">
-<div class="opener"><div class="big">附</div><div class="path">APPENDIX · ACCOUNT GROWTH</div><h1>起号指南：讲方法、写得长的帖点赞多，号新号老主要差在粉丝<span class="dot">.</span></h1>
+<div class="opener" id="part-appx"><div class="big">附</div><div class="path">APPENDIX · ACCOUNT GROWTH</div><h1>起号指南：讲方法、写得长的帖点赞多，号新号老主要差在粉丝<span class="dot">.</span></h1>
 <div class="lead one"><div><b>主线：把粉丝数、帖龄、视频和大类拉平后，女作者这边和点赞、收藏一起变多的是“教方法”的目的、更长的正文和标题、视频，男作者只有正文长度一项清楚；找对象和求助的帖男女都是评论多、收藏少；号新号老的差别，拉平粉丝数后几乎不剩。</b></div><div>女作者“教方法”的帖点赞是“科普或讨论”帖的 <span class="n" data-n="v7.gr.pur.teach.likes.f">1.60</span> 倍（95% 区间 <span class="n" data-n="v7.gr.pur.teach.likes.f:ci">1.21–2.10</span>），收藏 <span class="n" data-n="v7.gr.pur.teach.collects.f">2.05</span> 倍；男作者点赞 <span class="n" data-n="v7.gr.pur.teach.likes.m">1.09</span> 倍（<span class="n" data-n="v7.gr.pur.teach.likes.m:ci">0.62–1.92</span>），看不出差别。正文每多 100 字，女作者点赞 <span class="n" data-n="v7.gr.blen.likes.f">1.07</span> 倍，男作者 <span class="n" data-n="v7.gr.blen.likes.m">1.08</span> 倍。粉丝数每翻一倍，点赞 <span class="n" data-n="v7.gr.fans2.likes.f">1.23</span> 倍（女）和 <span class="n" data-n="v7.gr.fans2.likes.m">1.25</span> 倍（男）。这些都是相关：点赞同时受推荐分发和读者偏好影响，样本来自关键词搜索，不代表推荐流。</div></div></div>
 
 <p><b>本章不写什么。</b>前面的章节把下面这些做法当成审计对象，这一章不会反过来教：冒充身份或虚构人设；中介或代发伪装成本人发帖；复制评论、批量引流；在帖子或评论区挂群导流；规避平台规则的技巧。表里出现“引流广告或代发”“中介代发和引流”这类小组，只是为了让对照完整，它们的倍数不是建议。下文的每条建议都只涉及正当做法：写什么、怎么写、怎么经营一个真实的号。</p>
@@ -2548,7 +2688,7 @@ figure img[src*="gt_kw"] { max-height: 60mm; } figure img[src*="gt_author"] { ma
 <p><span class="chip ana">结果分析</span>发帖目的由模型读帖判断，未经人工核对。参照组是“科普或讨论”的帖。女作者“教方法”的帖点赞 <span class="n" data-n="v7.gr.pur.teach.likes.f">1.60</span> 倍（<span class="n" data-n="v7.gr.pur.teach.likes.f:ci">1.21–2.10</span>），收藏 <span class="n" data-n="v7.gr.pur.teach.collects.f">2.05</span> 倍（<span class="n" data-n="v7.gr.pur.teach.collects.f:ci">1.55–2.72</span>）；男作者点赞 <span class="n" data-n="v7.gr.pur.teach.likes.m">1.09</span> 倍（<span class="n" data-n="v7.gr.pur.teach.likes.m:ci">0.62–1.92</span>），看不出差别。剔除引流嫌疑强的帖，女作者仍是 <span class="n" data-n="v7.gr.pur.teach.likes.f.noag">1.60</span> 倍（<span class="n" data-n="v7.gr.pur.teach.likes.f.noag:ci">1.21–2.12</span>）。</p>
 <p><span class="chip ana">结果分析</span>找对象或找搭子的帖，点赞看不出差别，评论是 <span class="n" data-n="v7.gr.pur.seek.comments.f">2.53</span> 倍（女，<span class="n" data-n="v7.gr.pur.seek.comments.f:ci">1.98–3.22</span>）和 <span class="n" data-n="v7.gr.pur.seek.comments.m">2.20</span> 倍（男，<span class="n" data-n="v7.gr.pur.seek.comments.m:ci">1.34–3.62</span>），收藏只有 <span class="n" data-n="v7.gr.pur.seek.collects.f">0.35</span> 倍（女）和 <span class="n" data-n="v7.gr.pur.seek.collects.m">0.48</span> 倍（男）。求助、吐槽、求评判般配也是这个形状：评论多，收藏少。男女在这一点上方向一致。</p>
 <p><span class="chip ana">结果分析</span>“晒”的帖男女不同：男作者点赞 <span class="n" data-n="v7.gr.pur.show.likes.m">2.12</span> 倍（<span class="n" data-n="v7.gr.pur.show.likes.m:ci">1.19–3.76</span>），剔除引流嫌疑强后 <span class="n" data-n="v7.gr.pur.show.likes.m.noag">2.07</span> 倍（<span class="n" data-n="v7.gr.pur.show.likes.m.noag:ci">1.16–3.69</span>）；女作者 <span class="n" data-n="v7.gr.pur.show.likes.f">1.26</span> 倍（<span class="n" data-n="v7.gr.pur.show.likes.f:ci">0.98–1.61</span>），看不出差别。男女之比 <span class="n" data-n="v7.gr.pur.show.likes.int">1.68</span>（<span class="n" data-n="v7.gr.pur.show.likes.int:ci">0.90–3.15</span>）也跨过 1，所以只能说男作者这一项单独看区间离开了 1，不能说男女在这一点上确实不同。男作者“晒”的帖只有 <span class="n" data-n="v7.gr.pur.show.cnt.m:kn">86/826</span>。</p>
-<div class="tbl"><table>
+<div class="tbl wide"><table>
 <thead><tr><th>发帖目的（对“科普或讨论”）</th><th class="r">女：篇数</th><th class="r">女：点赞</th><th class="r">女：收藏</th><th class="r">女：评论</th><th class="r">男：篇数</th><th class="r">男：点赞</th><th class="r">男：收藏</th><th class="r">男：评论</th></tr></thead>
 <tbody>
 <tr><td>教方法</td><td class="r"><span class="n" data-n="v7.gr.pur.teach.cnt.f:kn">390/4462</span></td><td class="r"><span class="n" data-n="v7.gr.pur.teach.likes.f">1.60</span>（<span class="n" data-n="v7.gr.pur.teach.likes.f:ci">1.21–2.10</span>）</td><td class="r"><span class="n" data-n="v7.gr.pur.teach.collects.f">2.05</span>（<span class="n" data-n="v7.gr.pur.teach.collects.f:ci">1.55–2.72</span>）</td><td class="r"><span class="n" data-n="v7.gr.pur.teach.comments.f">0.76</span>（<span class="n" data-n="v7.gr.pur.teach.comments.f:ci">0.58–1.01</span>）</td><td class="r"><span class="n" data-n="v7.gr.pur.teach.cnt.m:kn">71/826</span></td><td class="r"><span class="n" data-n="v7.gr.pur.teach.likes.m">1.09</span>（<span class="n" data-n="v7.gr.pur.teach.likes.m:ci">0.62–1.92</span>）</td><td class="r"><span class="n" data-n="v7.gr.pur.teach.collects.m">1.42</span>（<span class="n" data-n="v7.gr.pur.teach.collects.m:ci">0.82–2.48</span>）</td><td class="r"><span class="n" data-n="v7.gr.pur.teach.comments.m">0.53</span>（<span class="n" data-n="v7.gr.pur.teach.comments.m:ci">0.28–1.02</span>）</td></tr>
