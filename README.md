@@ -4,7 +4,7 @@
 
 本仓库公开报告和方法，不公开数据。报告在 `report/`：
 
-- 长报告 [PDF](report/xhs-audit-v2.3.1.pdf)，以及单文件 [HTML](report/xhs-audit-v2.3.1.html)（下载后用浏览器打开）。
+- 长报告 [PDF](report/xhs-audit-v2.4.pdf)，以及单文件 [HTML](report/xhs-audit-v2.4.html)（下载后用浏览器打开）。
 - 一页图解 [PDF](report/xhs-audit-onepage.pdf) / [PNG](report/xhs-audit-onepage.png)，给只想看结论的读者。
 
 ## 报告怎么排
@@ -22,6 +22,8 @@
 研究者的经验判断单独标出，和数据并列写；数据方向相反时照实写。
 
 ## 主要发现
+
+一句话：这些话题和搜索词下，与其说男女对立，不如说男女站的位置不同。
 
 1. **男女作者都默认男方出钱。** 写到“谁出钱”的帖里，默认男方出钱的女作者帖 73.5%、男作者帖 74.7%；全部男作者帖和同样多的女作者帖换 Sonnet 复判，75.0% 对 71.3%，仍然相近。多数帖也默认男方先证明自己、男方主动，两个模型方向一致；这两项上男女作者是否一样随模型变。
 2. **作者本人主张对方承担的，女作者帖多，换模型也不变。** 主张对方先证明自己：女作者帖 37.2%，男作者帖 6.1%；主张由自己一方来挑：80.4% 对 34.6%。按发帖用途加权后差距基本不变。男作者帖多出来的是抱怨自己一方要出钱（17.1%，女作者帖 2.1%）。
@@ -47,7 +49,7 @@
 ## 目录
 
 ```text
-report/      xhs-audit-v2.3.1.pdf、xhs-audit-v2.3.1.html（长报告），xhs-audit-onepage.pdf/.png（一页图解）
+report/      xhs-audit-v2.4.pdf、xhs-audit-v2.4.html（长报告），xhs-audit-onepage.pdf/.png（一页图解）
 docs/        CRITERIA.md（判据）、keywords.json（搜索词）、codebook.md（早期打标手册）、
              premise_types.json（25 类潜台词）、city_benchmarks.json/.md（官方统计基准和来源）
 numbers/     numbers.md（数字表）、numbers.py（数字注册表，含 STORED 块）
