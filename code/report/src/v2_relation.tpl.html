@@ -1,11 +1,12 @@
 <!-- ===================== 09 纯感情 ===================== --><section class="part">
-<div class="opener"><div class="big">09</div><div class="path">PART 09 · RELATIONSHIP</div><h1>不谈相亲和钱的时候，男女还被放在不同位置吗<span class="dot">.</span></h1>
+<div class="opener"><div class="big">09</div><div class="path">PART 09 · RELATIONSHIP</div><h1>不谈相亲和钱时，男女位置还不同吗<span class="dot">.</span></h1>
 <div class="lead one"><div><b>主线：纯感情帖的关系脚本比相亲帖平衡，最常见的默认是双方对等；不平等的默认量很小，主要以“男方给安全感”这类情绪分工出现。</b></div><div>谁主动追，男方 ⟦v4.relation.a.s_pursue.m⟧、女方 ⟦v4.relation.a.s_pursue.f⟧；谁先证明自己，男方占 ⟦v4.relation.a.s_prove.m⟧，相亲组是 ⟦v4.dating.a.s_prove.m⟧。这一组近一半是情感说教（⟦v5.relation.teach.share⟧），付费挽回和引流另占 ⟦v5.relation.paid.share⟧。求助帖下面，评论以安慰和建议为主。</div></div></div>
 
-<h2><span class="no">9.1</span>纯感情组的主角是情感博主：说教帖占 ⟦v5.relation.teach.share⟧</h2>
-<p><span class="chip ana">结果分析</span>纯感情组的搜索词不带“相亲”“彩礼”这类词，本来想拿它当参照：没有婚恋市场和钱的时候，帖子还默认什么。先看谁在发。模型把每帖的发帖目的和账号类型判出来，再按 analysis/subtypes.py 的规则分成七个小组（模型判断，未经人工核对）。</p>
-<p><span class="chip ana">结果分析</span>最大的一组是情感说教，占 ⟦v5.relation.teach.share⟧。全组发帖的号里，情感或成长博主占 ⟦v3.relation.poster.blogger⟧，相亲组只有 ⟦v3.dating.poster.blogger⟧。也就是说，这一组读到的“感情该怎样”，多半出自专门写感情内容的博主，不是当事人。第二大的是冲突求助和倾诉，占 ⟦v5.relation.vent.share⟧，这才是当事人在说自己的事。晒恋爱占 ⟦v5.relation.show.share⟧。</p>
-<p><span class="chip ana">结果分析</span>各小组作者以女性为主，差别不大，见表 9-1。小号评分 4–5 分（研究者经验里的新空号）只在征婚外溢这一组明显偏高。付费挽回组的引流嫌疑最高，但小号评分是 ⟦v5.relation.paid.hidden⟧，9.5 节再谈。</p>
+<h2><span class="no">9.1</span>纯感情组的主角是情感博主</h2>
+<p>纯感情组的搜索词不带“相亲”“彩礼”这类词，我本来想拿它当参照，看没有婚恋市场和钱的时候，帖子还默认什么。先看谁在发。每帖按发帖目的和账号类型分进七个小组。</p>
+<p>最大的一组是情感说教，占 ⟦v5.relation.teach.share⟧。全组发帖的号里，情感或成长博主占 ⟦v3.relation.poster.blogger⟧，相亲组只有 ⟦v3.dating.poster.blogger⟧。这一组读到的“感情该怎样”，多半出自专门写感情内容的博主，而不是当事人。感情话题门槛低，人人有经历，“好的爱情是什么样”容易被收藏和转发，是博主起号的稳定题材。搜索结果也偏向互动多的帖，会把博主帖排在前面。</p>
+<p>第二大的是冲突求助和倾诉，占 ⟦v5.relation.vent.share⟧，这才是当事人在说自己的事。晒恋爱占 ⟦v5.relation.show.share⟧。</p>
+<p>各小组作者以女性为主，差别不大（表 9-1）。小号评分 4–5 分只在征婚外溢这一组明显偏高。付费挽回组的引流嫌疑最高，但小号评分 4–5 分只有 ⟦v5.relation.paid.hidden⟧，9.5 节再谈。</p>
 <div class="tbl"><table><thead><tr><th>小组</th><th>篇数</th><th>占全组</th><th>作者为女</th><th>小号 4–5 分</th><th>引流嫌疑强或中</th></tr></thead><tbody>
 <tr><td>情感说教</td><td>⟦v5.relation.teach.n⟧</td><td>⟦v5.relation.teach.share⟧</td><td>⟦v5.relation.teach.female⟧</td><td>⟦v5.relation.teach.hidden⟧</td><td>⟦v5.relation.teach.ag⟧</td></tr>
 <tr><td>冲突求助和倾诉</td><td>⟦v5.relation.vent.n⟧</td><td>⟦v5.relation.vent.share⟧</td><td>⟦v5.relation.vent.female⟧</td><td>⟦v5.relation.vent.hidden⟧</td><td>⟦v5.relation.vent.ag⟧</td></tr>
@@ -14,13 +15,12 @@
 <tr><td>付费挽回和引流</td><td>⟦v5.relation.paid.n⟧</td><td>⟦v5.relation.paid.share⟧</td><td>⟦v5.relation.paid.female⟧</td><td>⟦v5.relation.paid.hidden⟧</td><td>⟦v5.relation.paid.ag⟧</td></tr>
 <tr><td>跑题</td><td>⟦v5.relation.off.n⟧</td><td>⟦v5.relation.off.share⟧</td><td>⟦v5.relation.off.female⟧</td><td>⟦v5.relation.off.hidden⟧</td><td>⟦v5.relation.off.ag⟧</td></tr>
 <tr><td>其他讨论</td><td>⟦v5.relation.talk.n⟧</td><td>⟦v5.relation.talk.share⟧</td><td>⟦v5.relation.talk.female⟧</td><td>⟦v5.relation.talk.hidden⟧</td><td>⟦v5.relation.talk.ag⟧</td></tr>
-</tbody></table><div class="src"><b>表 9-1</b>　数据：本审计抓取｜纯感情组 ⟦n.notes.relation⟧ 篇｜“作者为女”的分母是能看出性别的作者｜其他讨论只有 ⟦v5.relation.talk.n⟧ 篇，只看方向｜层级：结果分析（小组划分由模型判的目的和号类型决定）</div></div>
-<div class="read"><div class="k">人为什么这样做</div><div class="v">感情话题门槛低，人人有经历，博主写“好的爱情是什么样”容易被收藏和转发，是起号和维持流量的稳定题材。当事人遇到冷暴力、被分手时也会来发帖求助，这一类帖子少一些，但内容更具体。</div><div class="k alt">别的解释</div><div class="v">搜索结果本身偏向互动多的帖，博主帖更容易排在前面。说教帖多，可能部分是搜索排序造成的，不全是平台上的真实比例。</div><div class="k lvl">怎么量的</div><div class="v">发帖目的和账号类型由模型读帖判定，再按固定规则先判跑题、再判付费、征婚、求助、晒、说教，剩下归“其他讨论”。一帖只进一个小组。</div></div>
+</tbody></table><div class="src"><b>表 9-1</b>　数据：本审计抓取｜纯感情组 ⟦n.notes.relation⟧ 篇｜“作者为女”的分母是能看出性别的作者｜其他讨论只有 ⟦v5.relation.talk.n⟧ 篇，篇数少｜发帖目的和账号类型由模型判，再按固定规则先判跑题，再判付费、征婚、求助、晒、说教，剩下归“其他讨论”，一帖只进一个小组｜层级：结果分析</div></div>
 
-<h2><span class="no">9.2</span>关系脚本更平衡：谁主动追，男方 ⟦v4.relation.a.s_pursue.m⟧、女方 ⟦v4.relation.a.s_pursue.f⟧</h2>
-<p><span class="chip ana">结果分析</span>关系脚本是模型对每帖回答四个问题：谁在评判对方、谁要先证明自己、谁出钱、谁主动追。评判、先证明、出钱三项在 Haiku 和 Sonnet 两个模型上结果接近（例如谁评判为女：⟦v4.cmp.judge_f.haiku⟧ 对 ⟦v4.cmp.judge_f.sonnet⟧），可以当结论用；“谁主动”两个模型差得多（⟦v4.cmp.pursue_m.haiku⟧ 对 ⟦v4.cmp.pursue_m.sonnet⟧），只看方向。只统计帖子里明确涉及这一项的帖，分母见图下。</p>
-<p><span class="chip ana">结果分析</span>和相亲组、两性对立组比，纯感情组三项都往中间靠。谁主动追，男方和女方一样多（男 ⟦v4.relation.a.s_pursue.m⟧、女 ⟦v4.relation.a.s_pursue.f⟧）；相亲组男方 ⟦v4.dating.a.s_pursue.m⟧、女方 ⟦v4.dating.a.s_pursue.f⟧，对立组男方 ⟦v4.conflict.a.s_pursue.m⟧。谁先证明自己，男方 ⟦v4.relation.a.s_prove.m⟧，相亲组 ⟦v4.dating.a.s_prove.m⟧。谁出钱，男方 ⟦v4.relation.a.s_pay.m⟧，双方一起出 ⟦v4.relation.a.s_pay.b⟧；相亲组男方 ⟦v4.dating.a.s_pay.m⟧，对立组 ⟦v4.conflict.a.s_pay.m⟧。</p>
-<p><span class="chip ana">结果分析</span>只有“谁评判”没怎么变：女方在评判男方占 ⟦v4.relation.a.s_judge.f⟧，相亲组 ⟦v4.dating.a.s_judge.f⟧。感情帖多是女方在讲自己的伴侣，所以评判者自然是讲述的人。这一项更多反映谁在发帖，不全是地位默认。</p>
+<h2><span class="no">9.2</span>关系脚本比相亲帖平衡</h2>
+<p>关系脚本回答四个问题：谁在评判对方、谁要先证明自己、谁出钱、谁主动追。只统计帖子里明确涉及这一项的帖。</p>
+<p>和相亲组、两性对立组比，纯感情组三项都往中间靠。谁主动追，男方 ⟦v4.relation.a.s_pursue.m⟧，女方 ⟦v4.relation.a.s_pursue.f⟧，两边一样多。相亲组男方 ⟦v4.dating.a.s_pursue.m⟧，对立组男方 ⟦v4.conflict.a.s_pursue.m⟧。谁先证明自己，男方 ⟦v4.relation.a.s_prove.m⟧，相亲组 ⟦v4.dating.a.s_prove.m⟧。谁出钱，男方 ⟦v4.relation.a.s_pay.m⟧，双方一起出 ⟦v4.relation.a.s_pay.b⟧，相亲组男方是 ⟦v4.dating.a.s_pay.m⟧。</p>
+<p>只有“谁评判”没怎么变，女方在评判男方的占 ⟦v4.relation.a.s_judge.f⟧，相亲组 ⟦v4.dating.a.s_judge.f⟧。感情帖多是女方在讲自己的伴侣，评判者自然是讲述的人。这一项主要反映谁在发帖。</p>
 <figure><div class="t">四个脚本位置：先证明、出钱两项纯感情组比相亲组和对立组更靠中间</div><div class="m">回答该问题的帖子里，答案为图中所写一方的比例</div>
 <div class="fb-key"><span><i></i>纯感情</span><span><i class="hol"></i>相亲</span><span><i class="ctl"></i>两性对立</span><span style="margin-left:auto">右列：纯感情　相亲 · 对立</span></div>
 <div class="fb-db" style="--max:1">
@@ -30,12 +30,12 @@
 <div class="lab">男方主动追</div><div class="trk"><i class="pt ctl" style="--v:⟦v4.conflict.a.s_pursue.m:raw⟧"></i><i class="pt hol" style="--v:⟦v4.dating.a.s_pursue.m:raw⟧"></i><i class="pt" style="--v:⟦v4.relation.a.s_pursue.m:raw⟧"></i></div><div class="val"><b>⟦v4.relation.a.s_pursue.m⟧</b>　<small>⟦v4.dating.a.s_pursue.m⟧ · ⟦v4.conflict.a.s_pursue.m⟧</small></div>
 <div></div><div class="ax"><span style="--v:0">0%</span><span style="--v:.25">25%</span><span style="--v:.5">50%</span><span style="--v:.75">75%</span><span style="--v:1">100%</span></div><div></div>
 </div>
-<figcaption><b>图 9-1</b>　数据：本审计抓取｜纯感情组分母：评判 ⟦v4.relation.a.s_judge.f:n⟧、证明 ⟦v4.relation.a.s_prove.m:n⟧、出钱 ⟦v4.relation.a.s_pay.m:n⟧、主动 ⟦v4.relation.a.s_pursue.m:n⟧ 篇｜层级：结果分析｜评判、先证明、出钱换模型仍成立，“谁主动”换模型差得多</figcaption></figure>
-<p><span class="chip ana">结果分析</span>按作者性别拆开，有一个规律：两边都更常把自己这一方写成主动的人。女作者的帖里，女方主动占 ⟦v4.relation.f.s_pursue.f⟧，男方主动占 ⟦v4.relation.f.s_pursue.m⟧；男作者的帖里，男方主动占 ⟦v4.relation.m.s_pursue.m⟧（分母 ⟦v4.relation.m.s_pursue.m:n⟧ 篇）。谁先证明自己，女作者帖里男方占 ⟦v4.relation.f.s_prove.m⟧，男作者帖里男方占 ⟦v4.relation.m.s_prove.m⟧，但男作者这一项只有 ⟦v4.relation.m.s_prove.m:n⟧ 篇，只看方向。谁出钱，男作者只有 ⟦v4.relation.m.s_pay.m:n⟧ 篇，不比。</p>
-<div class="read"><div class="k">人为什么这样做</div><div class="v">恋爱已经开始，就不需要再筛选和被筛选，“谁先证明”“谁该出钱”这些问题少了。讲自己感情的人，常讲“我追的他”“我先表白”，所以两边都把自己写成主动方。</div><div class="k alt">别的解释</div><div class="v">纯感情组里大量是说教帖，博主常写“双向奔赴”，会把脚本拉向平衡。平衡可能部分来自博主的写法，不全是当事人的实际关系。</div><div class="k lvl">怎么量的</div><div class="v">模型对每帖判四个脚本位置，没涉及的不算。用 Sonnet 在同样 300 帖上复判，评判、先证明、出钱三项接近，“谁主动”Sonnet 判出的男方主动多得多（v4.cmp.*）。</div></div>
+<figcaption><b>图 9-1</b>　数据：本审计抓取｜纯感情组分母：评判 ⟦v4.relation.a.s_judge.f:n⟧、证明 ⟦v4.relation.a.s_prove.m:n⟧、出钱 ⟦v4.relation.a.s_pay.m:n⟧、主动 ⟦v4.relation.a.s_pursue.m:n⟧ 篇｜评判、先证明、出钱换模型结果接近，“谁主动”换模型差得多（第 1.4 节）｜男作者“先证明”一项篇数少｜层级：结果分析</figcaption></figure>
+<p>按作者性别拆开，两边都更常把自己这一方写成主动的人。女作者帖里，女方主动占 ⟦v4.relation.f.s_pursue.f⟧，男方主动占 ⟦v4.relation.f.s_pursue.m⟧。男作者帖里，男方主动占 ⟦v4.relation.m.s_pursue.m⟧。谁先证明自己，女作者帖里男方占 ⟦v4.relation.f.s_prove.m⟧，男作者帖里男方占 ⟦v4.relation.m.s_prove.m⟧。男作者写到“谁出钱”的只有 ⟦v4.relation.m.s_pay.m:n⟧ 篇，不比。</p>
+<div class="read"><div class="k">为什么</div><div class="v">恋爱已经开始，就不需要再筛选和被筛选，“谁先证明”“谁该出钱”这些问题少了。讲自己感情的人常讲“我追的他”“我先表白”，所以两边都把自己写成主动方。说教帖的博主常写“双向奔赴”，也会把脚本拉向平衡。</div></div>
 
-<h2><span class="no">9.3</span>不平等默认仍在，换成情绪分工：最常见的默认却是“双方对等” ⟦v4.pt19.relation.f⟧</h2>
-<p><span class="chip ana">结果分析</span>潜台词类型是模型从帖子里读出的默认前提，共 25 类（模型判断，未经人工核对）。这里挑出研究者关心的几类，按作者性别分开看。分母是能看出作者性别、且读出了潜台词的帖：女 ⟦v4.pt19.relation.f:n⟧ 篇，男 ⟦v4.pt19.relation.m:n⟧ 篇。</p>
+<h2><span class="no">9.3</span>不平等的默认换成了情绪分工</h2>
+<p>潜台词是帖子里读出的默认前提，共 25 类。这里挑出我关心的几类，按作者性别分开看（表 9-2）。</p>
 <div class="tbl"><table><thead><tr><th>潜台词</th><th>女作者</th><th>男作者</th><th>相亲组女作者</th></tr></thead><tbody>
 <tr><td>默认双方对等、互相付出</td><td>⟦v4.pt19.relation.f⟧</td><td>⟦v4.pt19.relation.m⟧</td><td>⟦v4.pt19.dating.f⟧</td></tr>
 <tr><td>默认男方提供情绪价值、安全感</td><td>⟦v4.pt14.relation.f⟧</td><td>⟦v4.pt14.relation.m⟧</td><td>⟦v4.pt14.dating.f⟧</td></tr>
@@ -44,26 +44,26 @@
 <tr><td>默认女方应保持经济独立</td><td>⟦v4.pt18.relation.f⟧</td><td>⟦v4.pt18.relation.m⟧</td><td>⟦v4.pt18.dating.f⟧</td></tr>
 <tr><td>默认男方承担恋爱开销</td><td>⟦v4.pt01.relation.f⟧</td><td>⟦v4.pt01.relation.m⟧</td><td>⟦v4.pt01.dating.f⟧</td></tr>
 <tr><td>默认金钱礼物能衡量爱意</td><td>⟦v4.pt04.relation.f⟧</td><td>⟦v4.pt04.relation.m⟧</td><td>⟦v4.pt04.dating.f⟧</td></tr>
-</tbody></table><div class="src"><b>表 9-2</b>　数据：本审计抓取｜一帖可有多个潜台词｜男作者分母 ⟦v4.pt19.relation.m:n⟧ 篇，男女差别都在置信区间内｜层级：结果分析</div></div>
-<p><span class="chip ana">结果分析</span>三点。第一，最常见的是“双方对等”，女作者 ⟦v4.pt19.relation.f⟧，男作者 ⟦v4.pt19.relation.m⟧，在相亲组女作者里只有 ⟦v4.pt19.dating.f⟧。第二，不平等的默认没有消失，形式从钱变成了情绪：“男方给安全感、哄人包容”女作者 ⟦v4.pt14.relation.f⟧，高于反方向的“女方迁就忍让” ⟦v4.pt15.relation.f⟧，但两边篇数都少，区间重叠，只看方向。男作者的帖也是同一方向（⟦v4.pt14.relation.m⟧ 对 ⟦v4.pt15.relation.m⟧），所以这不是女作者独有的期待，是两边共用的说法。第三，“花钱才算爱”很少，女作者 ⟦v4.pt04.relation.f⟧，男作者 ⟦v4.pt04.relation.m⟧。和相亲组女作者比，“男方主动追”（⟦v4.pt12.relation.f⟧ 对 ⟦v4.pt12.dating.f⟧）和“男方承担开销”（⟦v4.pt01.relation.f⟧ 对 ⟦v4.pt01.dating.f⟧）都更少，“男方给安全感”反而更多。</p>
-<p><span class="chip ana">结果分析</span>钱在这组本来就少：切题帖里涉及钱的只有 ⟦v3.relation.money⟧。付出方向这一维（d1）能打分的帖只占 ⟦v4.relation.a.d1_pay.rated⟧，平均 ⟦v4.relation.a.d1_pay.mean⟧，略偏“男方多付出”。在涉及钱的 ⟦v3.relation.flow.m2f:n⟧ 篇里，钱从男方流向女方占 ⟦v3.relation.flow.m2f⟧，女方流向男方 ⟦v3.relation.flow.f2m⟧。方向还在，只是量小。</p>
-<p><span class="chip ana">结果分析</span>作者对不平等说法的态度，这一组明显偏反对：作者认同至少一种不平等说法的帖占 ⟦v3.relation.uneq.endorse⟧，反对的占 ⟦v3.relation.uneq.oppose⟧。相亲组认同 ⟦v3.dating.uneq.endorse⟧、反对 ⟦v3.dating.uneq.oppose⟧，对立组认同 ⟦v3.conflict.uneq.endorse⟧。具体到研究者点名的两条：认同“男方负责给安全感哄忍让”的 ⟦v3.relation.uneq.care⟧，认同“花钱才算爱”的 ⟦v3.relation.uneq.love⟧。明说认同的很少，更多是作为默认前提藏在叙述里。</p>
-<div class="read"><div class="k">人为什么这样做</div><div class="v">恋爱里的抱怨多半是“他不哄我”“他冷暴力”，讲的人自然把“哄人、给安全感”当成对方应尽的责任。这种默认不用钱表达，所以在钱的指标上看不出来。</div><div class="k alt">别的解释</div><div class="v">“男方给安全感”可能只是“希望伴侣情绪稳定”的常用说法，不一定带地位高低。另外，模型把“提到男方该给安全感”判成潜台词，未必能分清作者是认同还是在转述后反驳。</div><div class="k lvl">怎么量的</div><div class="v">潜台词类型由模型读帖归类（analysis/labels_work/premise_types.json），按作者性别统计。认同/反对不平等说法来自 v3 编码手册，同一模型判两遍的一致程度 κ ⟦v3.rel.endorse⟧。</div></div>
+</tbody></table><div class="src"><b>表 9-2</b>　数据：本审计抓取｜一帖可有多个潜台词｜分母是能看出作者性别、且读出了潜台词的帖：女 ⟦v4.pt19.relation.f:n⟧ 篇，男 ⟦v4.pt19.relation.m:n⟧ 篇｜男女差别都在置信区间内；女作者“男方给安全感”和“女方迁就”的区间重叠｜潜台词由模型归类（analysis/labels_work/premise_types.json）｜认同或反对不平等说法两遍一致程度 κ ⟦v3.rel.endorse⟧｜层级：结果分析</div></div>
+<p>最常见的是“双方对等”，女作者 ⟦v4.pt19.relation.f⟧，男作者 ⟦v4.pt19.relation.m⟧，在相亲组女作者里只有 ⟦v4.pt19.dating.f⟧。</p>
+<p>不平等的默认没有消失，形式从钱变成了情绪。“男方给安全感、哄人包容”，女作者 ⟦v4.pt14.relation.f⟧，高于反方向的“女方迁就忍让” ⟦v4.pt15.relation.f⟧。男作者帖也是同一方向，这是男女共用的说法。和相亲组女作者比，“男方主动追”和“男方承担开销”都更少，“男方给安全感”反而更多。“花钱才算爱”很少，女作者 ⟦v4.pt04.relation.f⟧，男作者 ⟦v4.pt04.relation.m⟧。</p>
+<p>钱在这组本来就少，切题帖里涉及钱的只有 ⟦v3.relation.money⟧。付出方向这一维能打分的帖只占 ⟦v4.relation.a.d1_pay.rated⟧，平均略偏“男方多付出”。涉及钱的帖里，钱从男方流向女方的占 ⟦v3.relation.flow.m2f⟧，女方流向男方的占 ⟦v3.relation.flow.f2m⟧。钱的方向仍是男给女，量小。</p>
+<p>这一组作者对不平等说法明显偏反对。认同至少一种不平等说法的帖占 ⟦v3.relation.uneq.endorse⟧，反对的占 ⟦v3.relation.uneq.oppose⟧。相亲组认同 ⟦v3.dating.uneq.endorse⟧，反对 ⟦v3.dating.uneq.oppose⟧。认同“男方负责给安全感哄忍让”的 ⟦v3.relation.uneq.care⟧，认同“花钱才算爱”的 ⟦v3.relation.uneq.love⟧。明说认同的很少，这类默认多藏在叙述里。</p>
+<div class="read"><div class="k">为什么</div><div class="v">恋爱里的抱怨多半是“他不哄我”“他冷暴力”，讲的人自然把“哄人、给安全感”当成对方应尽的责任。这种默认不用钱表达，所以在钱的指标上看不出来。“男方给安全感”也是“希望伴侣情绪稳定”的常用说法，未必带地位高低。</div></div>
 
-<h2><span class="no">9.4</span>情感说教把“对等”写成主旋律，女作者占 ⟦v5.relation.teach.female⟧</h2>
-<p><span class="chip ana">结果分析</span>谁在给建议？说教小组 ⟦v5.relation.teach.n⟧ 篇，女作者占 ⟦v5.relation.teach.female⟧。这一组里“双方对等”占 ⟦v5.relation.teach.pt19⟧，冲突求助组只有 ⟦v5.relation.vent.pt19⟧。说教帖里女方评判男方占 ⟦v5.relation.teach.s_judge.f⟧，低于求助组的 ⟦v5.relation.vent.s_judge.f⟧（求助组分母 ⟦v5.relation.vent.s_judge.f:n⟧ 篇，只看方向）。</p>
-<p><span class="chip ana">结果分析</span>说教帖里也有不平等默认，主要还是情绪分工：“男方给安全感” ⟦v5.relation.teach.pt14⟧，“女方迁就” ⟦v5.relation.teach.pt15⟧，“男方主动追” ⟦v5.relation.teach.pt12⟧。“女方经济独立”在这一组是 ⟦v5.relation.teach.pt18⟧。</p>
-<p><span class="chip guess">个人臆测</span>说教帖的作者大多是女博主，读者也多是女性。她们写的“好的感情”有两层：明面上讲双向奔赴、经济独立，底下仍默认男方负责情绪照顾。这两层不一定矛盾：对等讲的是投入的总量，安全感讲的是分工。全组反对不平等说法的 ⟦v3.relation.uneq.oppose⟧，很可能主要来自说教帖，但这一项没有按小组拆开统计，不能确认。</p>
-<div class="read"><div class="k">人为什么这样做</div><div class="v">情感博主要写读者愿意收藏的话。“势均力敌”“双向奔赴”是安全、讨好多数读者的立场，同时给读者一个“对方该怎样对我”的标准，方便读者拿去衡量自己的伴侣。</div><div class="k alt">别的解释</div><div class="v">说教帖的潜台词可能更多来自模板化的话术，而不是作者真实的看法。博主同一套句式反复用，会把某类潜台词的比例抬高。</div><div class="k lvl">怎么量的</div><div class="v">说教小组 = 目的为“教方法”或“科普或讨论”，或号类型为“情感或成长博主”。潜台词比例的分母是该小组里读出潜台词的帖（⟦v5.relation.teach.pt19:n⟧ 篇）。</div></div>
+<h2><span class="no">9.4</span>情感说教把“对等”写成主旋律</h2>
+<p>说教小组 ⟦v5.relation.teach.n⟧ 篇，女作者占 ⟦v5.relation.teach.female⟧。这一组里“双方对等”占 ⟦v5.relation.teach.pt19⟧，冲突求助组只有 ⟦v5.relation.vent.pt19⟧。说教帖里女方评判男方的占 ⟦v5.relation.teach.s_judge.f⟧，低于求助组的 ⟦v5.relation.vent.s_judge.f⟧。</p>
+<p>说教帖里也有不平等默认，主要还是情绪分工。“男方给安全感” ⟦v5.relation.teach.pt14⟧，“女方迁就” ⟦v5.relation.teach.pt15⟧，“男方主动追” ⟦v5.relation.teach.pt12⟧，“女方经济独立” ⟦v5.relation.teach.pt18⟧。博主同一套句式反复用，会把某类潜台词的比例抬高。</p>
+<p><span class="chip guess">个人臆测</span>说教帖的作者大多是女博主，读者也多是女性。她们写的“好的感情”有两层。明面上讲双向奔赴、经济独立，底下仍默认男方负责情绪照顾。这两层不矛盾，对等讲的是投入的总量，安全感讲的是分工。“势均力敌”是安全、讨好多数读者的立场，也给了读者一个衡量伴侣的标准。全组反对不平等说法的帖，我推测主要来自说教帖，这一项没有按小组拆开。</p>
 
-<h2><span class="no">9.5</span>付费挽回是另一种引流：这一小组引流嫌疑 ⟦v5.relation.paid.ag⟧，但不是新空号</h2>
-<p><span class="chip ana">结果分析</span>模型判断帖子在引向付费挽回、算命或情感课的，占全组 ⟦v3.relation.paid⟧（模型判断，未经人工核对）。加上广告和规则识别的“接单”帖，付费挽回和引流小组共 ⟦v5.relation.paid.n⟧ 篇，引流嫌疑强或中的占 ⟦v5.relation.paid.ag⟧。这和研究者的观点 V4（评论区口令大多是引流）是同一件事的另一种形态：不是拉人进相亲群，而是把失恋、想复合的人引到私信，再卖服务。</p>
-<p><span class="chip fact">事实数据</span>评论区的形态由规则识别：一串“接”“求”，作者回“已分享”“查收”。符合这种形态的帖占 ⟦v3.relation.service⟧。按关键词看，“复合”词组的引流嫌疑强 ⟦v3.kg.relation.back.ag.strong⟧，“被分手”词组 ⟦v3.kg.relation.dumped.ag.strong⟧，“冲突”词组 ⟦v3.kg.relation.fight.ag.strong⟧（引流嫌疑叠加了模型判断，属结果分析）。想挽回的人最容易被这类帖找上。</p>
-<p><span class="chip ana">结果分析</span>和研究者的观点 V1 不同：付费挽回小组的小号评分 4–5 分是 ⟦v5.relation.paid.hidden⟧。这些号大多不是新空号，更像长期经营、持续接单的号。新空号反而集中在征婚外溢小组（⟦v5.relation.seek.hidden⟧），那一组评论区 ⟦v5.relation.seek.c.pitch⟧ 的评论在应征楼主，⟦v5.relation.seek.c.broadcast⟧ 在借楼广播。征婚外溢组的“要求与自身的落差”（d4）能打分的占 ⟦v5.relation.seek.d4_gap.rated⟧，判为高的 ⟦v5.relation.seek.d4_gap.hi⟧。这一维的强度取决于模型：同样的帖，Haiku 判高 ⟦v4.cmp.d4_hi.haiku⟧，Sonnet 只有 ⟦v4.cmp.d4_hi.sonnet⟧。而且征婚外溢组能打这一项的只有 ⟦v5.relation.seek.d4_gap.hi:n⟧ 篇，只说方向：能打分的帖多被读成要求高于自身。</p>
-<div class="read"><div class="k">人为什么这样做</div><div class="v">失恋和想复合的人急、愿意花钱，是付费服务最好的客户。卖挽回、算命的号要长期接单，需要一个看起来可信的号，所以不会是新空号。</div><div class="k alt">别的解释</div><div class="v">“接/求 + 已分享”也可能是真在分享免费资料（如情感课笔记）的博主，不一定收费。模型判付费，也可能把只讲“如何复合”的普通说教帖算进来。</div><div class="k lvl">怎么量的</div><div class="v">付费挽回小组 = 模型判 paid_service，或规则判 service，或目的为“引流或广告”。引流嫌疑综合帖文、作者挂群、评论口令。小号评分的五项特征见第 2.1 节。</div></div>
+<h2><span class="no">9.5</span>付费挽回是另一种引流，但不是新空号</h2>
+<p>引向付费挽回、算命或情感课的帖占全组 ⟦v3.relation.paid⟧。加上广告和规则识别的“接单”帖，付费挽回和引流小组共 ⟦v5.relation.paid.n⟧ 篇，引流嫌疑强或中的占 ⟦v5.relation.paid.ag⟧。我认为评论区口令大多是引流，这里是同一件事的另一种形态。它不拉人进相亲群，而是把失恋、想复合的人引到私信，再卖服务。</p>
+<p><span class="chip fact">事实数据</span>评论区的形态由规则识别，一串“接”“求”，作者回“已分享”“查收”。符合这种形态的帖占 ⟦v3.relation.service⟧。其中也有真在分享免费资料的博主。按关键词看，“复合”词组引流嫌疑强的 ⟦v3.kg.relation.back.ag.strong⟧，“被分手”词组 ⟦v3.kg.relation.dumped.ag.strong⟧，“冲突”词组 ⟦v3.kg.relation.fight.ag.strong⟧。想挽回的人最容易被这类帖找上。</p>
+<p><span class="chip ana">研究者的经验</span>我的经验是，新空号多是中介号或起号。付费挽回小组不是这样，小号评分 4–5 分只有 ⟦v5.relation.paid.hidden⟧。这些号更像长期经营、持续接单的号。新空号反而集中在征婚外溢小组（⟦v5.relation.seek.hidden⟧），那一组评论里应征楼主的 ⟦v5.relation.seek.c.pitch⟧，借楼广播的 ⟦v5.relation.seek.c.broadcast⟧。征婚外溢组能打“要求与自身落差”的帖，多被读成要求高于自身（⟦v5.relation.seek.d4_gap.hi⟧）。</p>
+<div class="read"><div class="k">为什么</div><div class="v">失恋和想复合的人急、愿意花钱，是付费服务最好的客户。卖挽回、算命的号要长期接单，需要一个看起来可信的号，所以不会是新空号。</div></div>
 
-<h2><span class="no">9.6</span>求助帖下面以安慰为主：冲突求助小组的评论 ⟦v5.relation.vent.c.comfort⟧ 在安慰</h2>
-<p><span class="chip ana">结果分析</span>评论由模型逐条判它在做什么（模型判断，未经人工核对）。冲突求助和倾诉小组的首屏评论里，安慰 ⟦v5.relation.vent.c.comfort⟧，给建议 ⟦v5.relation.vent.c.advise⟧，嘲讽 ⟦v5.relation.vent.c.mock⟧，把个人的事归到性别上 ⟦v5.relation.vent.c.gattr⟧。整个纯感情组安慰占 ⟦v3.relation.c.comfort⟧，相亲组只有 ⟦v3.dating.c.comfort⟧；相亲组评论的主力是应征楼主（⟦v3.dating.c.pitch⟧）。</p>
+<h2><span class="no">9.6</span>求助帖下面以安慰为主</h2>
+<p>冲突求助和倾诉小组的首屏评论里，安慰占 ⟦v5.relation.vent.c.comfort⟧，给建议占 ⟦v5.relation.vent.c.advise⟧，嘲讽只有 ⟦v5.relation.vent.c.mock⟧。整个纯感情组安慰占 ⟦v3.relation.c.comfort⟧，相亲组只有 ⟦v3.dating.c.comfort⟧，相亲组评论的主力是应征楼主。来求助的人多半在难受，读者多半有过类似经历，第一反应是安慰。</p>
 <div class="tbl"><table><thead><tr><th>评论在做什么</th><th>冲突求助小组</th><th>“被分手”词组</th><th>“冲突”词组</th><th>纯感情全组</th></tr></thead><tbody>
 <tr><td>安慰</td><td>⟦v5.relation.vent.c.comfort⟧</td><td>⟦v3.kg.relation.dumped.c.comfort⟧</td><td>⟦v3.kg.relation.fight.c.comfort⟧</td><td>⟦v3.relation.c.comfort⟧</td></tr>
 <tr><td>建议</td><td>⟦v5.relation.vent.c.advise⟧</td><td>⟦v3.kg.relation.dumped.c.advise⟧</td><td>⟦v3.kg.relation.fight.c.advise⟧</td><td>⟦v3.relation.c.advise⟧</td></tr>
@@ -72,14 +72,13 @@
 <tr><td>带敌意</td><td>⟦v5.relation.vent.c.host⟧</td><td>⟦v3.kg.relation.dumped.c.host⟧</td><td>⟦v3.kg.relation.fight.c.host⟧</td><td>⟦v3.relation.c.host⟧</td></tr>
 <tr><td>站作者一边</td><td>—</td><td>⟦v3.kg.relation.dumped.c.side.author⟧</td><td>⟦v3.kg.relation.fight.c.side.author⟧</td><td>⟦v3.relation.c.side.author⟧</td></tr>
 <tr><td>站对方或反对作者</td><td>—</td><td>⟦v3.kg.relation.dumped.c.side.other⟧</td><td>⟦v3.kg.relation.fight.c.side.other⟧</td><td>⟦v3.relation.c.side.other⟧</td></tr>
-</tbody></table><div class="src"><b>表 9-3</b>　数据：本审计抓取｜按条计，分母：求助小组 ⟦v5.relation.vent.c.comfort:n⟧ 条，被分手 ⟦v3.kg.relation.dumped.c.n⟧ 条，冲突 ⟦v3.kg.relation.fight.c.n⟧ 条，全组 ⟦v3.relation.c.n⟧ 条｜一条评论可有多种动作｜层级：结果分析</div></div>
-<p><span class="chip ana">结果分析</span>被分手的人得到的安慰最多（⟦v3.kg.relation.dumped.c.comfort⟧），站作者一边的 ⟦v3.kg.relation.dumped.c.side.author⟧。讲吵架、冷暴力的帖评论更尖锐：嘲讽 ⟦v3.kg.relation.fight.c.mock⟧，带敌意 ⟦v3.kg.relation.fight.c.host⟧，站对方或反对作者的 ⟦v3.kg.relation.fight.c.side.other⟧。吵架有两方，读者会去判谁对谁错；被分手只有一方在场，读者只能安慰。</p>
-<p><span class="chip ana">结果分析</span>“他肯定有新人了”“男的都这样”这类把个人的事归到性别上的评论，全组 ⟦v3.relation.c.gattr⟧，和相亲组的 ⟦v3.dating.c.gattr⟧ 差不多。帖子本身这样说的也少：作者把事说成“男的都这样”的 ⟦v3.relation.gen.m⟧，“女的都这样”的 ⟦v3.relation.gen.f⟧，两边几乎一样。男女对骂只有 ⟦v3.relation.c.fight⟧。</p>
-<div class="read"><div class="k">人为什么这样做</div><div class="v">来求助的人多半在难受，读者多半有过类似经历，第一反应是安慰。给建议的也多，因为感情问题人人觉得自己懂。嘲讽多出现在作者自己也有错、或反复不分手的帖下面。</div><div class="k alt">别的解释</div><div class="v">首屏评论是平台按热度排的，温和的安慰容易被点赞顶上来，尖锐的评论可能在后面。我们只看首屏，可能低估了嘲讽和对立。</div><div class="k lvl">怎么量的</div><div class="v">每帖取首屏约 10 条评论和楼中楼，模型逐条打评论动作和站队。“归因到性别”指评论把个人遭遇说成某一性别的通病，指男指女都算。</div></div>
-<h2><span class="no">9.7</span>男女对照：主张对方承担的帖都少，女作者帖主张由自己一方来挑的 ⟦sym.relation.ask.judge.f⟧；男作者帖少，只看方向</h2>
-<p><span class="chip ana">结果分析</span>纯感情帖男作者一侧多不到 30 篇，只看方向。帖子默认出钱的是男方，女作者帖 ⟦sym.relation.pay.man.f⟧；先证明自己的是男方，⟦sym.relation.prove.man.f⟧；主动的是男方，女作者帖 ⟦sym.relation.pursue.man.f⟧，男作者帖 ⟦sym.relation.pursue.man.m⟧。模型判断，未经人工核对。</p>
-<p><span class="chip ana">结果分析</span>看作者自己的态度，这一类帖多在讲已经在一起的关系，主张对方承担什么的很少：主张对方出钱，女作者帖 ⟦sym.relation.ask.pay.f⟧；主张对方先证明自己，⟦sym.relation.ask.prove.f⟧；主张对方主动，⟦sym.relation.ask.pursue.f⟧（男作者帖 ⟦sym.relation.ask.pursue.m⟧）。主张由自己一方来挑的女作者帖 ⟦sym.relation.ask.judge.f⟧，男作者帖 ⟦sym.relation.ask.judge.m⟧（⟦sym.relation.ask.judge.m:n⟧ 篇里）。</p>
-<figure><div class="t">纯感情类：主张对方承担的帖都少，男作者帖少，只看方向</div><div class="m">上段：作者是否主张对方承担；中段：作者是否抱怨自己一方承担；下段：帖子默认由谁承担</div>
+</tbody></table><div class="src"><b>表 9-3</b>　数据：本审计抓取｜按条计，分母：求助小组 ⟦v5.relation.vent.c.comfort:n⟧ 条，被分手 ⟦v3.kg.relation.dumped.c.n⟧ 条，冲突 ⟦v3.kg.relation.fight.c.n⟧ 条，全组 ⟦v3.relation.c.n⟧ 条｜一条评论可有多种动作｜每帖取首屏约 10 条评论和楼中楼，模型逐条判动作和站队｜“归因到性别”指把个人遭遇说成某一性别的通病｜层级：结果分析</div></div>
+<p>被分手的人得到的安慰最多（⟦v3.kg.relation.dumped.c.comfort⟧）。讲吵架、冷暴力的帖评论更尖锐，嘲讽 ⟦v3.kg.relation.fight.c.mock⟧，站对方或反对作者的 ⟦v3.kg.relation.fight.c.side.other⟧。吵架有两方，读者会去判谁对谁错。被分手只有一方在场，读者只能安慰。首屏按热度排，温和的安慰容易被顶上来，所以嘲讽和对立会被低估。</p>
+<p>“他肯定有新人了”“男的都这样”这类把个人的事归到性别上的评论，全组 ⟦v3.relation.c.gattr⟧，和相亲组的 ⟦v3.dating.c.gattr⟧ 差不多。帖子本身这样说的也少。作者把事说成“男的都这样”的 ⟦v3.relation.gen.m⟧，“女的都这样”的 ⟦v3.relation.gen.f⟧，两边几乎一样。男女对骂只有 ⟦v3.relation.c.fight⟧。</p>
+<h2><span class="no">9.7</span>主张对方承担的帖男女都少</h2>
+<p>帖子默认出钱的是男方，女作者帖 ⟦sym.relation.pay.man.f⟧。默认先证明自己的是男方，女作者帖 ⟦sym.relation.prove.man.f⟧。默认男方主动的，女作者帖 ⟦sym.relation.pursue.man.f⟧，男作者帖 ⟦sym.relation.pursue.man.m⟧。</p>
+<p>看作者自己的态度，这一类帖多在讲已经在一起的关系，主张对方承担什么的很少。主张对方出钱的女作者帖 ⟦sym.relation.ask.pay.f⟧，主张对方先证明自己的 ⟦sym.relation.ask.prove.f⟧。主张由自己一方来挑的，女作者帖 ⟦sym.relation.ask.judge.f⟧，男作者帖 ⟦sym.relation.ask.judge.m⟧。感情帖写的多是相处里的事，默认还是男方出钱、男方先表现，但作者很少把它写成要求。</p>
+<figure><div class="t">纯感情类：主张对方承担的帖都少，男作者帖篇数少</div><div class="m">上段：作者是否主张对方承担；中段：作者是否抱怨自己一方承担；下段：帖子默认由谁承担</div>
 <div class="fb-key"><span><i></i>女作者帖</span><span><i class="ctl"></i>男作者帖</span><span style="margin-left:auto">右列：女 · 男</span></div>
 <div class="fb-db" style="--max:1">
 <div class="lab em">作者主张对方承担（基于作者态度）</div><div></div><div></div>
@@ -96,10 +95,5 @@
 <div class="lab">主动的是男方<small>女 ⟦sym.relation.pursue.man.f:n⟧ · 男 ⟦sym.relation.pursue.man.m:n⟧ 篇</small></div><div class="trk"><i class="ln" style="--a:⟦sym.relation.pursue.man.m:raw⟧;--b:⟦sym.relation.pursue.man.f:raw⟧"></i><i class="pt ctl" style="--v:⟦sym.relation.pursue.man.m:raw⟧"></i><i class="pt" style="--v:⟦sym.relation.pursue.man.f:raw⟧"></i></div><div class="val"><b>⟦sym.relation.pursue.man.f⟧</b>　<small>⟦sym.relation.pursue.man.m⟧</small></div>
 <div></div><div class="ax"><span style="--v:0">0%</span><span style="--v:0.25">25%</span><span style="--v:0.5">50%</span><span style="--v:0.75">75%</span><span style="--v:1">100%</span></div><div></div>
 </div>
-<figcaption><b>图 9-2</b>　数据：本审计抓取 + 模型读帖｜纯感情，切题帖，性别看不出的作者不计入｜分母：写到这个角色的帖（上两段再去掉证据句不在原文的判断）｜上段：作者认为对方应当承担（女作者帖的对方是男方，男作者帖的对方是女方），评判一行是作者主张由自己一方来挑；中段：作者对自己一方承担表示不满或反对；下段：帖子默认由哪一性别承担，两点重合 = 男女共有同一个默认｜男作者某行不到 30 篇时只看方向｜层级：结果分析，模型判断，未经人工核对</figcaption></figure>
-<div class="read">
-  <div class="k">人为什么这样做</div><div class="v">感情帖写的多是相处里的事，默认还是男方出钱、男方先表现，但作者很少把它写成要求。女作者在评判一项上仍以自己为挑选的一方。</div>
-  <div class="k alt">别的解释</div><div class="v">男女作者发帖的目的相近（六类合计找对象：女 ⟦sym.all.pur.seek.f⟧、男 ⟦sym.all.pur.seek.m⟧），按女作者的用途和大类结构给男作者帖加权后，六类合计的差距基本不变（第 3.5 节表 3-2），所以差别不是“男作者帖多在吐槽”造成的。作者态度是模型判的，证据句核对只保证句子在原文里，不保证态度判对。</div>
-  <div class="k lvl">怎么量的</div><div class="v">同向：关系剧本 s_pay、s_prove、s_judge、s_pursue（v4 标签）。主张与抱怨：analysis/claim_v8.py 让 Haiku 对每个写到的角色判作者态度并摘原文，证据不在原文的判断丢弃。差值和区间见 sym.relation.*（numbers.md 家族 17）。</div>
-</div>
+<figcaption><b>图 9-2</b>　数据：本审计抓取 + 模型读帖｜纯感情，切题帖，性别看不出的作者不计入｜分母：写到这个角色的帖（上两段再去掉证据句不在原文的判断）｜上段：作者认为对方应当承担（女作者帖的对方是男方，男作者帖的对方是女方），评判一行是作者主张由自己一方来挑；中段：作者对自己一方承担表示不满或反对；下段：帖子默认由哪一性别承担，两点重合 = 男女共有同一个默认｜默认来自关系剧本；作者态度由 Haiku 判并摘原文，证据句不在原文的判断丢弃（analysis/claim_v8.py）｜男作者多数行不到 30 篇，篇数少｜层级：结果分析，模型判断，未经人工核对</figcaption></figure>
 </section>

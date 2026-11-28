@@ -4,7 +4,7 @@
 
 本仓库公开报告和方法，不公开数据。报告在 `report/`：
 
-- 长报告 [PDF](report/xhs-audit-v2.5.pdf)，以及单文件 [HTML](report/xhs-audit-v2.5.html)（下载后用浏览器打开）。
+- 长报告 [PDF](report/xhs-audit-v2.6.pdf)，以及单文件 [HTML](report/xhs-audit-v2.6.html)（下载后用浏览器打开）。
 - 一页图解 [PDF](report/xhs-audit-onepage.pdf) / [PNG](report/xhs-audit-onepage.png)，给只想看结论的读者。
 
 ## 报告怎么排
@@ -49,7 +49,7 @@
 ## 目录
 
 ```text
-report/      xhs-audit-v2.5.pdf、xhs-audit-v2.5.html（长报告），xhs-audit-onepage.pdf/.png（一页图解）
+report/      xhs-audit-v2.6.pdf、xhs-audit-v2.6.html（长报告），xhs-audit-onepage.pdf/.png（一页图解）
 docs/        CRITERIA.md（判据）、keywords.json（搜索词）、codebook.md（早期打标手册）、
              premise_types.json（25 类潜台词）、city_benchmarks.json/.md（官方统计基准和来源）
 numbers/     numbers.md（数字表）、numbers.py（数字注册表，含 STORED 块）

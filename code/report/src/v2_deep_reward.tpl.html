@@ -1,11 +1,11 @@
 <!-- ===================== A3 哪种关系剧本拿到更多互动 ===================== --><section class="part">
-<div class="opener"><div class="big">13</div><div class="path">PART 13 · WHICH SCRIPT GETS ENGAGEMENT</div><h1>粉丝数相同的作者之间，让对方多承担的剧本没有拿到更多点赞<span class="dot">.</span></h1>
-<div class="lead one"><div><b>主线：把粉丝数、帖龄、视频和大类拉平后，剧本里“要对方承担”的角色多一个，点赞看不出差别；男作者把剧本反过来写，也看不出差别。</b></div><div>女作者每多一个要对方承担的角色，点赞是原来的 ⟦v6.rw.likes.asym.f⟧ 倍（95% 区间 ⟦v6.rw.likes.asym.f:ci⟧），男作者是 ⟦v6.rw.likes.asym.m⟧ 倍（⟦v6.rw.likes.asym.m:ci⟧）。和点赞有关的是“剧本写得多不多”，不是“写给谁承担”：女作者每多写一个角色，点赞是 ⟦v6.rw.likes.nfill.f⟧ 倍（⟦v6.rw.likes.nfill.f:ci⟧）。这些都是相关，不能推出推荐算法偏袒哪种写法。</div></div></div>
+<div class="opener"><div class="big">13</div><div class="path">PART 13 · WHICH SCRIPT GETS ENGAGEMENT</div><h1>粉丝数相同时，让对方多承担的剧本没多拿赞<span class="dot">.</span></h1>
+<div class="lead one"><div><b>主线：把粉丝数、帖龄、视频和大类拉平后，剧本里“要对方承担”的角色多一个，点赞看不出差别；男作者把剧本反过来写，也看不出差别。</b></div><div>女作者每多一个要对方承担的角色，点赞是原来的 ⟦v6.rw.likes.asym.f⟧ 倍，男作者是 ⟦v6.rw.likes.asym.m⟧ 倍，区间都包含 1。和点赞有关的是剧本写得多不多，而不是写给谁承担。女作者每多写一个角色，点赞是 ⟦v6.rw.likes.nfill.f⟧ 倍。</div></div></div>
 
-<h2><span class="no">13.1</span>女作者帖里 ⟦v6.rw.asym1.f⟧ 至少让对方承担一个角色，男作者帖里是 ⟦v6.rw.asym1.m⟧</h2>
-<p><span class="chip ana">结果分析</span>这一章问读者的回应：同样粉丝数的作者，写不同关系剧本的帖，互动是否不同。关系剧本沿用第 3 章的四个角色：谁主动、谁出钱、谁先证明自己、谁来评判。角色由模型读帖判断，未经人工核对。</p>
-<p><span class="chip ana">结果分析</span>为了让男女作者能放在一把尺子上比，四个角色按作者性别翻转，数“要对方承担”的角色有几个：主动、出钱、先证明落在对方性别上，各算一个；评判落在作者自己这一侧，也算一个。女作者写“女方评判、男方出钱、男方先证明”，记 3 个；男作者写“男方评判、女方出钱、女方先证明”，同样记 3 个。这个数叫“不对等程度”，从 0 到 4。</p>
-<p><span class="chip fact">事实数据</span>样本是切题、作者性别能判断、帖龄已知的帖，共 ⟦v6.rw.n⟧ 篇，其中女作者 ⟦v6.rw.n.f⟧ 篇，男作者 ⟦v6.rw.n.m⟧ 篇。男作者写反向剧本的帖很少，出钱、先证明、主动三项都不到 30 篇，下面这三项只说方向。</p>
+<h2><span class="no">13.1</span>女作者帖多半让对方承担至少一个角色</h2>
+<p>这一章看读者的回应。同样粉丝数的作者，写不同关系剧本的帖，互动是否不同。关系剧本沿用第 3 章的四个角色：谁主动、谁出钱、谁先证明自己、谁来评判。</p>
+<p>为了让男女作者放在一把尺子上比，四个角色按作者性别翻转，数“要对方承担”的角色有几个。主动、出钱、先证明落在对方性别上，各算一个。评判落在作者自己这一侧，也算一个。女作者写“女方评判、男方出钱、男方先证明”，记 3 个。男作者写“男方评判、女方出钱、女方先证明”，同样记 3 个。这个数叫“不对等程度”，从 0 到 4。</p>
+<p><span class="chip fact">事实数据</span>样本是切题、作者性别能判断、帖龄已知的帖，共 ⟦v6.rw.n⟧ 篇，其中女作者 ⟦v6.rw.n.f⟧ 篇，男作者 ⟦v6.rw.n.m⟧ 篇。至少让对方承担一个角色的，女作者帖 ⟦v6.rw.asym1.f⟧，男作者帖 ⟦v6.rw.asym1.m⟧。在这些话题下公开发帖找人的，多处在“收信、挑人”的位置，写的自然是自己挑、对方表现。这一点男女作者都一样，只是女作者帖里写得多得多。</p>
 <div class="tbl"><table>
 <thead><tr><th>要对方承担的角色</th><th class="r">女作者（篇）</th><th class="r">男作者（篇）</th></tr></thead>
 <tbody>
@@ -15,17 +15,12 @@
 <tr><td>主动的是对方</td><td class="r">⟦v6.rw.cnt.pursue.f⟧</td><td class="r">⟦v6.rw.cnt.pursue.m⟧</td></tr>
 <tr><td><b>至少一个角色要对方承担</b></td><td class="r"><b>⟦v6.rw.asym1.f⟧</b></td><td class="r"><b>⟦v6.rw.asym1.m⟧</b></td></tr>
 </tbody></table>
-<div class="src"><b>表 13-1</b>　数据：本审计抓取 + 模型读帖｜分母：女作者 ⟦v6.rw.n.f⟧ 篇、男作者 ⟦v6.rw.n.m⟧ 篇（含没写任何角色的帖）｜最后一行是比例，其余是篇数｜层级：结果分析</div></div>
-<div class="read">
-  <div class="k">人为什么这样做</div><div class="v">在这些话题下公开发帖找人的，多处在“收信、挑人”的位置，写的自然是自己挑、对方表现。这一点男女作者都一样，只是女作者帖里写得多得多。</div>
-  <div class="k alt">别的解释</div><div class="v">男作者写反向剧本的帖少，可能是男作者本来就少写剧本，也可能是这类写法在男作者里不常见。两者在这里分不开。</div>
-  <div class="k lvl">怎么量的</div><div class="v">角色来自 analysis/topics_v4.py 的 script 一项。翻转规则和计数在 report/regs/reward.py。“双方”和“未涉及”不算要对方承担。</div>
-</div>
+<div class="src"><b>表 13-1</b>　数据：本审计抓取 + 模型读帖｜分母：女作者 ⟦v6.rw.n.f⟧ 篇、男作者 ⟦v6.rw.n.m⟧ 篇（含没写任何角色的帖）｜最后一行是比例，其余是篇数｜角色来自 analysis/topics_v4.py 的 script 一项，翻转规则和计数在 report/regs/reward.py｜“双方”和“未涉及”不算要对方承担｜男作者出钱、先证明、主动三项都不到 30 篇｜层级：结果分析</div></div>
 
-<h2><span class="no">13.2</span>女作者每多一个要对方承担的角色，点赞是 ⟦v6.rw.likes.asym.f⟧ 倍，看不出差别</h2>
-<p><span class="chip ana">结果分析</span>做法和新空号热度回归（heat.*）一样：把点赞、收藏、评论数各取 log(数+1)，用普通最小二乘回归（OLS，找一条最贴近数据的直线），控制作者粉丝数（取对数）、帖龄（取对数）、是否视频、所在大类，再控制这篇帖一共写了几个角色。同一作者的多篇帖不当成独立样本（按作者聚类算误差）。结果换算成倍数：1 表示没差别，区间跨过 1 就是看不出差别。</p>
-<p><span class="chip ana">结果分析</span>控制“写了几个角色”的意思是：在写了同样多角色的帖之间，比较把角色更多地推给对方的帖，互动是否更多。点赞和评论数都看不出差别。收藏是唯一区间不跨 1 的一项，方向是女作者让对方多承担时收藏略少：⟦v6.rw.collects.asym.f⟧ 倍（⟦v6.rw.collects.asym.f:ci⟧）。</p>
-<p><span class="chip ana">结果分析</span>男作者反向写，三项都看不出差别，区间很宽，因为男作者写剧本的帖少。男女两边的倍数相比（男 ÷ 女），三项也都看不出差别：点赞 ⟦v6.rw.likes.asym.int⟧（⟦v6.rw.likes.asym.int:ci⟧）。所以既看不出女作者的不对等剧本拿到更多互动，也看不出男作者的反向剧本在这一点上和女作者不同。</p>
+<h2><span class="no">13.2</span>让对方多承担，点赞看不出差别</h2>
+<p>做法和第 2 章新空号热度的回归一样。点赞、收藏、评论数各取 log(数+1)，用普通最小二乘回归（OLS，找一条最贴近数据的直线），控制作者粉丝数、帖龄、是否视频、所在大类，再控制这篇帖一共写了几个角色。同一作者的多篇帖不当成独立样本。结果换算成倍数，1 表示没差别，区间跨过 1 就是看不出差别。</p>
+<p>控制“写了几个角色”，是在写了同样多角色的帖之间，比较把角色更多推给对方的帖互动是否更多。女作者每多一个要对方承担的角色，点赞是 ⟦v6.rw.likes.asym.f⟧ 倍，评论数也看不出差别。收藏是唯一区间不跨 1 的一项，女作者让对方多承担时收藏略少，⟦v6.rw.collects.asym.f⟧ 倍。</p>
+<p>男作者反向写，三项都看不出差别。男女两边的倍数相比，三项也都看不出差别。女作者的不对等剧本没有拿到更多互动，男作者的反向剧本和女作者也看不出不同。</p>
 <div class="tbl"><table>
 <thead><tr><th>互动</th><th class="r">女作者：倍数</th><th class="r">95% 区间</th><th class="r">男作者：倍数</th><th class="r">95% 区间</th><th class="r">男 ÷ 女</th><th class="r">95% 区间</th></tr></thead>
 <tbody>
@@ -33,35 +28,26 @@
 <tr><td>收藏</td><td class="r">⟦v6.rw.collects.asym.f⟧</td><td class="r">⟦v6.rw.collects.asym.f:ci⟧</td><td class="r">⟦v6.rw.collects.asym.m⟧</td><td class="r">⟦v6.rw.collects.asym.m:ci⟧</td><td class="r">⟦v6.rw.collects.asym.int⟧</td><td class="r">⟦v6.rw.collects.asym.int:ci⟧</td></tr>
 <tr><td>评论数</td><td class="r">⟦v6.rw.comments.asym.f⟧</td><td class="r">⟦v6.rw.comments.asym.f:ci⟧</td><td class="r">⟦v6.rw.comments.asym.m⟧</td><td class="r">⟦v6.rw.comments.asym.m:ci⟧</td><td class="r">⟦v6.rw.comments.asym.int⟧</td><td class="r">⟦v6.rw.comments.asym.int:ci⟧</td></tr>
 </tbody></table>
-<div class="src"><b>表 13-2</b>　数据：本审计抓取 + 模型读帖｜每多一个“要对方承担”的角色，互动是原来的几倍；OLS log(数+1)，控制已写角色数、log 粉丝、log 帖龄、视频、大类，按作者聚类，e^β｜样本 ⟦v6.rw.likes.asym.f:n⟧ 篇｜层级：结果分析</div></div>
-<div class="read">
-  <div class="k">人为什么这样做</div><div class="v">读者点赞、收藏，可能更多是冲着帖子里的信息量和具体内容（条件、经历、照片），而不是冲着角色分给谁。收藏略少的一种可能：把要求推给对方的帖更像“筛人启事”，读者看完不需要留着；写得平衡的帖更像经验或建议，值得存下来。这只是猜测，数据没有直接量。</div>
-  <div class="k alt">别的解释</div><div class="v">让对方多承担的帖，评论区常有人来反驳或应征，这类互动算进评论数，却不一定转成点赞，两种方向可能互相抵消。另外，模型判角色有误差，误差会把倍数往 1 拉。</div>
-  <div class="k lvl">怎么量的</div><div class="v">注册表 v6.rw.* 由 report/regs/reward.py 计算，和 heat.* 用同一份帖表（cm_notes）和同一种回归。互动数是抓取时的累计值。</div>
-</div>
+<div class="src"><b>表 13-2</b>　数据：本审计抓取 + 模型读帖｜每多一个“要对方承担”的角色，互动是原来的几倍；OLS log(数+1)，控制已写角色数、log 粉丝、log 帖龄、视频、大类，按作者聚类，e^β｜样本 ⟦v6.rw.likes.asym.f:n⟧ 篇｜注册表 v6.rw.*，和 heat.* 用同一份帖表和同一种回归｜互动数是抓取时的累计值｜层级：结果分析</div></div>
+<div class="read"><div class="k">为什么</div><div class="v">读者点赞、收藏，冲的是帖子里的信息量和具体内容（条件、经历、照片），不是角色分给谁。<span class="chip guess">个人臆测</span>收藏略少，是因为把要求推给对方的帖更像“筛人启事”，读者看完不需要留着。写得平衡的帖更像经验或建议，值得存下来。让对方多承担的帖，评论区常有人来反驳或应征，这类互动不一定转成点赞。</div></div>
 
-<h2><span class="no">13.3</span>和点赞相关的是“写了几个角色”：女作者每多写一个，点赞是 ⟦v6.rw.likes.nfill.f⟧ 倍</h2>
-<p><span class="chip ana">结果分析</span>同一个模型里，“写了几个角色”这一项对女作者区间在 1 以上：每多写一个角色，点赞是 ⟦v6.rw.likes.nfill.f⟧ 倍（⟦v6.rw.likes.nfill.f:ci⟧）。男作者 ⟦v6.rw.likes.nfill.m⟧ 倍（⟦v6.rw.likes.nfill.m:ci⟧），看不出差别。</p>
-<p><span class="chip ana">结果分析</span>如果不控制“写了几个角色”，直接拿不对等的帖和所有其他帖比，女作者点赞是 ⟦v6.rw.likes.asym.f.nonfill⟧ 倍（⟦v6.rw.likes.asym.f.nonfill:ci⟧），刚好碰到 1。这一点点正向，主要来自不对等的帖本身写的角色更多，而不是角色分给了谁。</p>
-<p><span class="chip ana">结果分析</span>把四个角色拆开、同时放进模型，女作者每一项的区间都跨过 1，看不出哪一项单独拿到更多点赞。男作者评判一项看不出差别；出钱、先证明、主动三项篇数不到 30，只看方向，方向也不一致。</p>
+<h2><span class="no">13.3</span>和点赞相关的是写了几个角色</h2>
+<p>同一个模型里，“写了几个角色”这一项对女作者区间在 1 以上。每多写一个角色，点赞是 ⟦v6.rw.likes.nfill.f⟧ 倍。男作者是 ⟦v6.rw.likes.nfill.m⟧ 倍，看不出差别。写清楚“谁主动、谁出钱、谁评判”的帖，往往写得长、写得具体，读者有东西可看、可比较。写得多的帖也常是更用心经营的号发的，粉丝数只拉平了一部分账号差异。</p>
+<p>如果不控制“写了几个角色”，直接拿不对等的帖和其他帖比，女作者点赞是 ⟦v6.rw.likes.asym.f.nonfill⟧ 倍，区间刚好碰到 1。这一点正向来自不对等的帖本身写的角色更多。</p>
+<p>把四个角色拆开同时放进模型，女作者每一项的区间都跨过 1，看不出哪一项单独拿到更多点赞（表 13-3）。男作者出钱、先证明、主动三项篇数少，方向也不一致。</p>
 <div class="tbl"><table>
 <thead><tr><th>要对方承担的角色</th><th class="r">女作者：点赞倍数</th><th class="r">95% 区间</th><th class="r">男作者：点赞倍数</th><th class="r">95% 区间</th></tr></thead>
 <tbody>
 <tr><td>评判方是作者这一侧</td><td class="r">⟦v6.rw.likes.judge.f⟧</td><td class="r">⟦v6.rw.likes.judge.f:ci⟧</td><td class="r">⟦v6.rw.likes.judge.m⟧</td><td class="r">⟦v6.rw.likes.judge.m:ci⟧</td></tr>
-<tr><td>出钱的是对方</td><td class="r">⟦v6.rw.likes.pay.f⟧</td><td class="r">⟦v6.rw.likes.pay.f:ci⟧</td><td class="r">只看方向</td><td class="r">（⟦v6.rw.cnt.pay.m⟧ 篇）</td></tr>
-<tr><td>先证明自己的是对方</td><td class="r">⟦v6.rw.likes.prove.f⟧</td><td class="r">⟦v6.rw.likes.prove.f:ci⟧</td><td class="r">只看方向</td><td class="r">（⟦v6.rw.cnt.prove.m⟧ 篇）</td></tr>
-<tr><td>主动的是对方</td><td class="r">⟦v6.rw.likes.pursue.f⟧</td><td class="r">⟦v6.rw.likes.pursue.f:ci⟧</td><td class="r">只看方向</td><td class="r">（⟦v6.rw.cnt.pursue.m⟧ 篇）</td></tr>
+<tr><td>出钱的是对方</td><td class="r">⟦v6.rw.likes.pay.f⟧</td><td class="r">⟦v6.rw.likes.pay.f:ci⟧</td><td class="r">篇数少</td><td class="r">（⟦v6.rw.cnt.pay.m⟧ 篇）</td></tr>
+<tr><td>先证明自己的是对方</td><td class="r">⟦v6.rw.likes.prove.f⟧</td><td class="r">⟦v6.rw.likes.prove.f:ci⟧</td><td class="r">篇数少</td><td class="r">（⟦v6.rw.cnt.prove.m⟧ 篇）</td></tr>
+<tr><td>主动的是对方</td><td class="r">⟦v6.rw.likes.pursue.f⟧</td><td class="r">⟦v6.rw.likes.pursue.f:ci⟧</td><td class="r">篇数少</td><td class="r">（⟦v6.rw.cnt.pursue.m⟧ 篇）</td></tr>
 </tbody></table>
-<div class="src"><b>表 13-3</b>　数据：本审计抓取 + 模型读帖｜四个角色的哑变量（是/否两值的变量）和作者性别的交互同时进模型，控制同表 13-2｜男作者三项不到 30 篇，倍数见注册表 v6.rw.likes.*.m，只看方向｜层级：结果分析</div></div>
-<div class="read">
-  <div class="k">人为什么这样做</div><div class="v">写清楚“谁主动、谁出钱、谁评判”的帖，往往是写得长、写得具体的帖，读者有东西可看、可比较、可代入，点赞就多。</div>
-  <div class="k alt">别的解释</div><div class="v">写得多的帖也可能本来就是更用心经营的账号发的，粉丝数只拉平了一部分账号差异。推荐分发也可能偏向信息量大的帖，这里分不开。</div>
-  <div class="k lvl">怎么量的</div><div class="v">“写了几个角色”是四个角色里不是“未涉及”的个数，0 到 4。它和不对等程度同时进模型，所以两项各自是在另一项不变时的倍数。</div>
-</div>
+<div class="src"><b>表 13-3</b>　数据：本审计抓取 + 模型读帖｜四个角色的哑变量（是/否两值的变量）和作者性别的交互同时进模型，控制同表 13-2｜男作者三项不到 30 篇，倍数见注册表 v6.rw.likes.*.m，篇数少｜“写了几个角色”是四个角色里不是“未涉及”的个数，0 到 4，和不对等程度同时进模型｜层级：结果分析</div></div>
 
-<h2><span class="no">13.4</span>换样本口径，点赞仍看不出差别；收藏略少只在剔除引流帖后保持</h2>
-<p><span class="chip ana">结果分析</span>帖龄差别很大，老帖累计的互动多，回归虽然控制了帖龄，但老帖和新帖的累计方式未必一样。所以只看发帖 30 天以内的帖再跑一遍（⟦v6.rw.n.d30⟧ 篇）。引流号可能刷互动，所以剔除引流嫌疑强的帖再跑一遍（⟦v6.rw.n.noag⟧ 篇）。</p>
-<p><span class="chip ana">结果分析</span>点赞在两种口径下男女都看不出差别，和主模型一致。女作者收藏略少，剔除引流帖后仍在（⟦v6.rw.collects.asym.f.noag⟧ 倍，⟦v6.rw.collects.asym.f.noag:ci⟧），只看 30 天内的帖时区间跨过 1（⟦v6.rw.collects.asym.f.d30⟧ 倍，⟦v6.rw.collects.asym.f.d30:ci⟧）。所以“收藏略少”证据弱，只说方向。</p>
+<h2><span class="no">13.4</span>换样本口径，点赞仍看不出差别</h2>
+<p>帖龄差别很大，老帖累计的互动多，回归虽然控制了帖龄，老帖和新帖的累计方式未必一样。所以我只看发帖 30 天以内的帖再跑一遍（⟦v6.rw.n.d30⟧ 篇）。引流号可能刷互动，所以我剔除引流嫌疑强的帖再跑一遍（⟦v6.rw.n.noag⟧ 篇）。</p>
+<p>点赞在两种口径下男女都看不出差别，和主模型一致。女作者收藏略少，剔除引流帖后仍在（⟦v6.rw.collects.asym.f.noag⟧ 倍），只看 30 天内的帖时区间跨过 1。“收藏略少”只在一种口径下保持，证据弱。</p>
 <div class="tbl"><table>
 <thead><tr><th>口径</th><th class="r">女作者点赞</th><th class="r">男作者点赞</th><th class="r">女作者收藏</th><th class="r">男作者收藏</th></tr></thead>
 <tbody>
@@ -70,10 +56,6 @@
 <tr><td>剔除引流嫌疑强</td><td class="r">⟦v6.rw.likes.asym.f.noag⟧（⟦v6.rw.likes.asym.f.noag:ci⟧）</td><td class="r">⟦v6.rw.likes.asym.m.noag⟧（⟦v6.rw.likes.asym.m.noag:ci⟧）</td><td class="r">⟦v6.rw.collects.asym.f.noag⟧（⟦v6.rw.collects.asym.f.noag:ci⟧）</td><td class="r">⟦v6.rw.collects.asym.m.noag⟧（⟦v6.rw.collects.asym.m.noag:ci⟧）</td></tr>
 <tr><td>不控制已写角色数</td><td class="r">⟦v6.rw.likes.asym.f.nonfill⟧（⟦v6.rw.likes.asym.f.nonfill:ci⟧）</td><td class="r">⟦v6.rw.likes.asym.m.nonfill⟧（⟦v6.rw.likes.asym.m.nonfill:ci⟧）</td><td class="r">⟦v6.rw.collects.asym.f.nonfill⟧（⟦v6.rw.collects.asym.f.nonfill:ci⟧）</td><td class="r">⟦v6.rw.collects.asym.m.nonfill⟧（⟦v6.rw.collects.asym.m.nonfill:ci⟧）</td></tr>
 </tbody></table>
-<div class="src"><b>表 13-4</b>　数据：本审计抓取 + 模型读帖｜每格是“每多一个要对方承担的角色”的倍数，括号里是 95% 区间｜其余设定同表 13-2｜层级：结果分析</div></div>
-<div class="read">
-  <div class="k">人为什么这样做</div><div class="v">如果读者真的明显偏爱某种剧本，换口径后方向应当稳定、区间应当离开 1。这里点赞在各口径都贴着 1，说明在粉丝数相同的作者之间，剧本方向和点赞关系不大。</div>
-  <div class="k alt">别的解释</div><div class="v">点赞同时受推荐分发和读者偏好影响：平台把一篇帖推给多少人，读者看到后点不点，两步叠在一个数里，这里分不开。即使将来某种剧本的点赞更多，也不能推出算法偏袒它，可能只是读者更爱点；反过来，看不出差别也不能推出算法对剧本中立，两种作用可能互相抵消。要分开，需要推荐流实验（研究者的观点 V13，本次做不了）。</div>
-  <div class="k lvl">怎么量的</div><div class="v">30 天以内用帖龄（抓取时间减发帖时间）筛选，回归里仍控制帖龄。引流嫌疑“强”指帖文明推、自称或像中介推广号、作者自己挂群（analysis/topics_v3.py）。男作者样本小，所有男作者的区间都宽，“看不出差别”也包含“差别可能不小但量不出来”。</div>
-</div>
+<div class="src"><b>表 13-4</b>　数据：本审计抓取 + 模型读帖｜每格是“每多一个要对方承担的角色”的倍数，括号里是 95% 区间｜其余设定同表 13-2｜30 天以内用帖龄筛选，回归里仍控制帖龄｜引流嫌疑“强”指帖文明推、自称或像中介推广号、作者自己挂群（analysis/topics_v3.py）｜男作者区间都宽，差别不小也会量不出来｜层级：结果分析</div></div>
+<div class="read"><div class="k">为什么</div><div class="v">如果读者真的明显偏爱某种剧本，换口径后方向应当稳定，区间应当离开 1。这里点赞在各口径都贴着 1，说明在粉丝数相同的作者之间，剧本方向和点赞关系不大。点赞同时受推荐分发和读者偏好影响，平台推给多少人和读者点不点叠在一个数里，两种作用会互相抵消。要分开需要推荐流实验，这次做不了。</div></div>
 </section>

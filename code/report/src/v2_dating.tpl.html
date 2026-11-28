@@ -1,9 +1,9 @@
 <!-- ===================== 04 相亲 ===================== --><section class="part">
 <div class="opener"><div class="big">04</div><div class="path">PART 04 · DATING</div><h1>相亲帖里，谁评判、谁先证明<span class="dot">.</span></h1>
-<div class="lead one"><div><b>主线：女找男的征婚帖默认女方评判、男方先证明自己，但不默认男方来追；男找女的帖反过来默认男方主动。</b></div><div>女找男帖占相亲组 ⟦v5.dating.f2m.share⟧。这些帖里“谁评判”落在女方的有 ⟦v5.dating.f2m.s_judge.f⟧，“谁先证明自己”落在男方的有 ⟦v5.dating.f2m.s_prove.m⟧，“谁主动”落在男方的只有 ⟦v5.dating.f2m.s_pursue.m⟧。男找女帖里“谁主动”落在男方的是 ⟦v5.dating.m2f.s_pursue.m⟧。评论区多数在应征，很少有人劝作者降标准。</div></div></div>
+<div class="lead one"><div><b>主线：女找男的征婚帖默认女方评判、男方先证明，但不默认男方来追。男找女的帖反过来默认男方主动。</b></div><div>女找男帖占相亲组 ⟦v5.dating.f2m.share⟧。这些帖里“谁评判”落在女方的有 ⟦v5.dating.f2m.s_judge.f⟧，“谁先证明自己”落在男方的有 ⟦v5.dating.f2m.s_prove.m⟧。“谁主动”落在男方的，女找男帖只有 ⟦v5.dating.f2m.s_pursue.m⟧，男找女帖是 ⟦v5.dating.m2f.s_pursue.m⟧。评论区多数在应征，很少有人劝作者降标准。</div></div></div>
 
-<h2><span class="no">4.1</span>相亲组里一半是女找男的征婚帖，男找女只有 ⟦v5.dating.m2f.share⟧</h2>
-<p><span class="chip ana">结果分析</span>按帖子实际用途，把相亲组 ⟦v3.dating.n⟧ 篇分成七个小组（规则见 analysis/subtypes.py，先命中的规则说了算）。用途和“谁找谁”都是模型读帖判的，未经人工核对。</p>
+<h2><span class="no">4.1</span>一半是女找男的征婚帖</h2>
+<p>我按帖子实际用途，把相亲组 ⟦v3.dating.n⟧ 篇分成七个小组（表 4-1）。女找男征婚帖占 ⟦v5.dating.f2m.share⟧，男找女只有 ⟦v5.dating.m2f.share⟧。女生在小红书上用户多，相亲关键词下也是女作者占大头。我选的词（小号相亲、非中介相亲等）本身也偏向个人征婚帖。</p>
 <div class="tbl"><table><thead><tr><th>小组</th><th>篇数</th><th>占相亲组</th><th>作者是女性</th><th>小号评分 4–5</th><th>引流嫌疑强或中</th></tr></thead><tbody>
 <tr><td>女找男征婚</td><td>⟦v5.dating.f2m.n⟧</td><td>⟦v5.dating.f2m.share⟧</td><td>⟦v5.dating.f2m.female⟧</td><td>⟦v5.dating.f2m.hidden⟧</td><td>⟦v5.dating.f2m.ag⟧</td></tr>
 <tr><td>男找女征婚</td><td>⟦v5.dating.m2f.n⟧</td><td>⟦v5.dating.m2f.share⟧</td><td>⟦v5.dating.m2f.female⟧</td><td>⟦v5.dating.m2f.hidden⟧</td><td>⟦v5.dating.m2f.ag⟧</td></tr>
@@ -12,17 +12,15 @@
 <tr><td>中介代发和引流</td><td>⟦v5.dating.agent.n⟧</td><td>⟦v5.dating.agent.share⟧</td><td>⟦v5.dating.agent.female⟧</td><td>⟦v5.dating.agent.hidden⟧</td><td>⟦v5.dating.agent.ag⟧</td></tr>
 <tr><td>相亲经历和讨论</td><td>⟦v5.dating.talk.n⟧</td><td>⟦v5.dating.talk.share⟧</td><td>⟦v5.dating.talk.female⟧</td><td>⟦v5.dating.talk.hidden⟧</td><td>⟦v5.dating.talk.ag⟧</td></tr>
 <tr><td>跑题</td><td>⟦v5.dating.off.n⟧</td><td>⟦v5.dating.off.share⟧</td><td>⟦v5.dating.off.female⟧</td><td>⟦v5.dating.off.hidden⟧</td><td>⟦v5.dating.off.ag⟧</td></tr>
-</tbody></table><div class="src"><b>表 4-1</b>　数据：本审计抓取｜“作者是女性”的分母是能看出性别的作者｜“中介代发和引流”按定义就是引流嫌疑帖，所以那一格是满的｜层级：结果分析</div></div>
-<p><span class="chip ana">结果分析</span>男找女小组里，能看出性别的作者有 ⟦v5.dating.m2f.female⟧ 是女性。<span class="chip guess">个人臆测</span>这些帖可能是家人、朋友替男方发的，也可能是模型把“谁找谁”判反了，没有逐帖核对。这个小组因此不等于“男作者的征婚帖”。下面比较男女作者时，优先用按作者性别分的数字（v3.dating.s.f / s.m、v4.dating.f / m）。</p>
-<div class="read"><div class="k">人为什么这样做</div><div class="v">女生在小红书上用户多，相亲关键词下也是女作者占大头。男生找对象更常走别的平台或熟人介绍，这一条是常识推断，数据够不着。</div><div class="k alt">别的解释</div><div class="v">小组比例受搜索词影响。我们选的词（小号相亲、非中介相亲等）本身就偏向个人征婚帖。</div><div class="k lvl">怎么量的</div><div class="v">模型读帖判发帖目的和谁找谁，再按规则分小组。规则顺序：跑题、中介、女找男、男找女、方向不明、搭子、其余算讨论。</div></div>
+</tbody></table><div class="src"><b>表 4-1</b>　数据：本审计抓取｜“作者是女性”的分母是能看出性别的作者｜“中介代发和引流”按定义就是引流嫌疑帖，所以那一格是满的｜用途和“谁找谁”由模型读帖判，再按规则分小组（analysis/subtypes.py），顺序是跑题、中介、女找男、男找女、方向不明、搭子、其余算讨论｜层级：结果分析</div></div>
+<p>男找女小组里，能看出性别的作者有 ⟦v5.dating.m2f.female⟧ 是女性。<span class="chip guess">个人臆测</span>这些帖有的可能是家人、朋友替男方发的，有的可能是模型把“谁找谁”判反了。所以下面比较男女作者时，我用按作者性别分的数字。</p>
 
-<h2><span class="no">4.2</span>自称“本人、非中介”的征婚帖，小号比例 ⟦v3.dating.claim.hidden⟧，和不自称的帖差不多</h2>
-<p><span class="chip fact">事实数据</span>相亲组新空号多、起号轨迹少、两周内消失多、显性入口少，这些在第 2 章已经讲过，这里只补征婚帖自己的对比。征婚帖里，写了“本人、非中介、小号、真诚”这类自称的有 ⟦v3.dating.claim.n⟧ 篇，没写的有 ⟦v3.dating.noclaim.n⟧ 篇。两边的小号比例是 ⟦v3.dating.claim.hidden⟧ 对 ⟦v3.dating.noclaim.hidden⟧，引流嫌疑是 ⟦v3.dating.claim.ag⟧ 对 ⟦v3.dating.noclaim.ag⟧，读起来像模板的是 ⟦v3.dating.claim.templ⟧ 对 ⟦v3.dating.noclaim.templ⟧。差别都很小。自称本人，从外部信号上看不出区别。小号评分是规则；引流嫌疑和“像模板”是模型判断，未经人工核对。</p>
-<p><span class="chip fact">事实数据</span>起号轨迹（V2）见第 2.3 节，两周内消失（V12）见第 2.6 节，进群入口和复制评论见第 2.5 节。中介小组作者的小号比例是 ⟦v5.dating.agent.hidden⟧，女找男小组是 ⟦v5.dating.f2m.hidden⟧，区间重叠，差别不大；中介小组样本只有 ⟦v5.dating.agent.n⟧ 篇。</p>
-<div class="read"><div class="k">人为什么这样做</div><div class="v">“非中介”“本人”是平台上大家都会写的护身符。真人写它是为了和中介区分，中介写它是为了像真人，所以它本身不带信息。用小号发是怕熟人刷到，第一篇就发相亲帖也符合这个解释。</div><div class="k alt">别的解释</div><div class="v">起号轨迹少，也可能是中介先发的生活帖已经删了，我们只看到最近约 60 篇。复制评论多半是男生在多篇帖下贴同一段自我介绍（4.6 节），不一定是引流。</div><div class="k lvl">怎么量的</div><div class="v">自称用正文词表命中；小号评分是五项账号特征；复制评论是同一段 10 字以上的话出现在 3 篇以上帖下。</div></div>
+<h2><span class="no">4.2</span>自称“非中介”的帖没什么不同</h2>
+<p><span class="chip fact">事实数据</span>征婚帖里，写了“本人、非中介、小号、真诚”这类自称的有 ⟦v3.dating.claim.n⟧ 篇，没写的有 ⟦v3.dating.noclaim.n⟧ 篇。两边的小号比例是 ⟦v3.dating.claim.hidden⟧ 和 ⟦v3.dating.noclaim.hidden⟧，引流嫌疑是 ⟦v3.dating.claim.ag⟧ 和 ⟦v3.dating.noclaim.ag⟧。读起来像模板的是 ⟦v3.dating.claim.templ⟧ 和 ⟦v3.dating.noclaim.templ⟧。差别都很小。“非中介”“本人”是大家都会写的护身符，真人写它是为了和中介区分，中介写它是为了像真人，所以它本身不带信息。</p>
+<p>中介小组作者的小号比例是 ⟦v5.dating.agent.hidden⟧，女找男小组是 ⟦v5.dating.f2m.hidden⟧，差别不大。新空号、起号轨迹、两周内消失和进群入口，第 2 章已经讲过。</p>
 
-<h2><span class="no">4.3</span>女作者的征婚帖 ⟦v3.dating.s.f.photo⟧ 要对方先发照片或条件，男作者是 ⟦v3.dating.s.m.photo⟧</h2>
-<p><span class="chip ana">结果分析</span>只看找对象的切题帖：女作者 ⟦v3.dating.s.f.n⟧ 篇，男作者 ⟦v3.dating.s.m.n⟧ 篇。下表都是模型读帖判的，未经人工核对。</p>
+<h2><span class="no">4.3</span>女作者更常要对方先发照片</h2>
+<p>只看找对象的切题帖，女作者 ⟦v3.dating.s.f.n⟧ 篇，男作者 ⟦v3.dating.s.m.n⟧ 篇（表 4-2）。要对方先发照片或条件的，女作者 ⟦v3.dating.s.f.photo⟧，男作者 ⟦v3.dating.s.m.photo⟧。</p>
 <div class="tbl"><table><thead><tr><th>帖子向对方要求什么</th><th>女作者</th><th>男作者</th></tr></thead><tbody>
 <tr><td>设了硬门槛</td><td>⟦v3.dating.s.f.hardreq⟧</td><td>⟦v3.dating.s.m.hardreq⟧</td></tr>
 <tr><td>要求对方先发照片或条件</td><td>⟦v3.dating.s.f.photo⟧</td><td>⟦v3.dating.s.m.photo⟧</td></tr>
@@ -33,13 +31,12 @@
 <tr><td>明显自夸</td><td>⟦v3.dating.s.f.praise⟧</td><td>⟦v3.dating.s.m.praise⟧</td></tr>
 <tr><td>要求高于自己的条件</td><td>⟦v3.dating.s.f.gapup⟧</td><td>⟦v3.dating.s.m.gapup⟧</td></tr>
 <tr><td>对另一半提身高要求</td><td>⟦gd.gate.height.f⟧</td><td>⟦gd.gate.height.m⟧</td></tr>
-</tbody></table><div class="src"><b>表 4-2</b>　数据：本审计抓取｜前八行分母是找对象的切题帖，按作者性别｜身高一行是相亲组全部帖，按作者性别，词表命中｜层级：结果分析（身高一行为事实数据）</div></div>
-<p><span class="chip ana">结果分析</span>研究者的经验（V6）：女性设门槛的帖要求先发照片、对应征者不客气。数据方向一致：先发照片和私信硬门槛，女作者都比男作者常见。语气一项差别小，女 ⟦v3.dating.s.f.rude⟧、男 ⟦v3.dating.s.m.rude⟧，区间重叠。“要求对方主动来追”两边都少。反过来的一项是房、户口、家境的单向要求，男作者 ⟦v3.dating.s.m.asset1⟧ 高于女作者 ⟦v3.dating.s.f.asset1⟧。男作者样本 ⟦v3.dating.s.m.n⟧ 篇，区间宽。</p>
-<p><span class="chip fact">事实数据</span>研究者的经验（V10）：卡身高集中在 180。女作者写出的身高门槛中位数是 ⟦gd.hcut.f⟧ 厘米，⟦gd.hcut.f.ge175⟧ 在 175 以上，180 以上的是 ⟦gd.hcut.f.ge180⟧。门槛的中心在 175，180 是一部分人的写法。</p>
-<div class="read"><div class="k">人为什么这样做</div><div class="v">女作者的帖下应征的人多（4.6 节），先要照片是用来过滤的。男作者帖下应征的少，设门槛的动力就小。男作者的“单向要求”偏高，个人臆测：男作者常写本地户口、家境相当这类对女方的要求，篇数少，没有逐帖核对。</div><div class="k alt">别的解释</div><div class="v">“要求高于自己的条件”和第 4.4 节的“落差”是同一类判断，换成 Sonnet 后明显变弱，这一行只看方向。</div><div class="k lvl">怎么量的</div><div class="v">t7 编码手册，Haiku 逐帖判；身高用词表命中“身高、cm”等处及其后 15 字的第一个 150–199 的数。</div></div>
+</tbody></table><div class="src"><b>表 4-2</b>　数据：本审计抓取｜前八行分母是找对象的切题帖，按作者性别｜身高一行是相亲组全部帖，按作者性别，词表命中｜前八行按 t7 编码手册由 Haiku 逐帖判；身高一行在“身高、cm”等命中处后 15 字内取第一个 150–199 的数｜“要求高于自己的条件”换模型明显变弱（第 1.4 节）｜层级：结果分析，前八行由模型判断，未经人工核对（身高一行为事实数据）</div></div>
+<p><span class="chip ana">研究者的经验</span>我的经验（V6）是，女性设门槛的帖要求先发照片、对应征者不客气。数据方向一致，先发照片和私信硬门槛都是女作者更常见。语气一项差别小，女作者 ⟦v3.dating.s.f.rude⟧，男作者 ⟦v3.dating.s.m.rude⟧。“要求对方主动来追”两边都少。女作者的帖下应征的人多，先要照片是用来过滤的。男作者帖下应征的少，设门槛的动力就小。反过来的一项是房、户口、家境的单向要求，男作者 ⟦v3.dating.s.m.asset1⟧ 高于女作者 ⟦v3.dating.s.f.asset1⟧。</p>
+<p>女作者写出的身高门槛中位数是 ⟦gd.hcut.f⟧ 厘米，⟦gd.hcut.f.ge175⟧ 在 175 以上，180 以上的是 ⟦gd.hcut.f.ge180⟧。这个要求很高，175 厘米只有约 ⟦v9.pool.f.h.med⟧ 的全国同龄男性够得上（第 5.6 节）。</p>
 
-<h2><span class="no">4.4</span>女找男帖里 ⟦v5.dating.f2m.s_judge.f⟧ 由女方评判，男方先证明自己；“谁主动”落在男方的只有 ⟦v5.dating.f2m.s_pursue.m⟧</h2>
-<p><span class="chip ana">结果分析</span>关系脚本是模型对每篇帖填的四个空：谁评判、谁先证明自己、谁出钱、谁主动。每个空只在帖子写到这一项时才算。同一批随机帖上，Haiku 和 Sonnet 对“谁评判=女”（⟦v4.cmp.judge_f.haiku⟧ 对 ⟦v4.cmp.judge_f.sonnet⟧）、“谁先证明=男”（⟦v4.cmp.prove_m.haiku⟧ 对 ⟦v4.cmp.prove_m.sonnet⟧）、“谁出钱=男”（⟦v4.cmp.pay_m.haiku⟧ 对 ⟦v4.cmp.pay_m.sonnet⟧）判得接近，这三项换模型仍成立。“谁主动=男”两个模型差得多（⟦v4.cmp.pursue_m.haiku⟧ 对 ⟦v4.cmp.pursue_m.sonnet⟧），Haiku 偏低，所以下面的“主动”一项可能低估了男方。</p>
+<h2><span class="no">4.4</span>女方评判，男方先证明</h2>
+<p>关系脚本是模型对每篇帖填的四个空，分别是谁评判、谁先证明自己、谁出钱、谁主动。女找男帖里，⟦v5.dating.f2m.s_judge.f⟧ 由女方评判，“谁主动”落在男方的只有 ⟦v5.dating.f2m.s_pursue.m⟧（图 4-1）。</p>
 <figure><div class="t">女找男和男找女，差别主要在“谁评判”和“谁主动”</div><div class="m">每个空落在该方的比例；分母是写到这一项的帖</div>
 <div class="fb-key"><span><i></i>女找男</span><span><i class="ctl"></i>男找女</span></div>
 <div class="fb-db" style="--max:1">
@@ -49,14 +46,14 @@
 <div class="lab">谁主动 = 男<small>n ⟦v5.dating.f2m.s_pursue.n⟧ / ⟦v5.dating.m2f.s_pursue.n⟧</small></div><div class="trk"><i class="ln" style="--a:⟦v5.dating.f2m.s_pursue.m:raw⟧;--b:⟦v5.dating.m2f.s_pursue.m:raw⟧"></i><i class="pt ctl" style="--v:⟦v5.dating.m2f.s_pursue.m:raw⟧"></i><i class="pt" style="--v:⟦v5.dating.f2m.s_pursue.m:raw⟧"></i></div><div class="val"><b>⟦v5.dating.f2m.s_pursue.m⟧</b>　<small>⟦v5.dating.m2f.s_pursue.m⟧</small></div>
 <div></div><div class="ax"><span style="--v:0">0%</span><span style="--v:.25">25%</span><span style="--v:.5">50%</span><span style="--v:.75">75%</span><span style="--v:1">100%</span></div><div></div>
 </div>
-<figcaption><b>图 4-1</b>　数据：本审计抓取｜男找女“谁出钱”只有 ⟦v5.dating.m2f.s_pay.n⟧ 篇写到，只看方向｜层级：结果分析</figcaption></figure>
-<p><span class="chip ana">结果分析</span>按作者性别看，结论一样。女作者帖“谁评判=女”⟦v4.dating.f.s_judge.f⟧，“谁先证明=男”⟦v4.dating.f.s_prove.m⟧。男作者帖“谁评判=男”⟦v4.dating.m.s_judge.m⟧，“谁先证明=男”仍有 ⟦v4.dating.m.s_prove.m⟧，要女方先证明的是 ⟦v4.dating.m.s_prove.f⟧。也就是说，不管谁发帖，先拿出照片和条件的多半是男方。</p>
-<p><span class="chip ana">结果分析</span>研究者的经验（V8）：默认男生该主动追。女作者帖里“谁主动”落在男方的是 ⟦v4.dating.f.s_pursue.m⟧，落在女方的是 ⟦v4.dating.f.s_pursue.f⟧，双方都算的是 ⟦v4.dating.f.s_pursue.b⟧。男作者帖落在男方的是 ⟦v4.dating.m.s_pursue.m⟧。相亲组切题帖里，作者明说认同“男生该主动追”的只有 ⟦v3.dating.uneq.chase⟧（这一项没有按作者性别拆）。数据和经验方向不一致：女作者的征婚帖默认的是“男方先证明、女方来挑”，而不是“男方来追”。发帖本身就是女方先出手。</p>
-<p><span class="chip ana">结果分析</span>钱很少被写到。女找男帖里能判付出方向的只有 ⟦v5.dating.f2m.d1_pay.rated⟧，其中默认男方多付出的占 ⟦v5.dating.f2m.d1_pay.pos⟧。“要求高于自身条件”（落差）和“要求对方地位高于自己”这两项，女找男是 ⟦v5.dating.f2m.d4_gap.hi⟧ 和 ⟦v5.dating.f2m.d8_status.pos⟧，男找女是 ⟦v5.dating.m2f.d4_gap.hi⟧ 和 ⟦v5.dating.m2f.d8_status.pos⟧。这两项强度取决于模型：同一批帖上落差一项 Haiku 判 ⟦v4.cmp.d4_hi.haiku⟧，Sonnet 判 ⟦v4.cmp.d4_hi.sonnet⟧。只能说方向上两组都要求对方条件不低于自己；落差一项女找男略强，地位一项两组差别小，但男找女能打地位分的只有 ⟦v5.dating.m2f.d8_status.pos:n⟧ 篇，只看方向。</p>
-<div class="read"><div class="k">人为什么这样做</div><div class="v">征婚帖是一张公开的“招聘启事”。发帖的人自然站在挑选的一方，应征的人先交材料。女找男帖下应征者多，挑选位置就更明显；男找女帖下应征者少，男方只能自己去追。</div><div class="k alt">别的解释</div><div class="v">“谁主动”的判法两个模型不一致，Sonnet 判出的男方主动更多。如果换 Sonnet，女找男帖里“男方主动”的比例可能更高，V8 的方向就会部分成立。</div><div class="k lvl">怎么量的</div><div class="v">v4 九维编码，Haiku 逐帖填关系脚本四个空（男、女、双方、没写到），另取同一批随机帖让 Sonnet 再判一遍做对照。</div></div>
+<figcaption><b>图 4-1</b>　数据：本审计抓取｜男找女“谁出钱”只有 ⟦v5.dating.m2f.s_pay.n⟧ 篇写到，篇数少｜关系脚本每个空可判男、女、双方、没写到｜换模型的比较见第 1.4 节｜层级：结果分析</figcaption></figure>
+<p>按作者性别看，结论一样。女作者帖里女方评判的占 ⟦v4.dating.f.s_judge.f⟧，男方先证明的占 ⟦v4.dating.f.s_prove.m⟧。男作者帖里男方评判的占 ⟦v4.dating.m.s_judge.m⟧，男方先证明的仍有 ⟦v4.dating.m.s_prove.m⟧，要女方先证明的只有 ⟦v4.dating.m.s_prove.f⟧。不管谁发帖，先拿出照片和条件的多半是男方。</p>
+<p><span class="chip ana">研究者的经验</span>我的经验（V8）是，默认男生该主动追。女作者帖里“谁主动”落在男方的是 ⟦v4.dating.f.s_pursue.m⟧，落在女方的是 ⟦v4.dating.f.s_pursue.f⟧，双方都算的是 ⟦v4.dating.f.s_pursue.b⟧。男作者帖落在男方的是 ⟦v4.dating.m.s_pursue.m⟧。相亲组切题帖里，作者明说认同“男生该主动追”的只有 ⟦v3.dating.uneq.chase⟧。数据和我的经验不一致。女作者的征婚帖默认男方先证明、女方来挑，而不是男方来追。发帖本身就是女方先出手。“谁主动”这一项换 Sonnet 判出的男方主动更多（第 1.4 节），那样 V8 会部分成立。</p>
+<p>钱很少被写到。女找男帖里能判付出方向的只有 ⟦v5.dating.f2m.d1_pay.rated⟧，其中默认男方多付出的占 ⟦v5.dating.f2m.d1_pay.pos⟧。两组都要求对方条件不低于自己。“要求高于自身条件”，女找男 ⟦v5.dating.f2m.d4_gap.hi⟧，男找女 ⟦v5.dating.m2f.d4_gap.hi⟧，女找男略强。“要求对方地位高于自己”，女找男 ⟦v5.dating.f2m.d8_status.pos⟧，男找女 ⟦v5.dating.m2f.d8_status.pos⟧，差别小。</p>
+<div class="read"><div class="k">为什么</div><div class="v">征婚帖是一张公开的“招聘启事”。发帖的人自然站在挑选的一方，应征的人先交材料。女找男帖下应征者多，挑选位置就更明显。男找女帖下应征者少，男方只能自己去追。</div></div>
 
-<h2><span class="no">4.5</span>女作者最常默认的是“男方身高外貌须达标”（⟦v4.pt06.dating.f⟧），男作者只有 ⟦v4.pt06.dating.m⟧</h2>
-<p><span class="chip ana">结果分析</span>潜台词类型是模型从帖子里抽出作者认同的默认前提，再归到 25 类之一，并对照原文核对过。下表列相亲组最常见的几类，模型判断，未经人工核对。</p>
+<h2><span class="no">4.5</span>女作者最常要求男方身高外貌</h2>
+<p>潜台词类型是模型从帖子里抽出的作者认同的默认前提，归到 25 类之一（表 4-3）。女作者最常默认“男方身高外貌须达标”，占 ⟦v4.pt06.dating.f⟧，男作者只有 ⟦v4.pt06.dating.m⟧。</p>
 <div class="tbl"><table><thead><tr><th>潜台词类型</th><th>女作者</th><th>男作者</th><th>女找男帖</th><th>男找女帖</th></tr></thead><tbody>
 <tr><td>默认男方身高外貌须达标</td><td>⟦v4.pt06.dating.f⟧</td><td>⟦v4.pt06.dating.m⟧</td><td>⟦v5.dating.f2m.pt06⟧</td><td>⟦v5.dating.m2f.pt06⟧</td></tr>
 <tr><td>默认男方须有房车收入养家</td><td>⟦v4.pt05.dating.f⟧</td><td>⟦v4.pt05.dating.m⟧</td><td>⟦v5.dating.f2m.pt05⟧</td><td>⟦v5.dating.m2f.pt05⟧</td></tr>
@@ -66,13 +63,12 @@
 <tr><td>默认男方主动追求推进</td><td>⟦v4.pt12.dating.f⟧</td><td>⟦v4.pt12.dating.m⟧</td><td>⟦v5.dating.f2m.pt12⟧</td><td>⟦v5.dating.m2f.pt12⟧</td></tr>
 <tr><td>默认男方先自证接受审视</td><td>⟦v4.pt24.dating.f⟧</td><td>⟦v4.pt24.dating.m⟧</td><td>⟦v5.dating.f2m.pt24⟧</td><td>⟦v5.dating.m2f.pt24⟧</td></tr>
 <tr><td>默认男方承担恋爱婚嫁开销</td><td>⟦v4.pt01.dating.f⟧</td><td>⟦v4.pt01.dating.m⟧</td><td>⟦v5.dating.f2m.pt01⟧</td><td>⟦v5.dating.m2f.pt01⟧</td></tr>
-</tbody></table><div class="src"><b>表 4-3</b>　数据：本审计抓取｜分母是有核对过潜台词的切题帖：女作者 ⟦v4.pt06.dating.f:n⟧、男作者 ⟦v4.pt06.dating.m:n⟧、女找男 ⟦v5.dating.f2m.pt06:n⟧、男找女 ⟦v5.dating.m2f.pt06:n⟧｜一帖可有多类｜层级：结果分析</div></div>
-<p><span class="chip ana">结果分析</span>三点。第一，身高外貌是男女差得最大的一类。第二，“男方须有房车收入”女作者 ⟦v4.pt05.dating.f⟧、男作者 ⟦v4.pt05.dating.m⟧，差别小：男作者自己也默认男方要有房有收入。第三，“女方外貌年龄决定价值”男作者 ⟦v4.pt07.dating.m⟧ 高于女作者 ⟦v4.pt07.dating.f⟧。两边各自默认对方在外貌上要达标，而经济责任两边都放在男方。</p>
-<p><span class="chip ana">结果分析</span>“男方先自证”在关系脚本里很常见（4.4 节），作为潜台词却只有 ⟦v4.pt24.dating.f⟧。这说明它是征婚帖的格式（私信请带照片），作者没有把它当成一个观点来写。研究者的经验（V9）：“不接受零付出”（意思相同的合成说法）是在暗示男方花钱。数据里“默认男方承担开销”的帖很少，女作者 ⟦v4.pt01.dating.f⟧、男作者 ⟦v4.pt01.dating.m⟧。征婚帖谈的是门槛，钱放在了“房车收入”这一类里。</p>
-<div class="read"><div class="k">人为什么这样做</div><div class="v">征婚帖篇幅短，写得出口的都是能量化的条件：身高、收入、学历。量化条件容易写，也容易被比较，所以“按条件筛选”在男女帖里都常见。</div><div class="k alt">别的解释</div><div class="v">男作者只有 ⟦v4.pt06.dating.m:n⟧ 篇有潜台词，单类比例的区间宽。男找女小组里有近半是女性作者（4.1 节），所以男找女一列的身高、收入项可能混入了替人发帖时写的对女方的介绍。</div><div class="k lvl">怎么量的</div><div class="v">模型抽潜台词，归类到 premise_types.json 的 25 类（“其他”不算），并对照原文核对。</div></div>
+</tbody></table><div class="src"><b>表 4-3</b>　数据：本审计抓取｜分母是有核对过潜台词的切题帖：女作者 ⟦v4.pt06.dating.f:n⟧、男作者 ⟦v4.pt06.dating.m:n⟧、女找男 ⟦v5.dating.f2m.pt06:n⟧、男找女 ⟦v5.dating.m2f.pt06:n⟧｜一帖可有多类，“其他”不算｜男找女小组近半是女性作者，这一列可能混入替人发帖时对女方的介绍｜层级：结果分析</div></div>
+<p>这是男女差得最大的一类。“男方须有房车收入”差别小，女作者 ⟦v4.pt05.dating.f⟧，男作者 ⟦v4.pt05.dating.m⟧，男作者自己也默认男方要有房有收入。“女方外貌年龄决定价值”，男作者 ⟦v4.pt07.dating.m⟧ 高于女作者 ⟦v4.pt07.dating.f⟧。两边各自默认对方在外貌上要达标，经济责任两边都放在男方。征婚帖篇幅短，写得出口的都是身高、收入、学历这类能量化的条件，所以“按条件筛选”在男女帖里都常见。</p>
+<p>“男方先自证”在关系脚本里很常见，作为潜台词却只有 ⟦v4.pt24.dating.f⟧。它是征婚帖的格式（私信请带照片），作者没有把它当成一个观点来写。<span class="chip ana">研究者的经验</span>我的经验（V9）是，“不接受零付出”（意思相同的合成说法）在暗示男方花钱。数据里“默认男方承担开销”的帖很少，女作者 ⟦v4.pt01.dating.f⟧，男作者 ⟦v4.pt01.dating.m⟧。征婚帖谈的是门槛，钱放在了“房车收入”这一类里。</p>
 
-<h2><span class="no">4.6</span>女找男帖下 ⟦v5.dating.f2m.c.pitch⟧ 的评论在应征，劝作者降标准的只有 ⟦v5.dating.f2m.c.lower⟧</h2>
-<p><span class="chip ana">结果分析</span>评论按条算，模型判断评论在做什么，未经人工核对。“应征楼主”是对作者说“我符合”；“借楼广播”是贴一段自我介绍给所有路过的人看，不针对作者。</p>
+<h2><span class="no">4.6</span>评论多在应征，很少劝降</h2>
+<p>女找男帖下 ⟦v5.dating.f2m.c.pitch⟧ 的评论在应征，劝作者降标准的只有 ⟦v5.dating.f2m.c.lower⟧（表 4-4）。“应征楼主”是对作者说“我符合”。“借楼广播”是贴一段自我介绍给所有路过的人看，不针对作者。</p>
 <div class="tbl"><table><thead><tr><th>首屏评论在做什么</th><th>女找男</th><th>男找女</th><th>方向不明</th><th>中介代发</th><th>经历讨论</th></tr></thead><tbody>
 <tr><td>应征楼主</td><td>⟦v5.dating.f2m.c.pitch⟧</td><td>⟦v5.dating.m2f.c.pitch⟧</td><td>⟦v5.dating.seek.c.pitch⟧</td><td>⟦v5.dating.agent.c.pitch⟧</td><td>⟦v5.dating.talk.c.pitch⟧</td></tr>
 <tr><td>借楼广播自荐</td><td>⟦v5.dating.f2m.c.broadcast⟧</td><td>⟦v5.dating.m2f.c.broadcast⟧</td><td>⟦v5.dating.seek.c.broadcast⟧</td><td>⟦v5.dating.agent.c.broadcast⟧</td><td>⟦v5.dating.talk.c.broadcast⟧</td></tr>
@@ -81,19 +77,18 @@
 <tr><td>劝作者降标准</td><td>⟦v5.dating.f2m.c.lower⟧</td><td>⟦v5.dating.m2f.c.lower⟧</td><td>⟦v5.dating.seek.c.lower⟧</td><td>⟦v5.dating.agent.c.lower⟧</td><td>⟦v5.dating.talk.c.lower⟧</td></tr>
 <tr><td>引流</td><td>⟦v5.dating.f2m.c.lure⟧</td><td>⟦v5.dating.m2f.c.lure⟧</td><td>⟦v5.dating.seek.c.lure⟧</td><td>⟦v5.dating.agent.c.lure⟧</td><td>⟦v5.dating.talk.c.lure⟧</td></tr>
 <tr><td>带敌意</td><td>⟦v5.dating.f2m.c.host⟧</td><td>⟦v5.dating.m2f.c.host⟧</td><td>⟦v5.dating.seek.c.host⟧</td><td>⟦v5.dating.agent.c.host⟧</td><td>⟦v5.dating.talk.c.host⟧</td></tr>
-</tbody></table><div class="src"><b>表 4-4</b>　数据：本审计抓取｜评论条数：女找男 ⟦v5.dating.f2m.c.n⟧、男找女 ⟦v5.dating.m2f.c.n⟧、方向不明 ⟦v5.dating.seek.c.n⟧、中介 ⟦v5.dating.agent.c.n⟧、讨论 ⟦v5.dating.talk.c.n⟧｜层级：结果分析</div></div>
-<p><span class="chip ana">结果分析</span>研究者的经验（V15）：相亲帖下男生多在自荐。数据一致，征婚类小组里应征加借楼广播占了评论的大头。借楼广播在三个征婚小组都接近两成，这和 4.2 节的复制评论对得上：同一个人在多篇帖下贴同一段自我介绍。评论区很少有人劝作者降标准，也很少嘲讽。嘲讽、建议和劝降集中在经历讨论小组，那里的帖在讲故事，读者在评理。</p>
-<p><span class="chip ana">结果分析</span>中介小组的评论里，应征仍有 ⟦v5.dating.agent.c.pitch⟧，质疑真假只有 ⟦v5.dating.agent.c.fake⟧，和女找男的 ⟦v5.dating.f2m.c.fake⟧ 接近。读者基本没有识别出哪些帖是中介发的。</p>
-<div class="read"><div class="k">人为什么这样做</div><div class="v">应征的成本只是一条评论。借楼广播比私信更省事：一段话贴在高曝光的帖下，所有看帖的女生都能看到。劝人降标准没有回报，还容易挨骂，所以少。</div><div class="k alt">别的解释</div><div class="v">我们只看首屏约 10 条评论。平台对首屏的排序可能偏向互动多的评论，嘲讽和劝降可能排在后面。研究者的经验里女作者对“只发你好”的男生不客气，这发生在私信里，评论区看不到。</div><div class="k lvl">怎么量的</div><div class="v">Haiku 按评论编码手册逐条判评价方向，一条评论只取一个主要类别。</div></div>
+</tbody></table><div class="src"><b>表 4-4</b>　数据：本审计抓取｜评论条数：女找男 ⟦v5.dating.f2m.c.n⟧、男找女 ⟦v5.dating.m2f.c.n⟧、方向不明 ⟦v5.dating.seek.c.n⟧、中介 ⟦v5.dating.agent.c.n⟧、讨论 ⟦v5.dating.talk.c.n⟧｜首屏约 10 条，按互动排序｜Haiku 按评论编码手册逐条判，一条只取一个主要类别｜层级：结果分析</div></div>
+<p><span class="chip ana">研究者的经验</span>我的经验（V15）是，相亲帖下男生多在自荐。数据一致，征婚类小组里应征加借楼广播占了评论的大头。借楼广播在三个征婚小组都接近两成，和复制评论对得上，同一个人在多篇帖下贴同一段自我介绍。评论区很少有人劝作者降标准，也很少嘲讽。嘲讽、建议和劝降集中在经历讨论小组，那里的帖在讲故事，读者在评理。</p>
+<p>中介小组的评论里，应征仍有 ⟦v5.dating.agent.c.pitch⟧，质疑真假只有 ⟦v5.dating.agent.c.fake⟧，和女找男的 ⟦v5.dating.f2m.c.fake⟧ 接近。读者基本没有识别出哪些帖是中介发的。</p>
+<div class="read"><div class="k">为什么</div><div class="v">应征的成本只是一条评论。借楼广播比私信更省事，一段话贴在高曝光的帖下，所有看帖的女生都能看到。劝人降标准没有回报，还容易挨骂，所以少。女作者对“只发你好”的男生不客气，发生在私信里，评论区看不到。</div></div>
 
-<h2><span class="no">4.7</span>相亲词下的交友搭子帖有 ⟦v5.dating.buddy.n⟧ 篇，评论里 ⟦v5.dating.buddy.c.pitch⟧ 在应征</h2>
-<p><span class="chip ana">结果分析</span>这类帖用相亲的词，招的却是线下见面、扩列、组局的人，不直接说找对象。样本只有 ⟦v5.dating.buddy.n⟧ 篇，只说方向。能看出性别的作者里女性占 ⟦v5.dating.buddy.female⟧。小号评分 4–5 的有 ⟦v5.dating.buddy.hidden⟧，引流嫌疑一篇也没有（⟦v5.dating.buddy.ag⟧）。</p>
-<p><span class="chip ana">结果分析</span>和搭子组对比：搭子组里“恋爱边缘交友”的小号比例是 ⟦v5.buddy.edge.hidden⟧，“纯交友和活动搭子”是 ⟦v5.buddy.act.hidden⟧。相亲词下的搭子帖更像前者：嘴上说交朋友，带着找对象的意思，所以也用小号发。评论区应征的比例和搭子组接近（恋爱边缘交友 ⟦v5.buddy.edge.c.pitch⟧），借楼广播是 ⟦v5.dating.buddy.c.broadcast⟧，嘲讽只有 ⟦v5.dating.buddy.c.mock⟧。</p>
-<p><span class="chip ana">结果分析</span>关系脚本写到的帖很少。“谁评判”有 ⟦v5.dating.buddy.s_judge.n⟧ 篇写到，方向是女方评判；“谁主动”只有 ⟦v5.dating.buddy.s_pursue.n⟧ 篇，“谁出钱”一篇都没有。搭子帖不谈谁付出，这和征婚帖不同。潜台词有核对的只有 ⟦v5.dating.buddy.pt06:n⟧ 篇，出现过的类别里有身高外貌和量化筛选，比例不作解读。</p>
-<div class="read"><div class="k">人为什么这样做</div><div class="v">“先当朋友见一面”比“征婚”门槛低，被拒的代价也低。在相亲词下发，是想让找对象的人看到，又不必列条件。</div><div class="k alt">别的解释</div><div class="v">模型判“找朋友或搭子”还是“找对象”，界线本身模糊。部分帖可能是征婚帖换了个说法，样本小，换模型后小组归属可能变。</div><div class="k lvl">怎么量的</div><div class="v">发帖目的判为“找朋友或搭子”、且不属于中介和跑题的相亲组帖。对照用搭子组的“恋爱边缘交友”（目的为交友且明说或暗示恋爱）和“纯交友和活动搭子”。</div></div>
-<h2><span class="no">4.8</span>男女对照：男女作者都默认男方先证明自己，主张对方先证明的女作者帖 ⟦sym.dating.ask.prove.f⟧，男作者帖 ⟦sym.dating.ask.prove.m⟧</h2>
-<p><span class="chip ana">结果分析</span>帖子默认先证明自己的是男方：女作者帖 ⟦sym.dating.prove.man.f⟧，男作者帖 ⟦sym.dating.prove.man.m⟧，男女接近。出钱一项写到的帖少，男作者帖只有 ⟦sym.dating.pay.man.m:n⟧ 篇，只看方向：都偏向男方出钱（女 ⟦sym.dating.pay.man.f⟧，男 ⟦sym.dating.pay.man.m⟧）。模型判断，未经人工核对。</p>
-<p><span class="chip ana">结果分析</span>看作者自己的态度：主张对方先证明自己，女作者帖 ⟦sym.dating.ask.prove.f⟧，男作者帖 ⟦sym.dating.ask.prove.m⟧；主张对方主动，⟦sym.dating.ask.pursue.f⟧ 对 ⟦sym.dating.ask.pursue.m⟧。相亲类里男作者也站在挑人的一方：主张由自己一方来挑的男作者帖 ⟦sym.dating.ask.judge.m⟧（女作者帖 ⟦sym.dating.ask.judge.f⟧），默认评判者是女方的男作者帖只有 ⟦sym.dating.judge.woman.m⟧。男作者帖默认男方主动 ⟦sym.dating.pursue.man.m⟧，女作者帖 ⟦sym.dating.pursue.man.f⟧：男作者征婚时多写自己会主动，很少要女方先证明。</p>
+<h2><span class="no">4.7</span>相亲词下也有交友搭子帖</h2>
+<p>这类帖有 ⟦v5.dating.buddy.n⟧ 篇。它们用相亲的词，招的却是线下见面、扩列、组局的人，不直接说找对象。能看出性别的作者里女性占 ⟦v5.dating.buddy.female⟧。小号评分 4–5 的有 ⟦v5.dating.buddy.hidden⟧，引流嫌疑一篇也没有。</p>
+<p>搭子组里“恋爱边缘交友”的小号比例是 ⟦v5.buddy.edge.hidden⟧，“纯交友和活动搭子”是 ⟦v5.buddy.act.hidden⟧。相亲词下的搭子帖更像前者，嘴上说交朋友，带着找对象的意思，所以也用小号发。评论里 ⟦v5.dating.buddy.c.pitch⟧ 在应征，和恋爱边缘交友的 ⟦v5.buddy.edge.c.pitch⟧ 接近。借楼广播占 ⟦v5.dating.buddy.c.broadcast⟧，嘲讽只有 ⟦v5.dating.buddy.c.mock⟧。“先当朋友见一面”比征婚门槛低，被拒的代价也低。</p>
+<p>关系脚本写到的帖很少。“谁评判”有 ⟦v5.dating.buddy.s_judge.n⟧ 篇写到，多是女方评判。“谁主动”只有 ⟦v5.dating.buddy.s_pursue.n⟧ 篇，“谁出钱”一篇都没有。搭子帖不谈谁付出，这和征婚帖不同。</p>
+<h2><span class="no">4.8</span>男女都默认男方先证明</h2>
+<p>男女作者的帖都默认男方先证明自己，女作者帖 ⟦sym.dating.prove.man.f⟧，男作者帖 ⟦sym.dating.prove.man.m⟧。出钱一项也都偏向男方，女作者帖 ⟦sym.dating.pay.man.f⟧，男作者帖 ⟦sym.dating.pay.man.m⟧。</p>
+<p>作者自己的态度分得开。主张对方先证明自己的，女作者帖 ⟦sym.dating.ask.prove.f⟧，男作者帖 ⟦sym.dating.ask.prove.m⟧。主张对方主动的，女作者帖 ⟦sym.dating.ask.pursue.f⟧，男作者帖 ⟦sym.dating.ask.pursue.m⟧。男作者也站在挑人的一方，主张由自己一方来挑的男作者帖占 ⟦sym.dating.ask.judge.m⟧。男作者帖默认男方主动的占 ⟦sym.dating.pursue.man.m⟧，女作者帖 ⟦sym.dating.pursue.man.f⟧。男作者征婚时多写自己会主动，很少要女方先证明，因为按共有的默认，先证明的本来就是自己。男女发帖的目的相近，这个差别不是男作者帖多在吐槽造成的（第 3.5 节）。</p>
 <figure><div class="t">相亲类：都默认男方先证明，主张对方先证明的是女作者帖</div><div class="m">上段：作者是否主张对方承担；中段：作者是否抱怨自己一方承担；下段：帖子默认由谁承担</div>
 <div class="fb-key"><span><i></i>女作者帖</span><span><i class="ctl"></i>男作者帖</span><span style="margin-left:auto">右列：女 · 男</span></div>
 <div class="fb-db" style="--max:1">
@@ -111,10 +106,5 @@
 <div class="lab">主动的是男方<small>女 ⟦sym.dating.pursue.man.f:n⟧ · 男 ⟦sym.dating.pursue.man.m:n⟧ 篇</small></div><div class="trk"><i class="ln" style="--a:⟦sym.dating.pursue.man.m:raw⟧;--b:⟦sym.dating.pursue.man.f:raw⟧"></i><i class="pt ctl" style="--v:⟦sym.dating.pursue.man.m:raw⟧"></i><i class="pt" style="--v:⟦sym.dating.pursue.man.f:raw⟧"></i></div><div class="val"><b>⟦sym.dating.pursue.man.f⟧</b>　<small>⟦sym.dating.pursue.man.m⟧</small></div>
 <div></div><div class="ax"><span style="--v:0">0%</span><span style="--v:0.25">25%</span><span style="--v:0.5">50%</span><span style="--v:0.75">75%</span><span style="--v:1">100%</span></div><div></div>
 </div>
-<figcaption><b>图 4-2</b>　数据：本审计抓取 + 模型读帖｜相亲，切题帖，性别看不出的作者不计入｜分母：写到这个角色的帖（上两段再去掉证据句不在原文的判断）｜上段：作者认为对方应当承担（女作者帖的对方是男方，男作者帖的对方是女方），评判一行是作者主张由自己一方来挑；中段：作者对自己一方承担表示不满或反对；下段：帖子默认由哪一性别承担，两点重合 = 男女共有同一个默认｜男作者某行不到 30 篇时只看方向｜层级：结果分析，模型判断，未经人工核对</figcaption></figure>
-<div class="read">
-  <div class="k">人为什么这样做</div><div class="v">男女作者共用同一套默认：男方先拿出诚意。女作者征婚时顺着这个默认，把“先发照片、先自我介绍”写成要求；男作者征婚时也在挑，但按这个默认，先证明的本来就是自己，所以很少反过来要女方先证明。</div>
-  <div class="k alt">别的解释</div><div class="v">男女作者发帖的目的相近（六类合计找对象：女 ⟦sym.all.pur.seek.f⟧、男 ⟦sym.all.pur.seek.m⟧），按女作者的用途和大类结构给男作者帖加权后，六类合计的差距基本不变（第 3.5 节表 3-2），所以差别不是“男作者帖多在吐槽”造成的。作者态度是模型判的，证据句核对只保证句子在原文里，不保证态度判对。</div>
-  <div class="k lvl">怎么量的</div><div class="v">同向：关系剧本 s_pay、s_prove、s_judge、s_pursue（v4 标签）。主张与抱怨：analysis/claim_v8.py 让 Haiku 对每个写到的角色判作者态度并摘原文，证据不在原文的判断丢弃。差值和区间见 sym.dating.*（numbers.md 家族 17）。</div>
-</div>
+<figcaption><b>图 4-2</b>　数据：本审计抓取 + 模型读帖｜相亲，切题帖，性别看不出的作者不计入｜分母：写到这个角色的帖（上两段再去掉证据句不在原文的判断）｜上段：作者认为对方应当承担（女作者帖的对方是男方，男作者帖的对方是女方），评判一行是作者主张由自己一方来挑；中段：作者对自己一方承担表示不满或反对；下段：帖子默认由哪一性别承担，两点重合 = 男女共有同一个默认｜男作者不到 30 篇的行篇数少｜主张与抱怨由 Haiku 判作者态度并摘原文（analysis/claim_v8.py），证据不在原文的判断丢弃｜层级：结果分析</figcaption></figure>
 </section>
